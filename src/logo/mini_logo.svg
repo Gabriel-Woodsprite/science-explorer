@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1200 896" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g>
+        <path d="M932.875,101.794L932.875,767.496L267.173,767.496L267.173,101.794L932.875,101.794ZM953.525,82.127L953.525,786.179L247.506,786.179L247.506,82.127L953.525,82.127Z" style="fill:rgb(8,8,8);"/>
+        <path d="M739.544,313.534C554.762,455.097 433.8,512.183 397.667,456.982C378.967,401.602 400.111,322.748 483.137,265.966C585.265,210.668 668.727,233.175 739.544,313.534" style="fill:rgb(8,8,8);stroke:black;stroke-width:1px;"/>
+        <path d="M393.321,373.251C370.205,450.476 374.723,500.288 420.346,509.323C484.662,523.558 578.445,469.541 717.009,364.973L757.87,429.011C603.878,534.353 487.65,574.091 408.996,548.554C342.652,511.691 338.135,453.007 393.321,373.251" style="fill:rgb(8,8,8);stroke:black;stroke-width:1px;"/>
+        <path d="M458.992,574.002C562.106,562.55 667.63,526.175 774.043,456.982C767.918,516.618 734.976,568.23 659.01,606.969C588.067,634.681 521.137,626.027 458.992,574.002" style="fill:rgb(8,8,8);stroke:black;stroke-width:1px;"/>
+        <path d="M881,303.996L782.01,437.986L756.005,397.983L808.033,347.991L740.994,377.996L717.991,339.996L881,303.996Z" style="fill:rgb(8,8,8);stroke:black;stroke-width:1px;"/>
+    </g>
+</svg>
