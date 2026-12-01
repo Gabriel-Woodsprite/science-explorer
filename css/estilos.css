@@ -29,6 +29,7 @@
 	--fuente-display: "Barlow Condensed", "Arial Narrow", sans-serif;
 	--fuente-cuerpo: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 	--fuente-mono: "IBM Plex Mono", ui-monospace, monospace;
+	--fuente-nav-redondeada: "Plus Jakarta Sans", "Nunito", sans-serif;
 
 	/* --- Escala tipográfica contenida y legible --- */
 	--fs-base: 0.9375rem; /* 15px en base 16px */
@@ -42,6 +43,7 @@
 
 	/* --- Espaciado, dimensiones y ritmo --- */
 	--ancho-maximo: 1240px;
+	--ancho-header: 1400px;
 	--alto-header: 68px;
 	--espacio-xs: 0.375rem;
 	--espacio-sm: 0.75rem;
@@ -155,16 +157,6 @@ h4,
 		3px 3px 0 var(--borde-marcado);
 }
 
-.logo-marca h1 {
-	font-size: var(--fs-h1);
-	letter-spacing: 0.07em;
-	white-space: nowrap;
-	-webkit-text-stroke: 1px var(--borde-marcado);
-	text-shadow:
-		1px 1px 0 var(--borde-marcado),
-		2px 2px 0 var(--borde-marcado);
-}
-
 h2,
 .titulo-seccion {
 	font-size: var(--fs-h2);
@@ -218,10 +210,11 @@ h4,
 }
 
 .header-contenedor {
-	max-width: var(--ancho-maximo);
+	max-width: var(--ancho-header);
+	width: 100%;
 	height: 100%;
 	margin: 0 auto;
-	padding: 0 var(--espacio-md);
+	padding: 0 var(--espacio-sm);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -229,17 +222,99 @@ h4,
 }
 
 .logo-marca {
+	display: inline-flex;
+	align-items: center;
+	gap: 0;
 	flex-shrink: 0;
+	margin-right: var(--espacio-md);
+}
+
+.logo-icono {
+	width: 64px;
+	height: 40px;
+	flex-shrink: 0;
+	object-fit: contain;
+	transform: translateY(2px);
+}
+
+.logo-marca h1.logo-nombre {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+	margin-left: -0.25rem;
+	height: 40px;
+	font-family: var(--fuente-display);
+	font-size: 1.15rem;
+	font-weight: 700;
+	line-height: 0.96;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--texto-principal);
+	-webkit-text-stroke: 0;
+	text-shadow: none;
+	white-space: nowrap;
+}
+
+.logo-linea {
+	display: block;
 }
 
 .nav-principal ul {
 	display: flex;
 	align-items: center;
-	gap: 0.25rem;
+	gap: 1.15rem;
 }
 
-/* Enlaces y botones limpios: sin caja ni borde, solo línea inferior al hover/focus */
-.nav-principal a,
+.nav-principal a {
+	display: inline-block;
+	padding: 0.22rem 0;
+	margin-right: var(--espacio-sm);
+	font-family: var(--fuente-nav-redondeada);
+	font-size: 0.6rem;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--texto-secundario);
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	border-bottom: 2px solid transparent;
+	cursor: pointer;
+	white-space: nowrap;
+	transition:
+		color var(--transicion-rapida),
+		border-color var(--transicion-rapida);
+}
+
+.nav-principal ul li:last-child a {
+	margin-right: 0;
+}
+
+.nav-principal a:hover,
+.nav-principal a:focus-visible,
+.nav-principal a.is-active {
+	color: var(--texto-principal);
+	background: transparent;
+	border-bottom-color: var(--resalte-principal);
+}
+
+.nav-principal a.nav-destacado {
+	margin-left: 0.25rem;
+	margin-right: 0;
+	font-weight: 800;
+	color: var(--resalte-lectura);
+}
+
+.nav-principal a.nav-destacado:hover,
+.nav-principal a.nav-destacado:focus-visible,
+.nav-principal a.nav-destacado.is-active {
+	color: var(--resalte-intenso);
+	background: transparent;
+	border-bottom-color: var(--resalte-principal);
+}
+
+/* Enlaces y botones limpios en controles contextuales y acciones */
 .contexto-link,
 .contexto-btn,
 .enlace-limpio,
@@ -264,9 +339,6 @@ h4,
 		border-color var(--transicion-rapida);
 }
 
-.nav-principal a:hover,
-.nav-principal a:focus-visible,
-.nav-principal a.is-active,
 .contexto-link:hover,
 .contexto-link:focus-visible,
 .contexto-link.is-active,
@@ -282,7 +354,6 @@ h4,
 	border-bottom-color: var(--resalte-principal);
 }
 
-.nav-principal a.nav-destacado,
 .btn-acento-linea {
 	display: inline-block;
 	padding: 0.22rem 0;
@@ -305,9 +376,6 @@ h4,
 		border-color var(--transicion-rapida);
 }
 
-.nav-principal a.nav-destacado:hover,
-.nav-principal a.nav-destacado:focus-visible,
-.nav-principal a.nav-destacado.is-active,
 .btn-acento-linea:hover,
 .btn-acento-linea:focus-visible {
 	color: var(--resalte-intenso);
@@ -335,19 +403,46 @@ h4,
 }
 
 .contexto-izquierda {
-	display: flex;
-	align-items: center;
-	gap: var(--espacio-xs);
-	flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    margin-right: var(--espacio-sm);
+}
+
+.nav-btn-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0;
+    padding: 0.28rem 0.42rem;
+    color: var(--texto-principal);
+    background-color: var(--bg-elevado);
+    border: 1px solid var(--borde-marcado);
+    border-radius: var(--radio-borde);
+    cursor: pointer;
+    transition:
+        background-color var(--transicion-rapida),
+        color var(--transicion-rapida),
+        border-color var(--transicion-rapida);
+}
+
+.nav-btn-icono:hover,
+.nav-btn-icono:focus-visible {
+    color: var(--texto-invertido);
+    background-color: var(--texto-principal);
+    border-bottom-color: var(--resalte-principal);
+}
+
+.contexto-separador {
+    font-family: var(--fuente-mono);
+    font-size: var(--fs-xs);
+    color: var(--borde-sutil);
+    user-select: none;
 }
 
 .contexto-etiqueta {
-	font-family: var(--fuente-mono);
-	font-size: var(--fs-xs);
-	text-transform: uppercase;
-	letter-spacing: 0.09em;
-	color: var(--texto-apagado);
-	white-space: nowrap;
+    color: var(--texto-apagado);
 }
 
 .contexto-controles {
@@ -440,6 +535,8 @@ h4,
 }
 
 .seccion-bloque {
+	min-height: 100vh;
+	min-height: 100dvh;
 	padding: var(--espacio-xl) 0;
 	border-bottom: 1px solid var(--borde-sutil);
 	position: relative;

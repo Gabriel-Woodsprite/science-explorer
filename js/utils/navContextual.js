@@ -74,7 +74,14 @@ function renderizarVistaContextual() {
 
     if (btnAlternar) {
         btnAlternar.hidden = esInicio;
-        btnAlternar.textContent = mostrandoMenuSecciones ? "Herramientas" : "Menú";
+        const textoAccion = mostrandoMenuSecciones
+            ? "Volver a herramientas de la sección"
+            : "Ver menú de secciones";
+        btnAlternar.innerHTML = mostrandoMenuSecciones
+            ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`
+            : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`;
+        btnAlternar.title = textoAccion;
+        btnAlternar.setAttribute("aria-label", textoAccion);
         btnAlternar.setAttribute("aria-pressed", String(mostrandoMenuSecciones));
     }
 
@@ -271,32 +278,75 @@ function vincularAccionesRapidasNav() {
     }
 }
 
-function observarSeccionesEnScroll() {
-    const secciones = document.querySelectorAll("main > section[id]");
-    if (!secciones.length || !("IntersectionObserver" in window)) return;
+/*
+    +-----------------------------------------------------------------------+
+    |                  DETECCIÓN DE SECCIÓN POR SCROLL                      |
+    +-----------------------------------------------------------------------+
+*/
+function actualizarSeccionPorScroll() {
+    if (bloqueoScrollTimer) return;
 
-    const observer = new IntersectionObserver(
-        (entradas) => {
-            if (bloqueoScrollTimer) return;
+    const secciones = Array.from(document.querySelectorAll("main > section[id]"));
+    if (!secciones.length) return;
 
-            const visibles = entradas
-                .filter((entrada) => entrada.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    const header = document.querySelector(".site-header");
+    const altoHeader = header ? header.getBoundingClientRect().height : 68;
+    const lineaActivacion = altoHeader + Math.min(180, window.innerHeight * 0.25);
 
-            if (visibles.length > 0) {
-                const nuevaSeccion = visibles[0].target.id;
-                if (nuevaSeccion !== seccionActualId) {
-                    activarPanelSeccion(nuevaSeccion, true);
-                }
-            }
-        },
-        {
-            rootMargin: "-15% 0px -55% 0px",
-            threshold: [0.1, 0.25, 0.5],
+    if (window.scrollY < 80) {
+        if (secciones[0].id !== seccionActualId) {
+            activarPanelSeccion(secciones[0].id, true);
         }
-    );
+        return;
+    }
 
-    secciones.forEach((sec) => observer.observe(sec));
+    const cercaDelFondo =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+    if (cercaDelFondo) {
+        const ultimaId = secciones[secciones.length - 1].id;
+        if (ultimaId !== seccionActualId) {
+            activarPanelSeccion(ultimaId, true);
+        }
+        return;
+    }
+
+    let seccionDetectada = secciones[0].id;
+    for (const sec of secciones) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= lineaActivacion) {
+            seccionDetectada = sec.id;
+        } else {
+            break;
+        }
+    }
+
+    if (seccionDetectada !== seccionActualId) {
+        activarPanelSeccion(seccionDetectada, true);
+    }
+}
+
+function observarSeccionesEnScroll() {
+    let framePendiente = null;
+
+    const programarActualizacion = () => {
+        if (framePendiente !== null) return;
+        framePendiente = window.requestAnimationFrame(() => {
+            framePendiente = null;
+            actualizarSeccionPorScroll();
+        });
+    };
+
+    window.addEventListener("scroll", programarActualizacion, { passive: true });
+    window.addEventListener("resize", programarActualizacion, { passive: true });
+
+    const mainEl = document.querySelector("main");
+    if (mainEl && "ResizeObserver" in window) {
+        const resizeObs = new ResizeObserver(programarActualizacion);
+        resizeObs.observe(mainEl);
+    }
+
+    programarActualizacion();
 }
 
 /*

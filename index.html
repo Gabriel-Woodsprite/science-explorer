@@ -11,14 +11,31 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap"
+      rel="stylesheet"
+    />
 
     <link rel="stylesheet" href="css/estilos.css" />
   </head>
   <body>
     <header class="site-header" data-seccion-activa="inicio">
       <div class="header-contenedor">
-        <a href="#inicio" class="logo-marca">
-          <h1>SCIENCE EXPLORER</h1>
+        <a
+          href="#inicio"
+          class="logo-marca"
+          aria-label="Science Explorer — Inicio"
+        >
+          <img
+            src="src/logo/mini_logo.svg"
+            alt=""
+            class="logo-icono"
+            aria-hidden="true"
+          />
+          <h1 class="logo-nombre">
+            <span class="logo-linea">Science</span>
+            <span class="logo-linea">Explorer</span>
+          </h1>
         </a>
 
         <input
@@ -39,29 +56,27 @@
 
         <nav class="nav-principal" aria-label="Navegación principal">
           <ul>
-            <li><a href="#inicio" data-nav-seccion="inicio">01. Inicio</a></li>
+            <li><a href="#inicio" data-nav-seccion="inicio">Inicio</a></li>
             <li>
               <a href="#descubrimientos" data-nav-seccion="descubrimientos"
-                >02. Descubrimientos</a
+                >Descubrimientos</a
               >
             </li>
             <li>
               <a href="#cientificos" data-nav-seccion="cientificos"
-                >03. Científicos</a
+                >Científicos</a
               >
             </li>
             <li>
               <a href="#laboratorio" data-nav-seccion="laboratorio"
-                >04. Laboratorio</a
+                >Laboratorio</a
               >
             </li>
             <li>
-              <a href="#cronologia" data-nav-seccion="cronologia"
-                >05. Cronología</a
-              >
+              <a href="#cronologia" data-nav-seccion="cronologia">Cronología</a>
             </li>
             <li>
-              <a href="#desafio" data-nav-seccion="desafio">06. Desafío</a>
+              <a href="#desafio" data-nav-seccion="desafio">Desafío</a>
             </li>
             <li>
               <a
@@ -82,18 +97,19 @@
           aria-label="Herramientas de la sección activa"
         >
           <div class="contexto-izquierda">
-            <span id="contexto-seccion-actual" class="contexto-etiqueta">
-              01 — Praesentatio
-            </span>
-
             <button
               type="button"
               id="nav-btn-alternar-vista"
-              class="contexto-btn"
+              class="contexto-btn nav-btn-icono"
+              title="Ver menú de secciones"
+              aria-label="Ver menú de secciones"
+              aria-pressed="false"
               hidden
-            >
-              Menú
-            </button>
+            ></button>
+            <span class="contexto-separador" aria-hidden="true">/</span>
+            <span id="contexto-seccion-actual" class="contexto-etiqueta">
+              01 — Praesentatio
+            </span>
           </div>
 
           <div id="contexto-controles" class="contexto-controles">
