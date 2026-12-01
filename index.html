@@ -356,92 +356,71 @@
           </div>
 
           <div class="--contenedor-fichas" id="contenedor-fichas">
-            <article
-              class="ficha-descubrimiento"
-              data-id="comp-001"
-              aria-labelledby="ficha-titulo-comp-001"
-            >
-              <figure class="ficha-media">
-                <img
-                  class="ficha-imagen"
-                  src="img/deepseek-r1.jpg"
-                  alt="Ilustración o fotografía asociada a DeepSeek R1"
-                  loading="lazy"
-                />
-                <figcaption class="ficha-meta-superior">
-                  <span class="ficha-id">comp-001</span>
-                  <span class="ficha-anio">2025</span>
-                  <span class="ficha-tipo">AVANCE</span>
-                  <span class="ficha-madurez">IMPLEMENTADO</span>
-                </figcaption>
-              </figure>
+            <template id="tpl-ficha-card">
+              <article class="ficha-descubrimiento">
+                <figure class="ficha-media">
+                  <img
+                    class="ficha-imagen"
+                    src=""
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption class="ficha-meta-superior">
+                    <!-- <span class="ficha-id"></span> -->
+                    <span class="ficha-anio"></span>
+                    <span class="ficha-tipo"></span>
+                    <span class="ficha-madurez"></span>
+                  </figcaption>
+                </figure>
 
-              <div class="ficha-cuerpo">
-                <p class="ficha-area">
-                  Inteligencia artificial y ciencias de la computación
-                </p>
+                <div class="ficha-cuerpo">
+                  <p class="ficha-area"></p>
+                  <h3 class="ficha-titulo"></h3>
+                  <p class="ficha-resumen"></p>
+                </div>
 
-                <h3 id="ficha-titulo-comp-001" class="ficha-titulo">
-                  DeepSeek R1: razonamiento emergente con aprendizaje por
-                  refuerzo verificable
-                </h3>
-
-                <p class="ficha-resumen">
-                  DeepSeek liberó R1, un modelo de lenguaje que mostró
-                  capacidades de razonamiento paso a paso entrenadas mediante
-                  aprendizaje por refuerzo con recompensas verificables en
-                  matemáticas y código. Su publicación de código abierto y bajo
-                  costo de entrenamiento generó un debate global sobre
-                  eficiencia, acceso y competencia en IA de frontera.
-                </p>
-              </div>
-
-              <footer class="ficha-pie">
-                <p class="ficha-protagonistas">
-                  <span class="ficha-etiqueta-inline">Protagonistas:</span>
-                  DeepSeek, equipo de investigación de DeepSeek
-                </p>
-
-                <ul class="ficha-etiquetas" aria-label="Etiquetas">
-                  <li class="ficha-etiqueta">IA</li>
-                  <li class="ficha-etiqueta">razonamiento</li>
-                  <li class="ficha-etiqueta">código abierto</li>
-                  <li class="ficha-etiqueta">RLVR</li>
-                </ul>
-
-                <div class="ficha-fuente-meta">
-                  <p class="ficha-fuente">
-                    Fuente:
-                    <a
-                      class="ficha-fuente-enlace"
-                      href="https://www.c114.net.cn/industry/46756.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Andrej Karpathy: 2025 LLM Year in Review
-                    </a>
+                <footer class="ficha-pie">
+                  <p class="ficha-protagonistas">
+                    <span class="ficha-etiqueta-inline">Protagonistas:</span>
+                    <span class="ficha-protagonistas-valor"></span>
                   </p>
-                  <p class="ficha-fecha-consulta">Consultado: 2026-11-29</p>
-                </div>
 
-                <div class="ficha-acciones">
-                  <button
-                    type="button"
-                    class="ficha-btn-detalle"
-                    data-ficha-id="comp-001"
-                  >
-                    Ver ficha completa
-                  </button>
-                  <button
-                    type="button"
-                    class="ficha-btn-favorito"
-                    data-ficha-id="comp-001"
-                  >
-                    Guardar en bitácora
-                  </button>
-                </div>
-              </footer>
-            </article>
+                  <ul
+                    class="ficha-etiquetas"
+                    aria-label="Etiquetas"
+                    hidden
+                  ></ul>
+
+                  <div class="ficha-fuente-meta">
+                    <p class="ficha-fuente">
+                      Fuente:
+                      <a
+                        class="ficha-fuente-enlace"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      ></a>
+                    </p>
+                    <p class="ficha-fecha-consulta"></p>
+                  </div>
+
+                  <div class="ficha-acciones">
+                    <button type="button" class="ficha-btn-detalle">
+                      Ver ficha completa
+                    </button>
+                    <button
+                      type="button"
+                      class="ficha-btn-favorito"
+                      aria-pressed="false"
+                    >
+                      Guardar en bitácora
+                    </button>
+                  </div>
+                  <p class="ficha-feedback" role="status" hidden></p>
+                </footer>
+              </article>
+            </template>
           </div>
 
           <dialog
