@@ -18,8 +18,9 @@
 	--borde-sutil: #26282c;
 	--borde-marcado: #3b3e45;
 	--acento-marfil: #ecebe6;
+	--acento-marfil-hover: #d4d2cc;
 
-	/* --- Tipografía --- */
+	/* --- Tipografía elegante --- */
 	--fuente-titulos: "Cinzel", "Cormorant Garamond", Georgia, serif;
 	--fuente-cuerpo: "JetBrains Mono", "IBM Plex Mono", monospace;
 
@@ -151,35 +152,45 @@ ul {
 
 .nav-principal a {
 	display: inline-block;
-	padding: 0.4rem 0.6rem;
+	padding: 0.25rem 0;
+	margin-right: 0.85rem;
 	font-size: 0.72rem;
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
 	color: var(--texto-secundario);
-	border-radius: var(--radio-borde);
-	border: 1px solid transparent;
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	border-bottom: 2px solid transparent;
 	white-space: nowrap;
+	transition: color var(--transicion), border-color var(--transicion);
 }
 
 .nav-principal a:hover,
 .nav-principal a:focus-visible,
 .nav-principal a.is-active {
 	color: var(--texto-principal);
-	border-color: var(--borde-marcado);
+	background: transparent;
+	border-bottom-color: var(--borde-marcado);
 }
 
 .nav-principal a.nav-destacado {
-	background-color: var(--acento-marfil);
-	color: var(--texto-oscuro);
+	background: transparent;
+	color: var(--acento-marfil);
 	font-weight: 500;
 	margin-left: 0.35rem;
+	margin-right: 0;
+	border: none;
+	border-radius: 0;
+	border-bottom: 2px solid transparent;
 }
 
 .nav-principal a.nav-destacado:hover,
+.nav-principal a.nav-destacado:focus-visible,
 .nav-principal a.nav-destacado.is-active {
-	background-color: #d4d2cc;
-	border-color: var(--acento-marfil);
-	color: var(--texto-oscuro);
+	color: var(--acento-marfil-hover);
+	background: transparent;
+	border-bottom-color: var(--acento-marfil);
 }
 
 .menu-checkbox,
@@ -239,21 +250,20 @@ ul {
 .contexto-link,
 .contexto-btn {
 	display: inline-block;
-	padding: 0.4rem 0.58rem;
+	padding: 0.25rem 0;
+	margin-right: 0.85rem;
 	font-family: var(--fuente-cuerpo);
 	font-size: 0.72rem;
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
 	color: var(--texto-secundario);
-	background-color: transparent;
-	border-radius: var(--radio-borde);
-	border: 1px solid transparent;
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	border-bottom: 2px solid transparent;
 	cursor: pointer;
 	white-space: nowrap;
-	transition:
-		color var(--transicion),
-		background-color var(--transicion),
-		border-color var(--transicion);
+	transition: color var(--transicion), border-color var(--transicion);
 }
 
 .contexto-link:hover,
@@ -262,13 +272,21 @@ ul {
 .contexto-btn:hover,
 .contexto-btn:focus-visible {
 	color: var(--texto-principal);
-	border-color: var(--borde-marcado);
+	background: transparent;
+	border-bottom-color: var(--borde-marcado);
 }
 
 #nav-btn-alternar-vista {
-	background-color: var(--bg-elevado);
+	background: transparent;
 	color: var(--texto-principal);
-	border-color: var(--borde-marcado);
+	border: none;
+	border-radius: 0;
+	border-bottom: 2px solid transparent;
+}
+
+#nav-btn-alternar-vista:hover,
+#nav-btn-alternar-vista:focus-visible {
+	border-bottom-color: var(--borde-marcado);
 }
 
 .contexto-input,
@@ -299,7 +317,6 @@ ul {
 	white-space: nowrap;
 }
 
-/* Reemplazo limpio del nav en escritorio al salir de Inicio */
 @media (min-width: 1025px) {
 	.site-header.has-contexto-activo .nav-principal {
 		display: none;
@@ -391,11 +408,17 @@ ul {
 		gap: 5px;
 		width: 36px;
 		height: 36px;
-		padding: 7px;
+		padding: 7px 0;
 		cursor: pointer;
-		border: 1px solid var(--borde-marcado);
-		border-radius: var(--radio-borde);
-		background-color: var(--bg-elevado);
+		background: transparent;
+		border: none;
+		border-radius: 0;
+		border-bottom: 2px solid transparent;
+	}
+
+	.menu-boton:hover,
+	.menu-boton:focus-visible {
+		border-bottom-color: var(--borde-marcado);
 	}
 
 	.menu-boton .linea {
@@ -428,13 +451,14 @@ ul {
 
 	.nav-principal a {
 		display: block;
-		padding: 0.7rem 0.85rem;
+		padding: 0.5rem 0;
+		margin-right: 0;
 		font-size: 0.8rem;
 	}
 
 	.nav-principal a.nav-destacado {
 		margin-left: 0;
-		text-align: center;
+		text-align: left;
 	}
 
 	.menu-checkbox:checked ~ .nav-principal {
@@ -470,17 +494,23 @@ ul {
 		font-family: var(--fuente-cuerpo);
 		font-size: 1.1rem;
 		color: var(--texto-principal);
-		background-color: var(--bg-elevado);
-		border: 1px solid var(--borde-marcado);
-		border-radius: var(--radio-borde);
+		background: transparent;
+		border: none;
+		border-radius: 0;
+		border-bottom: 2px solid transparent;
 		cursor: pointer;
+	}
+
+	.movil-herramientas-btn:hover,
+	.movil-herramientas-btn:focus-visible {
+		border-bottom-color: var(--borde-marcado);
 	}
 
 	.movil-backdrop {
 		position: fixed;
 		inset: 0;
 		z-index: 1090;
-		background-color: rgba(0, 0, 0, 0.65);
+		background-color: rgba(14, 14, 15, 0.72);
 	}
 
 	.movil-backdrop[hidden],
@@ -540,6 +570,7 @@ ul {
 	.movil-sheet-cuerpo .contexto-btn,
 	.movil-sheet-cuerpo .contexto-link {
 		width: 100%;
+		margin-right: 0;
 		text-align: left;
 	}
 }
@@ -554,6 +585,7 @@ ul {
 		text-align: center;
 	}
 }
+
 /*
     +-----------------------------------------------------------------------+
     |                  8. DESCUBRIMIENTOS                                   |
@@ -679,25 +711,54 @@ ul {
 .ficha-acciones {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
 	gap: 0.5rem;
 }
 
-.ficha-btn-detalle,
-.ficha-btn-favorito {
-	padding: 0.4rem 0.65rem;
+.ficha-btn-detalle {
+	display: inline-block;
+	padding: 0.25rem 0;
+	margin-right: 0.85rem;
 	font-family: var(--fuente-cuerpo);
 	font-size: 0.72rem;
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
-	border-radius: var(--radio-borde);
 	cursor: pointer;
-	border: 1px solid var(--borde-marcado);
-	background-color: var(--bg-elevado);
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	border-bottom: 2px solid transparent;
 	color: var(--texto-principal);
+	transition: color var(--transicion), border-color var(--transicion);
+}
+
+.ficha-btn-detalle:hover,
+.ficha-btn-detalle:focus-visible {
+	color: var(--texto-principal);
+	background: transparent;
+	border-bottom-color: var(--borde-marcado);
 }
 
 .ficha-btn-favorito {
-	background-color: var(--acento-marfil);
-	color: var(--texto-oscuro);
-	border-color: var(--acento-marfil);
+	display: inline-block;
+	padding: 0.25rem 0;
+	font-family: var(--fuente-cuerpo);
+	font-size: 0.72rem;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	cursor: pointer;
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	border-bottom: 2px solid transparent;
+	color: var(--acento-marfil);
+	transition: color var(--transicion), border-color var(--transicion);
+}
+
+.ficha-btn-favorito:hover,
+.ficha-btn-favorito:focus-visible {
+	color: var(--acento-marfil-hover);
+	background: transparent;
+	border-bottom-color: var(--acento-marfil);
 }
