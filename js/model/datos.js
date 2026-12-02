@@ -19,7 +19,7 @@ const fichas = [
 		titulo:
 			"DeepSeek R1: razonamiento emergente con aprendizaje por refuerzo verificable",
 		anio: 2025,
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 		tipo: "AVANCE",
 		protagonistas: ["DeepSeek", "equipo de investigación de DeepSeek"],
 		resumen:
@@ -43,7 +43,7 @@ const fichas = [
 		id: "comp-002",
 		titulo: "Declaración de ética y buenas prácticas para IA en México",
 		anio: 2025,
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 		tipo: "APLICACIÓN",
 		protagonistas: [
 			"Secretaría de Ciencia, Humanidades, Tecnología e Innovación (SECIHTI)",
@@ -74,7 +74,7 @@ const fichas = [
 		titulo:
 			"Jalisco: primera entidad subnacional de América Latina en evaluar readiness de IA",
 		anio: 2026,
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 		tipo: "APLICACIÓN",
 		protagonistas: [
 			"Gobierno de Jalisco",
@@ -107,7 +107,7 @@ const fichas = [
 		titulo:
 			"Coatlique: supercomputadora pública mexicana para cómputo científico y de IA",
 		anio: 2025,
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 		tipo: "AVANCE",
 		protagonistas: [
 			"Gobierno de México",
@@ -138,7 +138,7 @@ const fichas = [
 		titulo:
 			"IA neurosimbólica para superar la 'inteligencia irregular' de los LLM",
 		anio: 2026,
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 		tipo: "INVESTIGACIÓN",
 		protagonistas: [
 			"Google DeepMind",
@@ -168,7 +168,7 @@ const fichas = [
 		titulo:
 			"Fondo InnovaTecNM: financiamiento a proyectos tecnológicos de estudiantes mexicanos",
 		anio: 2025,
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 		tipo: "APLICACIÓN",
 		protagonistas: [
 			"Tecnológico Nacional de México (TecNM)",
@@ -1230,7 +1230,7 @@ const preguntas = [
 		indiceCorrecto: 1,
 		explicacionBreve:
 			"DeepSeek R1 utilizó RLVR, una técnica que entrena al modelo con recompensas automáticas en dominios donde la respuesta correcta puede verificarse, como matemáticas y programación.",
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 	},
 	{
 		id: "preg-002",
@@ -1245,7 +1245,7 @@ const preguntas = [
 		indiceCorrecto: 1,
 		explicacionBreve:
 			"La Declaración de ética y buenas prácticas, impulsada por SECIHTI y la Agencia de Transformación Digital, establece principios no vinculantes para el uso responsable de IA en México.",
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 	},
 	{
 		id: "preg-003",
@@ -1259,7 +1259,7 @@ const preguntas = [
 		indiceCorrecto: 1,
 		explicacionBreve:
 			"Jalisco aplicó la Metodología de Evaluación de Preparación (RAM) de UNESCO, con más de 130 participantes, derivando en 21 acciones para el desarrollo ético de IA.",
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 	},
 	{
 		id: "preg-004",
@@ -1269,7 +1269,7 @@ const preguntas = [
 		indiceCorrecto: 1,
 		explicacionBreve:
 			"Coatlique contempla 14,480 GPUs y 314 petaflops de capacidad teórica, destinada a modelación climática, investigación académica y apoyo a emprendimientos.",
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 	},
 	{
 		id: "preg-005",
@@ -1284,7 +1284,7 @@ const preguntas = [
 		indiceCorrecto: 1,
 		explicacionBreve:
 			"Los LLM pueden resolver problemas de olimpiada matemática pero fallan al leer un reloj analógico. La IA neurosimbólica combina redes neuronales con razonamiento simbólico verificable para abordar esta inconsistencia.",
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 	},
 	{
 		id: "preg-006",
@@ -1299,7 +1299,7 @@ const preguntas = [
 		indiceCorrecto: 1,
 		explicacionBreve:
 			"El Fondo InnovaTecNM selecciona proyectos estudiantiles para recibir financiamiento, acompañamiento técnico y vinculación con el sector productivo.",
-		area: "Inteligencia artificial y ciencias de la computación",
+		area: "IA y ciencias de la computación",
 	},
 	{
 		id: "preg-007",
