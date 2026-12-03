@@ -16,8 +16,16 @@ function crearFicha(ficha) {
 	nodo.setAttribute("aria-labelledby", titulo.id);
 
 	const img = q(".ficha-imagen");
-	img.src = ficha.imagen;
+	// img.src = ficha.imagen || "";
 	img.alt = "Imagen de " + ficha.titulo;
+	img.addEventListener(
+		"error",
+		() => {
+			img.removeAttribute("src");
+			img.classList.add("ficha-imagen--sin-recurso");
+		},
+		{ once: true },
+	);
 
 	// q(".ficha-id").textContent = ficha.id;
 	q(".ficha-anio").textContent = ficha.anio;
