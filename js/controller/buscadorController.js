@@ -1,10 +1,7 @@
-/*
-	+-----------------------------------------------------------------------+
-	|       CONTROLADOR DE BÚSQUEDA, PAGINACIÓN Y ANIMACIÓN DE FICHAS      |
-	+-----------------------------------------------------------------------+
-*/
+// js/controller/buscadorController.js
 import { fichas } from "../model/datos.js";
 import { renderFicha } from "./datosController.js";
+import { obtenerFavoritos } from "./bitacoraController.js";
 
 const POR_PAGINA = 6;
 
@@ -39,15 +36,12 @@ function resolverElementos() {
 		mazo.className = "mazo-solitario";
 		mazo.setAttribute("aria-hidden", "true");
 		mazo.innerHTML = `
-			<span class="mazo-solitario__carta"></span>
-			<span class="mazo-solitario__carta"></span>
-			<span class="mazo-solitario__carta"></span>
-		`;
-		if (paginacion) {
-			paginacion.appendChild(mazo);
-		} else {
-			seccionDescubrimientos.appendChild(mazo);
-		}
+      <span class="mazo-solitario__carta"></span>
+      <span class="mazo-solitario__carta"></span>
+      <span class="mazo-solitario__carta"></span>
+    `;
+		if (paginacion) paginacion.appendChild(mazo);
+		else seccionDescubrimientos.appendChild(mazo);
 	}
 
 	els = {
@@ -70,18 +64,18 @@ function resolverElementos() {
 }
 
 function poblarSelects() {
-	const areas = [...new Set(fichas.map((f) => f.area))].sort((a, b) =>
-		a.localeCompare(b, "es")
+	const areas = [...new Set(fichas.map(f => f.area))].sort((a, b) =>
+		a.localeCompare(b, "es"),
 	);
-	const tipos = [...new Set(fichas.map((f) => f.tipo))].sort((a, b) =>
-		a.localeCompare(b, "es")
+	const tipos = [...new Set(fichas.map(f => f.tipo))].sort((a, b) =>
+		a.localeCompare(b, "es"),
 	);
 
 	if (els.area) {
 		els.area
 			.querySelectorAll("option:not([value='Todas'])")
-			.forEach((o) => o.remove());
-		areas.forEach((a) => {
+			.forEach(o => o.remove());
+		areas.forEach(a => {
 			const opt = document.createElement("option");
 			opt.value = a;
 			opt.textContent = a;
@@ -92,8 +86,8 @@ function poblarSelects() {
 	if (els.tipo) {
 		els.tipo
 			.querySelectorAll("option:not([value='Todos'])")
-			.forEach((o) => o.remove());
-		tipos.forEach((t) => {
+			.forEach(o => o.remove());
+		tipos.forEach(t => {
 			const opt = document.createElement("option");
 			opt.value = t;
 			opt.textContent = t;
@@ -110,11 +104,11 @@ function comparador(ficha, texto) {
 	if (!texto) return true;
 	const t = normalizar(texto);
 	const enTitulo = normalizar(ficha.titulo).includes(t);
-	const enProtagonistas = (ficha.protagonistas ?? []).some((p) =>
-		normalizar(p).includes(t)
+	const enProtagonistas = (ficha.protagonistas ?? []).some(p =>
+		normalizar(p).includes(t),
 	);
-	const enEtiquetas = (ficha.etiquetas ?? []).some((e) =>
-		normalizar(e).includes(t)
+	const enEtiquetas = (ficha.etiquetas ?? []).some(e =>
+		normalizar(e).includes(t),
 	);
 	return enTitulo || enProtagonistas || enEtiquetas;
 }
@@ -138,7 +132,7 @@ function ordenarLista(lista, orden) {
 
 function getResultados() {
 	const texto = normalizar(estado.texto);
-	const filtradas = fichas.filter((f) => {
+	const filtradas = fichas.filter(f => {
 		const okTexto = comparador(f, texto);
 		const okArea = estado.area === "Todas" || f.area === estado.area;
 		const okTipo = estado.tipo === "Todos" || f.tipo === estado.tipo;
@@ -163,40 +157,14 @@ function sinResultados(n) {
 
 function actualizarPaginacion(total, totalPaginas) {
 	if (!els.paginacion) return;
-	const mostrarPaginacion = total > POR_PAGINA;
-	els.paginacion.hidden = !mostrarPaginacion;
-
-	// Asegura que el mazo quede abajo a la derecha de la sección aunque no haya paginación
-	if (els.mazo && els.seccion) {
-		if (mostrarPaginacion && els.paginacion) {
-			els.mazo.style.position = "absolute";
-			els.mazo.style.right = "0";
-			els.mazo.style.bottom = "";
-			els.mazo.style.top = "50%";
-			els.mazo.style.transform = "translateY(-50%)";
-			if (els.mazo.parentElement !== els.paginacion) {
-				els.paginacion.appendChild(els.mazo);
-			}
-		} else {
-			els.mazo.style.position = "static";
-			els.mazo.style.alignSelf = "flex-end";
-			els.mazo.style.marginTop = "var(--espacio-md)";
-			els.mazo.style.transform = "none";
-			if (els.mazo.parentElement !== els.seccion) {
-				els.seccion.appendChild(els.mazo);
-			}
-		}
-	}
+	els.paginacion.hidden = total <= POR_PAGINA;
 
 	if (els.indicadorPagina) {
 		els.indicadorPagina.textContent = `Página ${estado.pagina + 1} de ${totalPaginas}`;
 	}
-	if (els.btnAnterior) {
-		els.btnAnterior.disabled = estado.pagina <= 0;
-	}
-	if (els.btnSiguiente) {
+	if (els.btnAnterior) els.btnAnterior.disabled = estado.pagina <= 0;
+	if (els.btnSiguiente)
 		els.btnSiguiente.disabled = estado.pagina >= totalPaginas - 1;
-	}
 }
 
 function pulsarMazoSolitario() {
@@ -211,9 +179,8 @@ function pulsarMazoSolitario() {
 
 function animarDesdeMazoSolitario() {
 	if (!els?.contenedor || prefiereMovimientoReducido()) return;
-
 	const tarjetas = Array.from(
-		els.contenedor.querySelectorAll(".ficha-descubrimiento")
+		els.contenedor.querySelectorAll(".ficha-descubrimiento"),
 	);
 	if (!tarjetas.length) return;
 
@@ -222,16 +189,20 @@ function animarDesdeMazoSolitario() {
 	const mazoRect = els.mazo?.getBoundingClientRect();
 	const destinoFallbackX = (window.innerWidth || 1024) - 48;
 	const destinoFallbackY =
-		(els.paginacion?.getBoundingClientRect().top ?? window.innerHeight - 60);
+		els.paginacion?.getBoundingClientRect().top ?? window.innerHeight - 60;
 
-	const origenX = mazoRect ? mazoRect.left + mazoRect.width / 2 : destinoFallbackX;
-	const origenY = mazoRect ? mazoRect.top + mazoRect.height / 2 : destinoFallbackY;
+	const origenX = mazoRect
+		? mazoRect.left + mazoRect.width / 2
+		: destinoFallbackX;
+	const origenY = mazoRect
+		? mazoRect.top + mazoRect.height / 2
+		: destinoFallbackY;
 
 	tarjetas.forEach((tarjeta, idx) => {
 		tarjeta.classList.remove(
 			"is-ficha-entrando",
 			"is-ficha-visible",
-			"is-mazo-animando"
+			"is-mazo-animando",
 		);
 
 		const rect = tarjeta.getBoundingClientRect();
@@ -249,7 +220,7 @@ function animarDesdeMazoSolitario() {
 
 	window.requestAnimationFrame(() => {
 		window.requestAnimationFrame(() => {
-			tarjetas.forEach((tarjeta) => {
+			tarjetas.forEach(tarjeta => {
 				tarjeta.classList.remove("is-mazo-origen");
 				tarjeta.classList.add("is-mazo-animando");
 			});
@@ -259,9 +230,8 @@ function animarDesdeMazoSolitario() {
 
 function animarLlegadaPorScroll(direccion = "abajo") {
 	if (!els?.contenedor || prefiereMovimientoReducido()) return;
-
 	const tarjetas = Array.from(
-		els.contenedor.querySelectorAll(".ficha-descubrimiento")
+		els.contenedor.querySelectorAll(".ficha-descubrimiento"),
 	);
 	if (!tarjetas.length) return;
 
@@ -269,7 +239,11 @@ function animarLlegadaPorScroll(direccion = "abajo") {
 	const total = tarjetas.length;
 
 	tarjetas.forEach((tarjeta, idx) => {
-		tarjeta.classList.remove("is-mazo-origen", "is-mazo-animando", "is-ficha-visible");
+		tarjeta.classList.remove(
+			"is-mazo-origen",
+			"is-mazo-animando",
+			"is-ficha-visible",
+		);
 		const ordenRelativo = esSubida ? total - 1 - idx : idx;
 		const retrasoMs = 140 + ordenRelativo * 55;
 
@@ -280,7 +254,7 @@ function animarLlegadaPorScroll(direccion = "abajo") {
 
 	window.requestAnimationFrame(() => {
 		window.requestAnimationFrame(() => {
-			tarjetas.forEach((tarjeta) => {
+			tarjetas.forEach(tarjeta => {
 				tarjeta.classList.add("is-ficha-visible");
 			});
 		});
@@ -288,17 +262,13 @@ function animarLlegadaPorScroll(direccion = "abajo") {
 }
 
 function render(resetearPagina = true, modoAnimacion = "mazo") {
-	if (resetearPagina) {
-		estado.pagina = 0;
-	}
+	if (resetearPagina) estado.pagina = 0;
 
 	const resultados = getResultados();
 	const total = resultados.length;
 	const totalPaginas = Math.max(1, Math.ceil(total / POR_PAGINA));
 
-	if (estado.pagina >= totalPaginas) {
-		estado.pagina = totalPaginas - 1;
-	}
+	if (estado.pagina >= totalPaginas) estado.pagina = totalPaginas - 1;
 
 	const inicio = estado.pagina * POR_PAGINA;
 	const recorte = resultados.slice(inicio, inicio + POR_PAGINA);
@@ -308,12 +278,10 @@ function render(resetearPagina = true, modoAnimacion = "mazo") {
 	actualizarPaginacion(total, totalPaginas);
 
 	if (els.contenedor) {
-		renderFicha(recorte, els.contenedor);
-		if (modoAnimacion === "scroll") {
+		renderFicha(recorte, els.contenedor, obtenerFavoritos());
+		if (modoAnimacion === "scroll")
 			animarLlegadaPorScroll(estado.direccionScroll);
-		} else if (modoAnimacion === "mazo") {
-			animarDesdeMazoSolitario();
-		}
+		else if (modoAnimacion === "mazo") animarDesdeMazoSolitario();
 	}
 }
 
@@ -335,7 +303,7 @@ function limpiarFiltros() {
 function observarScrollYBotonesSeccion() {
 	const scroller = document.querySelector("main");
 
-	const dispararSiEntraDescubrimientos = (direccion) => {
+	const dispararSiEntraDescubrimientos = direccion => {
 		if (!els?.seccion) return;
 		const rect = els.seccion.getBoundingClientRect();
 		const altoVisible = window.innerHeight || 800;
@@ -354,11 +322,9 @@ function observarScrollYBotonesSeccion() {
 			"scroll",
 			() => {
 				const actual = scroller.scrollTop;
-				if (actual > ultimoScrollTopMain + 2) {
-					estado.direccionScroll = "abajo";
-				} else if (actual < ultimoScrollTopMain - 2) {
+				if (actual > ultimoScrollTopMain + 2) estado.direccionScroll = "abajo";
+				else if (actual < ultimoScrollTopMain - 2)
 					estado.direccionScroll = "arriba";
-				}
 				ultimoScrollTopMain = actual;
 
 				if (!els?.seccion) return;
@@ -371,11 +337,11 @@ function observarScrollYBotonesSeccion() {
 				}
 				entrandoPrevio = ahoraVisible;
 			},
-			{ passive: true }
+			{ passive: true },
 		);
 	}
 
-	document.addEventListener("click", (e) => {
+	document.addEventListener("click", e => {
 		const enlace = e.target.closest("a[href^='#'], [data-nav-seccion]");
 		if (!enlace || !scroller) return;
 
@@ -391,57 +357,50 @@ function observarScrollYBotonesSeccion() {
 
 		const scrollerRect = scroller.getBoundingClientRect();
 		const destinoRect = destinoEl.getBoundingClientRect();
-		const destinoAbs = scroller.scrollTop + (destinoRect.top - scrollerRect.top);
+		const destinoAbs =
+			scroller.scrollTop + (destinoRect.top - scrollerRect.top);
 		const dir = destinoAbs >= scroller.scrollTop ? "abajo" : "arriba";
 
 		if (idDestino === "descubrimientos") {
 			estado.direccionScroll = dir;
-			setTimeout(() => {
-				animarLlegadaPorScroll(dir);
-			}, 380);
+			setTimeout(() => animarLlegadaPorScroll(dir), 380);
 		} else {
-			setTimeout(() => {
-				dispararSiEntraDescubrimientos(dir);
-			}, 380);
+			setTimeout(() => dispararSiEntraDescubrimientos(dir), 380);
 		}
 	});
 }
 
 function vincularEventos() {
 	if (els.buscar) {
-		els.buscar.addEventListener("input", (e) => {
+		els.buscar.addEventListener("input", e => {
 			estado.texto = e.target.value;
 			clearTimeout(debounceId);
-			debounceId = setTimeout(() => {
-				render(true, "mazo");
-			}, 120);
+			debounceId = setTimeout(() => render(true, "mazo"), 120);
 		});
 	}
 
 	if (els.area) {
-		els.area.addEventListener("change", (e) => {
+		els.area.addEventListener("change", e => {
 			estado.area = e.target.value;
 			render(true, "mazo");
 		});
 	}
 
 	if (els.tipo) {
-		els.tipo.addEventListener("change", (e) => {
+		els.tipo.addEventListener("change", e => {
 			estado.tipo = e.target.value;
 			render(true, "mazo");
 		});
 	}
 
 	if (els.orden) {
-		els.orden.addEventListener("change", (e) => {
+		els.orden.addEventListener("change", e => {
 			estado.orden = e.target.value;
 			render(true, "mazo");
 		});
 	}
 
-	if (els.btnLimpiar) {
-		els.btnLimpiar.addEventListener("click", limpiarFiltros);
-	}
+	if (els.btnLimpiar) els.btnLimpiar.addEventListener("click", limpiarFiltros);
 
 	if (els.btnAnterior) {
 		els.btnAnterior.addEventListener("click", () => {
@@ -456,7 +415,7 @@ function vincularEventos() {
 		els.btnSiguiente.addEventListener("click", () => {
 			const totalPaginas = Math.max(
 				1,
-				Math.ceil(getResultados().length / POR_PAGINA)
+				Math.ceil(getResultados().length / POR_PAGINA),
 			);
 			if (estado.pagina < totalPaginas - 1) {
 				estado.pagina += 1;
@@ -464,6 +423,20 @@ function vincularEventos() {
 			}
 		});
 	}
+
+	document.addEventListener("favoritos:actualizados", () => {
+		// Re-sincroniza el estado visual de los botones visibles sin repintar todo
+		const favs = obtenerFavoritos();
+		document.querySelectorAll(".ficha-btn-favorito").forEach(btn => {
+			const id = btn.dataset.fichaId;
+			if (!id) return;
+			const esFav = favs.has(String(id));
+			btn.setAttribute("aria-pressed", String(esFav));
+			btn.classList.toggle("is-favorito", esFav);
+			const icono = btn.querySelector(".ficha-corazon-icono");
+			if (icono) icono.textContent = esFav ? "♥" : "♡";
+		});
+	});
 }
 
 function init() {

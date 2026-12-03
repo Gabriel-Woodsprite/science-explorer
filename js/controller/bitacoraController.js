@@ -1,8 +1,9 @@
 // js/controller/bitacoraController.js
 import { fichas } from "../model/datos.js";
+import { renderFicha } from "./datosController.js";
 
-const CLAVE_FAVORITOS = "scienceExplorerFavoritos";
-const CLAVE_NOTAS = "scienceExplorerNotas";
+const CLAVE_FAVORITOS = "science_explorer_favoritos";
+const CLAVE_NOTAS = "science_explorer_notas";
 
 // ---------- Persistencia segura ----------
 function leerJSON(clave, fallback) {
@@ -26,26 +27,43 @@ function escribirJSON(clave, valor) {
 }
 
 // ---------- Favoritos ----------
-function leerFavoritos() {
+function obtenerFavoritos() {
 	const lista = leerJSON(CLAVE_FAVORITOS, []);
-	return Array.isArray(lista) ? lista : [];
+	return new Set(Array.isArray(lista) ? lista.map(String) : []);
 }
 
-function guardarFavoritos(lista) {
-	escribirJSON(CLAVE_FAVORITOS, lista);
+function guardarFavoritos(setFav) {
+	escribirJSON(CLAVE_FAVORITOS, [...setFav]);
 }
 
 function esFavorito(id) {
-	return leerFavoritos().includes(id);
+	return obtenerFavoritos().has(String(id));
 }
 
-function alternarFavorito(id) {
-	const actuales = leerFavoritos();
-	const nuevos = actuales.includes(id)
-		? actuales.filter(x => x !== id)
-		: [...actuales, id];
-	guardarFavoritos(nuevos);
-	return nuevos.includes(id);
+function alternarFavorito(fichaId) {
+	const id = String(fichaId);
+	const favs = obtenerFavoritos();
+	const nuevoEstado = !favs.has(id);
+	if (nuevoEstado) favs.add(id);
+	else favs.delete(id);
+	guardarFavoritos(favs);
+
+	document
+		.querySelectorAll(`.ficha-btn-favorito[data-ficha-id="${CSS.escape(id)}"]`)
+		.forEach(btn => {
+			// Importamos aplicarEstadoFavorito de forma perezosa para no crear ciclo
+			import("./datosController.js").then(({ aplicarEstadoFavorito }) => {
+				aplicarEstadoFavorito(btn, nuevoEstado);
+			});
+		});
+
+	document.dispatchEvent(
+		new CustomEvent("favoritos:actualizados", {
+			detail: { id, esFav: nuevoEstado },
+		}),
+	);
+
+	return nuevoEstado;
 }
 
 // ---------- Notas ----------
@@ -82,8 +100,7 @@ function actualizarNota(id, cambios) {
 }
 
 function eliminarNota(id) {
-	const notas = leerNotas().filter(n => n.id !== id);
-	guardarNotas(notas);
+	guardarNotas(leerNotas().filter(n => n.id !== id));
 }
 
 function borrarBitacora() {
@@ -91,46 +108,29 @@ function borrarBitacora() {
 	localStorage.removeItem(CLAVE_NOTAS);
 }
 
-// ---------- UI: estado de botones de favorito ----------
-function actualizarBotonFavorito(btn, esFav) {
-	btn.setAttribute("aria-pressed", String(esFav));
-	btn.textContent = esFav ? "Quitar de bitácora" : "Guardar en bitácora";
-}
-
-function sincronizarBotonesFavorito(raiz = document) {
-	raiz.querySelectorAll(".ficha-btn-favorito").forEach(btn => {
-		const id = btn.dataset.fichaId;
-		if (id) actualizarBotonFavorito(btn, esFavorito(id));
-	});
-}
-
-// ---------- Delegación de eventos sobre el contenedor de fichas ----------
+// ---------- Delegación de favoritos en Biblioteca ----------
 function conectarFavoritosBiblioteca() {
-	const contenedor = document.getElementById("contenedor-fichas");
-	if (!contenedor) return;
+	const cont = document.getElementById("contenedor-fichas");
+	if (!cont || cont.dataset.favoritosVinculados === "true") return;
+	cont.dataset.favoritosVinculados = "true";
 
-	contenedor.addEventListener("click", e => {
+	cont.addEventListener("click", e => {
 		const btn = e.target.closest(".ficha-btn-favorito");
 		if (!btn) return;
 		const id = btn.dataset.fichaId;
 		if (!id) return;
-		const esFav = alternarFavorito(id);
-		actualizarBotonFavorito(btn, esFav);
-		document.dispatchEvent(
-			new CustomEvent("favoritos:actualizados", { detail: { id, esFav } }),
-		);
+		alternarFavorito(id);
 	});
 }
 
-// ---------- Render de la sección Bitácora ----------
+// ---------- Render Bitácora ----------
 function renderFavoritosBitacora() {
 	const cont = document.getElementById("bitacora-favoritos-lista");
 	if (!cont) return;
-	const ids = leerFavoritos();
+	const ids = [...obtenerFavoritos()];
 	const items = ids.map(id => fichas.find(f => f.id === id)).filter(Boolean);
 
 	cont.replaceChildren();
-
 	if (items.length === 0) {
 		const p = document.createElement("p");
 		p.className = "bitacora-vacia";
@@ -143,7 +143,6 @@ function renderFavoritosBitacora() {
 	items.forEach(f => {
 		const art = document.createElement("article");
 		art.className = "bitacora-item";
-		art.dataset.id = f.id;
 
 		const h = document.createElement("h3");
 		h.textContent = f.titulo;
@@ -237,7 +236,61 @@ function renderBitacora() {
 	renderNotasBitacora();
 }
 
-// ---------- Delegación de eventos sobre la bitácora ----------
+// ---------- Formulario y borrar ----------
+function poblarSelectDescubrimientos() {
+	const sel = document.getElementById("nota-descubrimiento");
+	if (!sel || sel.options.length > 1) return;
+	const frag = document.createDocumentFragment();
+	[...fichas]
+		.sort((a, b) => a.titulo.localeCompare(b.titulo, "es"))
+		.forEach(f => {
+			const opt = document.createElement("option");
+			opt.value = f.id;
+			opt.textContent = f.titulo;
+			frag.appendChild(opt);
+		});
+	sel.appendChild(frag);
+}
+
+function conectarFormularioNotas() {
+	const form = document.getElementById("form-nota");
+	if (!form) return;
+
+	form.addEventListener("submit", e => {
+		e.preventDefault();
+		const titulo = form.titulo.value.trim();
+		const texto = form.texto.value.trim();
+		const descubrimientoId = form.descubrimientoId.value || null;
+
+		if (titulo.length < 3 || titulo.length > 80) {
+			alert("El título debe tener entre 3 y 80 caracteres.");
+			return;
+		}
+		if (texto.length < 10 || texto.length > 500) {
+			alert("El texto debe tener entre 10 y 500 caracteres.");
+			return;
+		}
+
+		crearNota({ titulo, texto, descubrimientoId });
+		form.reset();
+		renderNotasBitacora();
+	});
+
+	const btnBorrar = document.getElementById("btn-borrar-bitacora");
+	if (btnBorrar) {
+		btnBorrar.addEventListener("click", () => {
+			const ok = window.confirm(
+				"¿Borrar todos los favoritos y notas? Esta acción no se puede deshacer.",
+			);
+			if (!ok) return;
+			borrarBitacora();
+			renderBitacora();
+			document.dispatchEvent(new CustomEvent("favoritos:actualizados"));
+		});
+	}
+}
+
+// ---------- Delegación en Bitácora ----------
 function conectarEventosBitacora() {
 	const sec = document.getElementById("bitacora");
 	if (!sec) return;
@@ -247,13 +300,11 @@ function conectarEventosBitacora() {
 		if (quitar) {
 			alternarFavorito(quitar.dataset.fichaId);
 			renderBitacora();
-			sincronizarBotonesFavorito();
 			return;
 		}
 
 		const ver = e.target.closest(".bitacora-btn-ver");
 		if (ver) {
-			// Reutiliza el modal de detalle de Biblioteca
 			document.dispatchEvent(
 				new CustomEvent("ficha:abrir-detalle", {
 					detail: { id: ver.dataset.fichaId },
@@ -264,8 +315,7 @@ function conectarEventosBitacora() {
 
 		const eliminar = e.target.closest(".nota-btn-eliminar");
 		if (eliminar) {
-			const ok = window.confirm("¿Eliminar esta nota?");
-			if (!ok) return;
+			if (!window.confirm("¿Eliminar esta nota?")) return;
 			eliminarNota(eliminar.dataset.id);
 			renderBitacora();
 			return;
@@ -284,25 +334,30 @@ function conectarEventosBitacora() {
 function initBitacora() {
 	conectarFavoritosBiblioteca();
 	conectarEventosBitacora();
-	sincronizarBotonesFavorito();
+	poblarSelectDescubrimientos();
+	conectarFormularioNotas();
 	renderBitacora();
 
 	document.addEventListener("favoritos:actualizados", () => {
 		renderFavoritosBitacora();
+	});
+
+	document.addEventListener("notas:actualizadas", () => {
+		renderNotasBitacora();
 	});
 }
 
 export {
 	initBitacora,
 	renderBitacora,
-	leerFavoritos,
+	obtenerFavoritos,
 	esFavorito,
 	alternarFavorito,
 	crearNota,
 	actualizarNota,
 	eliminarNota,
 	borrarBitacora,
-	sincronizarBotonesFavorito,
+	renderFicha, // re-export por conveniencia si lo necesitas
 	CLAVE_FAVORITOS,
 	CLAVE_NOTAS,
 };

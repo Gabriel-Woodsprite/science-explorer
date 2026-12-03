@@ -1,82 +1,29 @@
-import { esFavorito } from "./bitacoraController.js";
-const CLAVE_FAVORITOS = "science_explorer_favoritos";
+// js/controller/datosController.js
 
-function obtenerFavoritos() {
-	try {
-		const guardados = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || "[]");
-		return new Set(Array.isArray(guardados) ? guardados.map(String) : []);
-	} catch {
-		return new Set();
-	}
-}
-
-function guardarFavoritos(setFavoritos) {
-	try {
-		localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify([...setFavoritos]));
-	} catch {
-		// Ignorar si el almacenamiento está bloqueado
-	}
-}
-
-function aplicarEstadoFavorito(btn, esFavorito) {
+function aplicarEstadoFavorito(btn, esFav) {
 	if (!btn) return;
-	btn.setAttribute("aria-pressed", String(esFavorito));
-	btn.classList.toggle("is-favorito", esFavorito);
-	const texto = esFavorito ? "Quitar de favoritos" : "Guardar en favoritos";
+	btn.setAttribute("aria-pressed", String(esFav));
+	btn.classList.toggle("is-favorito", esFav);
+	const texto = esFav ? "Quitar de favoritos" : "Guardar en favoritos";
 	btn.title = texto;
 	btn.setAttribute("aria-label", texto);
 
 	const icono = btn.querySelector(".ficha-corazon-icono");
-	if (icono) {
-		icono.textContent = esFavorito ? "♥" : "♡";
-	} else {
-		btn.textContent = esFavorito ? "♥" : "♡";
-	}
+	if (icono) icono.textContent = esFav ? "♥" : "♡";
+	else btn.textContent = esFav ? "♥" : "♡";
 
 	const tarjeta = btn.closest(".ficha-descubrimiento");
 	if (tarjeta) {
-		tarjeta.classList.toggle("is-favorito", esFavorito);
-		tarjeta.dataset.favorito = String(esFavorito);
+		tarjeta.classList.toggle("is-favorito", esFav);
+		tarjeta.dataset.favorito = String(esFav);
 	}
-}
-
-function alternarFavorito(fichaId) {
-	const id = String(fichaId);
-	const favoritos = obtenerFavoritos();
-	const nuevoEstado = !favoritos.has(id);
-
-	if (nuevoEstado) {
-		favoritos.add(id);
-	} else {
-		favoritos.delete(id);
-	}
-
-	guardarFavoritos(favoritos);
-
-	document
-		.querySelectorAll(`.ficha-btn-favorito[data-ficha-id="${CSS.escape(id)}"]`)
-		.forEach(btn => aplicarEstadoFavorito(btn, nuevoEstado));
-
-	return nuevoEstado;
-}
-
-function vincularEventosContenedor(cont) {
-	if (!cont || cont.dataset.favoritosVinculados === "true") return;
-	cont.dataset.favoritosVinculados = "true";
-
-	cont.addEventListener("click", e => {
-		const btnFav = e.target.closest(".ficha-btn-favorito");
-		if (!btnFav) return;
-		const fichaId = btnFav.dataset.fichaId;
-		if (!fichaId) return;
-		alternarFavorito(fichaId);
-	});
 }
 
 function crearFicha(ficha) {
 	const tpl = document.getElementById("tpl-ficha-card");
 	if (!tpl?.content?.firstElementChild) {
-		throw new Error("No se encontró #tpl-ficha-card en el DOM");
+		console.error("No se encontró #tpl-ficha-card en el DOM");
+		return null;
 	}
 	const nodo = tpl.content.firstElementChild.cloneNode(true);
 	const q = sel => nodo.querySelector(sel);
@@ -88,12 +35,6 @@ function crearFicha(ficha) {
 			b.dataset.fichaId = ficha.id;
 		});
 
-	const btnFavorito = q(".ficha-btn-favorito");
-	if (btnFavorito) {
-		const esFavorito = obtenerFavoritos().has(String(ficha.id));
-		aplicarEstadoFavorito(btnFavorito, esFavorito);
-	}
-
 	const titulo = q(".ficha-titulo");
 	if (titulo) {
 		titulo.textContent = ficha.titulo || "";
@@ -103,9 +44,7 @@ function crearFicha(ficha) {
 
 	const img = q(".ficha-imagen");
 	if (img) {
-		if (ficha.imagen) {
-			img.src = ficha.imagen;
-		}
+		if (ficha.imagen) img.src = ficha.imagen;
 		img.alt = "Imagen de " + (ficha.titulo || "descubrimiento");
 		img.addEventListener(
 			"error",
@@ -135,12 +74,11 @@ function crearFicha(ficha) {
 	const ulEtiquetas = q(".ficha-etiquetas");
 	if (ulEtiquetas && Array.isArray(ficha.etiquetas) && ficha.etiquetas.length) {
 		ficha.etiquetas.forEach(txt => {
-			const li = document.createElement("LI");
+			const li = document.createElement("li");
 			li.className = "ficha-etiqueta";
 			li.textContent = txt;
 			ulEtiquetas.appendChild(li);
 		});
-
 		ulEtiquetas.hidden = false;
 	}
 
@@ -155,42 +93,33 @@ function crearFicha(ficha) {
 			: "";
 	}
 
-	const btnFav = nodo.querySelector(".ficha-btn-favorito");
-	if (btnFav && esFavorito(ficha.id)) {
-		btnFav.setAttribute("aria-pressed", "true");
-		btnFav.textContent = "Quitar de Bitácoraaa";
-	}
-
 	return nodo;
 }
 
-function renderFicha(lista, contenedorDestino) {
+function renderFicha(lista, contenedorDestino, setFavoritos) {
 	const cont =
 		contenedorDestino || document.getElementById("contenedor-fichas");
 	if (!cont || !Array.isArray(lista)) return;
 
-	vincularEventosContenedor(cont);
-
 	const frag = document.createDocumentFragment();
 	lista.forEach(f => {
-		try {
-			frag.appendChild(crearFicha(f));
-		} catch (err) {
-			console.error("Error al crear ficha:", f?.id, err);
-		}
+		const nodo = crearFicha(f);
+		if (!nodo) return;
+		const btnFav = nodo.querySelector(".ficha-btn-favorito");
+		const esFav = setFavoritos ? setFavoritos.has(String(f.id)) : false;
+		aplicarEstadoFavorito(btnFav, esFav);
+		frag.appendChild(nodo);
 	});
 	cont.replaceChildren(frag);
 }
 
 function renderCientifico() {}
-
 function renderHito() {}
 
 export {
+	crearFicha,
 	renderFicha,
+	aplicarEstadoFavorito,
 	renderCientifico,
 	renderHito,
-	obtenerFavoritos,
-	alternarFavorito,
-	aplicarEstadoFavorito,
 };
