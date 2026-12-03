@@ -1,3 +1,4 @@
+import { esFavorito } from "./bitacoraController.js";
 const CLAVE_FAVORITOS = "science_explorer_favoritos";
 
 function obtenerFavoritos() {
@@ -118,11 +119,15 @@ function crearFicha(ficha) {
 
 	if (q(".ficha-anio")) q(".ficha-anio").textContent = ficha.anio ?? "";
 	if (q(".ficha-tipo")) q(".ficha-tipo").textContent = ficha.tipo ?? "";
-	if (q(".ficha-madurez")) q(".ficha-madurez").textContent = ficha.estadoMadurez ?? "";
+	if (q(".ficha-madurez"))
+		q(".ficha-madurez").textContent = ficha.estadoMadurez ?? "";
 	if (q(".ficha-area")) q(".ficha-area").textContent = ficha.area ?? "";
-	if (q(".ficha-resumen")) q(".ficha-resumen").textContent = ficha.resumen ?? "";
+	if (q(".ficha-resumen"))
+		q(".ficha-resumen").textContent = ficha.resumen ?? "";
 	if (q(".ficha-protagonistas-valor")) {
-		q(".ficha-protagonistas-valor").textContent = Array.isArray(ficha.protagonistas)
+		q(".ficha-protagonistas-valor").textContent = Array.isArray(
+			ficha.protagonistas,
+		)
 			? ficha.protagonistas.join(", ")
 			: (ficha.protagonistas ?? "");
 	}
@@ -150,11 +155,18 @@ function crearFicha(ficha) {
 			: "";
 	}
 
+	const btnFav = nodo.querySelector(".ficha-btn-favorito");
+	if (btnFav && esFavorito(ficha.id)) {
+		btnFav.setAttribute("aria-pressed", "true");
+		btnFav.textContent = "Quitar de Bitácoraaa";
+	}
+
 	return nodo;
 }
 
 function renderFicha(lista, contenedorDestino) {
-	const cont = contenedorDestino || document.getElementById("contenedor-fichas");
+	const cont =
+		contenedorDestino || document.getElementById("contenedor-fichas");
 	if (!cont || !Array.isArray(lista)) return;
 
 	vincularEventosContenedor(cont);
@@ -170,9 +182,9 @@ function renderFicha(lista, contenedorDestino) {
 	cont.replaceChildren(frag);
 }
 
-function renderCientifico() { }
+function renderCientifico() {}
 
-function renderHito() { }
+function renderHito() {}
 
 export {
 	renderFicha,
