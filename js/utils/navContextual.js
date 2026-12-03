@@ -38,18 +38,24 @@ const METADATOS_SECCIONES = {
 let seccionActualId = "inicio";
 let mostrandoMenuSecciones = false;
 let bloqueoScrollTimer = null;
+let animandoPasoSeccion = false;
+
+function obtenerContenedorScroll() {
+    return document.querySelector("main") || document.scrollingElement || document.documentElement;
+}
 
 /*
     +-----------------------------------------------------------------------+
     |                     CONTROL DE ESTADO Y VISTA                         |
     +-----------------------------------------------------------------------+
 */
-function bloquearScrollTemporalmente(ms = 700) {
+function bloquearScrollTemporalmente(ms = 750) {
     if (bloqueoScrollTimer) {
         clearTimeout(bloqueoScrollTimer);
     }
     bloqueoScrollTimer = setTimeout(() => {
         bloqueoScrollTimer = null;
+        animandoPasoSeccion = false;
     }, ms);
 }
 
@@ -134,6 +140,33 @@ function activarPanelSeccion(seccionId, resetearMenu = true) {
     renderizarVistaContextual();
 }
 
+function desplazarAElemento(elemento, activarSeccionId = null) {
+    const scroller = obtenerContenedorScroll();
+    if (!elemento || !scroller) return;
+
+    const scrollerRect = scroller.getBoundingClientRect();
+    const elemRect = elemento.getBoundingClientRect();
+    const destinoTop = scroller.scrollTop + (elemRect.top - scrollerRect.top);
+
+    animandoPasoSeccion = true;
+    bloquearScrollTemporalmente(760);
+
+    if (activarSeccionId && METADATOS_SECCIONES[activarSeccionId]) {
+        activarPanelSeccion(activarSeccionId, true);
+    }
+
+    scroller.scrollTo({
+        top: Math.max(0, destinoTop),
+        behavior: "smooth",
+    });
+}
+
+function desplazarASeccion(seccionId) {
+    const objetivo = document.getElementById(seccionId);
+    if (!objetivo) return;
+    desplazarAElemento(objetivo, seccionId);
+}
+
 /*
     +-----------------------------------------------------------------------+
     |                  SINCRONIZACIÓN Y ACCIONES RÁPIDAS                    |
@@ -143,7 +176,9 @@ function vincularBotonAlternarVista() {
     const btnAlternar = document.getElementById("nav-btn-alternar-vista");
     if (!btnAlternar) return;
 
-    btnAlternar.addEventListener("click", () => {
+    btnAlternar.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         if (seccionActualId === "inicio") return;
         mostrandoMenuSecciones = !mostrandoMenuSecciones;
         renderizarVistaContextual();
@@ -226,15 +261,21 @@ function sincronizarConSeccionDescubrimientos() {
 
 function vincularAccionesRapidasNav() {
     const menuCheckbox = document.getElementById("menu-toggle");
-    const enlacesNav = document.querySelectorAll("[data-nav-seccion]");
+    const enlacesSeccion = document.querySelectorAll(
+        "[data-nav-seccion], .contexto-link[href^='#']"
+    );
 
-    enlacesNav.forEach((enlace) => {
-        enlace.addEventListener("click", () => {
-            const seccionId = enlace.dataset.navSeccion;
-            if (seccionId) {
-                bloquearScrollTemporalmente(700);
-                activarPanelSeccion(seccionId, true);
+    enlacesSeccion.forEach((enlace) => {
+        enlace.addEventListener("click", (e) => {
+            const seccionId =
+                enlace.dataset.navSeccion ||
+                (enlace.getAttribute("href") || "").replace(/^#/, "");
+
+            if (seccionId && METADATOS_SECCIONES[seccionId]) {
+                e.preventDefault();
+                desplazarASeccion(seccionId);
             }
+
             if (menuCheckbox && menuCheckbox.checked) {
                 menuCheckbox.checked = false;
             }
@@ -243,7 +284,8 @@ function vincularAccionesRapidasNav() {
 
     const btnOtroDestacado = document.getElementById("nav-btn-otro-destacado");
     if (btnOtroDestacado) {
-        btnOtroDestacado.addEventListener("click", () => {
+        btnOtroDestacado.addEventListener("click", (e) => {
+            e.preventDefault();
             const secBtn =
                 document.getElementById("btn-otro-destacado") ||
                 document.querySelector("#inicio [data-accion='otro-destacado']");
@@ -255,7 +297,8 @@ function vincularAccionesRapidasNav() {
 
     const btnNuevoIntento = document.getElementById("nav-btn-nuevo-intento");
     if (btnNuevoIntento) {
-        btnNuevoIntento.addEventListener("click", () => {
+        btnNuevoIntento.addEventListener("click", (e) => {
+            e.preventDefault();
             const secBtn =
                 document.getElementById("btn-nuevo-intento") ||
                 document.querySelector("#desafio [data-accion='nuevo-intento']");
@@ -267,7 +310,8 @@ function vincularAccionesRapidasNav() {
 
     const btnBorrarBitacora = document.getElementById("nav-btn-borrar-bitacora");
     if (btnBorrarBitacora) {
-        btnBorrarBitacora.addEventListener("click", () => {
+        btnBorrarBitacora.addEventListener("click", (e) => {
+            e.preventDefault();
             const secBtn =
                 document.getElementById("btn-borrar-bitacora") ||
                 document.querySelector("#bitacora [data-accion='borrar-bitacora']");
@@ -280,29 +324,149 @@ function vincularAccionesRapidasNav() {
 
 /*
     +-----------------------------------------------------------------------+
-    |                  DETECCIÓN DE SECCIÓN POR SCROLL                      |
+    |         AVANCE COMPLETO POR GESTO DE SCROLL Y DETECCIÓN ACTIVA        |
     +-----------------------------------------------------------------------+
 */
+function configurarGestoSeccionCompleta() {
+    const scroller = obtenerContenedorScroll();
+    if (!scroller) return;
+
+    const secciones = () => Array.from(document.querySelectorAll("main > section.seccion-bloque[id]"));
+    const footer = () => document.querySelector("main > footer.site-footer");
+
+    function obtenerIndiceSeccionActual() {
+        const lista = secciones();
+        if (!lista.length) return 0;
+
+        const scrollerRect = scroller.getBoundingClientRect();
+        let mejorIndice = 0;
+        let menorDistancia = Infinity;
+
+        lista.forEach((sec, idx) => {
+            const rect = sec.getBoundingClientRect();
+            const distancia = Math.abs(rect.top - scrollerRect.top);
+            if (distancia < menorDistancia) {
+                menorDistancia = distancia;
+                mejorIndice = idx;
+            }
+        });
+
+        return mejorIndice;
+    }
+
+    function avanzarPorDireccion(direccion) {
+        if (animandoPasoSeccion || bloqueoScrollTimer) return;
+
+        const lista = secciones();
+        if (!lista.length) return;
+
+        const idxActual = obtenerIndiceSeccionActual();
+        const secActual = lista[idxActual];
+        const scrollerRect = scroller.getBoundingClientRect();
+        const rectActual = secActual.getBoundingClientRect();
+        const alturaVisible = scroller.clientHeight || window.innerHeight;
+
+        // Si una sección supera el alto visible y el usuario está desplazándose dentro de ella
+        if (direccion > 0 && rectActual.bottom > alturaVisible + 24) {
+            const siguienteTop = scroller.scrollTop + Math.min(rectActual.bottom - scrollerRect.top, alturaVisible);
+            animandoPasoSeccion = true;
+            bloquearScrollTemporalmente(720);
+            scroller.scrollTo({ top: siguienteTop, behavior: "smooth" });
+            return;
+        }
+
+        if (direccion < 0 && rectActual.top < scrollerRect.top - 24) {
+            const anteriorTop = Math.max(
+                scroller.scrollTop - alturaVisible,
+                scroller.scrollTop + (rectActual.top - scrollerRect.top)
+            );
+            animandoPasoSeccion = true;
+            bloquearScrollTemporalmente(720);
+            scroller.scrollTo({ top: anteriorTop, behavior: "smooth" });
+            return;
+        }
+
+        if (direccion > 0) {
+            if (idxActual < lista.length - 1) {
+                const siguienteSec = lista[idxActual + 1];
+                desplazarAElemento(siguienteSec, siguienteSec.id);
+            } else {
+                const foot = footer();
+                if (foot) {
+                    desplazarAElemento(foot, null);
+                }
+            }
+        } else if (direccion < 0) {
+            const foot = footer();
+            const estaEnFooter = foot && foot.getBoundingClientRect().top < scrollerRect.top + 40;
+            if (estaEnFooter) {
+                const ultimaSec = lista[lista.length - 1];
+                desplazarAElemento(ultimaSec, ultimaSec.id);
+            } else if (idxActual > 0) {
+                const prevSec = lista[idxActual - 1];
+                desplazarAElemento(prevSec, prevSec.id);
+            }
+        }
+    }
+
+    scroller.addEventListener(
+        "wheel",
+        (e) => {
+            if (e.ctrlKey || Math.abs(e.deltaY) < 12) return;
+            if (e.target && e.target.closest("dialog, select, textarea, .movil-sheet")) {
+                return;
+            }
+            e.preventDefault();
+            avanzarPorDireccion(e.deltaY > 0 ? 1 : -1);
+        },
+        { passive: false }
+    );
+
+    let touchInicioY = null;
+    scroller.addEventListener(
+        "touchstart",
+        (e) => {
+            if (e.touches && e.touches.length === 1) {
+                touchInicioY = e.touches[0].clientY;
+            }
+        },
+        { passive: true }
+    );
+
+    scroller.addEventListener(
+        "touchend",
+        (e) => {
+            if (touchInicioY === null || !e.changedTouches || !e.changedTouches.length) return;
+            const deltaY = touchInicioY - e.changedTouches[0].clientY;
+            touchInicioY = null;
+            if (Math.abs(deltaY) < 42) return;
+            avanzarPorDireccion(deltaY > 0 ? 1 : -1);
+        },
+        { passive: true }
+    );
+}
+
 function actualizarSeccionPorScroll() {
-    if (bloqueoScrollTimer) return;
+    if (bloqueoScrollTimer || animandoPasoSeccion) return;
 
     const secciones = Array.from(document.querySelectorAll("main > section[id]"));
-    if (!secciones.length) return;
+    const scroller = obtenerContenedorScroll();
+    if (!secciones.length || !scroller) return;
 
-    const header = document.querySelector(".site-header");
-    const altoHeader = header ? header.getBoundingClientRect().height : 68;
-    const lineaActivacion = altoHeader + Math.min(180, window.innerHeight * 0.25);
+    const scrollerRect = scroller.getBoundingClientRect();
+    const scrollTopActual = scroller.scrollTop;
+    const alturaVisible = scroller.clientHeight || window.innerHeight;
+    const alturaTotal = scroller.scrollHeight;
+    const lineaActivacion = scrollerRect.top + Math.min(200, alturaVisible * 0.28);
 
-    if (window.scrollY < 80) {
+    if (scrollTopActual < 70) {
         if (secciones[0].id !== seccionActualId) {
             activarPanelSeccion(secciones[0].id, true);
         }
         return;
     }
 
-    const cercaDelFondo =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 4;
+    const cercaDelFondo = scrollTopActual + alturaVisible >= alturaTotal - 6;
     if (cercaDelFondo) {
         const ultimaId = secciones[secciones.length - 1].id;
         if (ultimaId !== seccionActualId) {
@@ -327,6 +491,7 @@ function actualizarSeccionPorScroll() {
 }
 
 function observarSeccionesEnScroll() {
+    const scroller = obtenerContenedorScroll();
     let framePendiente = null;
 
     const programarActualizacion = () => {
@@ -337,13 +502,15 @@ function observarSeccionesEnScroll() {
         });
     };
 
+    if (scroller) {
+        scroller.addEventListener("scroll", programarActualizacion, { passive: true });
+    }
     window.addEventListener("scroll", programarActualizacion, { passive: true });
     window.addEventListener("resize", programarActualizacion, { passive: true });
 
-    const mainEl = document.querySelector("main");
-    if (mainEl && "ResizeObserver" in window) {
+    if (scroller && "ResizeObserver" in window) {
         const resizeObs = new ResizeObserver(programarActualizacion);
-        resizeObs.observe(mainEl);
+        resizeObs.observe(scroller);
     }
 
     programarActualizacion();
@@ -437,14 +604,14 @@ function initNavContextual() {
         vincularBotonAlternarVista();
         vincularAccionesRapidasNav();
         sincronizarConSeccionDescubrimientos();
+        configurarGestoSeccionCompleta();
         observarSeccionesEnScroll();
         vincularSheetMovil();
 
         window.addEventListener("hashchange", () => {
             const actual = window.location.hash.replace("#", "");
             if (METADATOS_SECCIONES[actual]) {
-                bloquearScrollTemporalmente(700);
-                activarPanelSeccion(actual, true);
+                desplazarASeccion(actual);
             }
         });
     };
