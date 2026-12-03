@@ -1,3 +1,5 @@
+import { esFavorito } from "./bitacoraController.js";
+
 function crearFicha(ficha) {
 	const tpl = document.getElementById("tpl-ficha-card");
 	const nodo = tpl.content.firstElementChild.cloneNode(true);
@@ -51,6 +53,12 @@ function crearFicha(ficha) {
 	enlace.href = ficha.fuenteURL;
 	enlace.textContent = ficha.fuenteTitulo;
 	q(".ficha-fecha-consulta").textContent = "Consultado: " + ficha.fechaConsulta;
+
+	const btnFav = nodo.querySelector(".ficha-btn-favorito");
+	if (btnFav && esFavorito(ficha.id)) {
+		btnFav.setAttribute("aria-pressed", "true");
+		btnFav.textContent = "Quitar de Bitácoraaa";
+	}
 
 	return nodo;
 }
