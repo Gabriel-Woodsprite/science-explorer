@@ -1269,7 +1269,9 @@ h4,
 	display: none;
 }
 
-.btn-paginacion {
+.btn-paginacion,
+#btn-pagina-anterior,
+#btn-pagina-siguiente {
 	padding: 0.35rem 0.7rem;
 	font-family: var(--fuente-mono);
 	font-size: var(--fs-xs);
@@ -1288,12 +1290,18 @@ h4,
 }
 
 .btn-paginacion:hover:not(:disabled),
-.btn-paginacion:focus-visible:not(:disabled) {
+.btn-paginacion:focus-visible:not(:disabled),
+#btn-pagina-anterior:hover:not(:disabled),
+#btn-pagina-anterior:focus-visible:not(:disabled),
+#btn-pagina-siguiente:hover:not(:disabled),
+#btn-pagina-siguiente:focus-visible:not(:disabled) {
 	transform: translate(-1px, -1px);
 	border-color: var(--resalte-principal);
 }
 
-.btn-paginacion:disabled {
+.btn-paginacion:disabled,
+#btn-pagina-anterior:disabled,
+#btn-pagina-siguiente:disabled {
 	opacity: 0.4;
 	box-shadow: none;
 	cursor: not-allowed;
@@ -1369,6 +1377,11 @@ h4,
     +-----------------------------------------------------------------------+
 */
 .site-footer {
+	position: static;
+	bottom: auto;
+	left: auto;
+	right: auto;
+	z-index: 1;
 	flex-shrink: 0;
 	background-color: var(--bg-secundario);
 	padding: var(--espacio-lg) 0;
@@ -1377,6 +1390,7 @@ h4,
 	font-size: var(--fs-sm);
 	font-weight: 400;
 	scroll-snap-align: end;
+	scroll-snap-stop: always;
 }
 
 .footer-contenido {
