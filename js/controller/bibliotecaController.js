@@ -2,6 +2,7 @@
 import { fichas } from "../model/datos.js";
 import { renderFicha } from "./datosController.js";
 import { obtenerFavoritos } from "./bitacoraController.js";
+import { normalizar } from "../utils/utileria.js";
 
 const POR_PAGINA = 6;
 
@@ -94,10 +95,6 @@ function poblarSelects() {
 			els.tipo.appendChild(opt);
 		});
 	}
-}
-
-function normalizar(valor) {
-	return (valor ?? "").toString().toLowerCase().trim();
 }
 
 function comparador(ficha, texto) {
@@ -447,4 +444,4 @@ function init() {
 	render(true, "scroll");
 }
 
-export { init as buscador };
+export { init as buscadorBiblioteca };

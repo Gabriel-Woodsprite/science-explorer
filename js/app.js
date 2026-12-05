@@ -1,5 +1,6 @@
 // js/app.js
-import { buscador } from "./controller/buscadorController.js";
+import { buscadorBiblioteca } from "./controller/bibliotecaController.js";
+import { buscadorCientificos } from "./controller/cientificosController.js";
 import { initBitacora } from "./controller/bitacoraController.js";
 import { initDetalle } from "./controller/detalleController.js";
 import { initNavContextual } from "./utils/navContextual.js";
@@ -7,9 +8,15 @@ import { initSplitText } from "./utils/splitText.js";
 
 function iniciarApp() {
 	try {
-		buscador();
+		buscadorBiblioteca();
 	} catch (err) {
 		console.error("Error en buscador():", err);
+	}
+
+	try {
+		buscadorCientificos();
+	} catch (err) {
+		console.error("Error en buscador cientificos", err);
 	}
 
 	try {
