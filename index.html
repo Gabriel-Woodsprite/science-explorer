@@ -1,626 +1,635 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SCIENCE EXPLORER — Ciencia e Inteligencia Artificial</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/estilos.css" />
-  </head>
-  <body>
-    <header class="site-header" data-seccion-activa="inicio">
-      <div class="header-contenedor">
-        <a
-          href="#inicio"
-          class="logo-marca"
-          aria-label="Science Explorer — Inicio"
-        >
-          <img
-            src="src/logo/mini_logo.svg"
-            alt=""
-            class="logo-icono"
-            aria-hidden="true"
-          />
-          <h1 class="logo-nombre">
-            <span class="logo-linea">Science</span>
-            <span class="logo-linea">Explorer</span>
-          </h1>
-        </a>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>SCIENCE EXPLORER — Ciencia e Inteligencia Artificial</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+			rel="stylesheet" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap"
+			rel="stylesheet" />
+		<link rel="stylesheet" href="css/estilos.css" />
+	</head>
+	<body>
+		<header class="site-header" data-seccion-activa="inicio">
+			<div class="header-contenedor">
+				<a
+					href="#inicio"
+					class="logo-marca"
+					aria-label="Science Explorer — Inicio">
+					<img
+						src="src/logo/mini_logo.svg"
+						alt=""
+						class="logo-icono"
+						aria-hidden="true" />
+					<h1 class="logo-nombre">
+						<span class="logo-linea">Science</span>
+						<span class="logo-linea">Explorer</span>
+					</h1>
+				</a>
 
-        <input
-          type="checkbox"
-          id="menu-toggle"
-          class="menu-checkbox"
-          aria-hidden="true"
-        />
-        <label
-          for="menu-toggle"
-          class="menu-boton"
-          aria-label="Abrir o cerrar menú de navegación"
-        >
-          <span class="linea"></span>
-          <span class="linea"></span>
-          <span class="linea"></span>
-        </label>
+				<input
+					type="checkbox"
+					id="menu-toggle"
+					class="menu-checkbox"
+					aria-hidden="true" />
+				<label
+					for="menu-toggle"
+					class="menu-boton"
+					aria-label="Abrir o cerrar menú de navegación">
+					<span class="linea"></span>
+					<span class="linea"></span>
+					<span class="linea"></span>
+				</label>
 
-        <nav class="nav-principal" aria-label="Navegación principal">
-          <ul>
-            <li><a href="#inicio" data-nav-seccion="inicio">Inicio</a></li>
-            <li>
-              <a href="#descubrimientos" data-nav-seccion="descubrimientos"
-                >Descubrimientos</a
-              >
-            </li>
-            <li>
-              <a href="#cientificos" data-nav-seccion="cientificos"
-                >Científicos</a
-              >
-            </li>
-            <li>
-              <a href="#laboratorio" data-nav-seccion="laboratorio"
-                >Laboratorio</a
-              >
-            </li>
-            <li>
-              <a href="#cronologia" data-nav-seccion="cronologia">Cronología</a>
-            </li>
-            <li><a href="#desafio" data-nav-seccion="desafio">Desafío</a></li>
-            <li>
-              <a
-                href="#bitacora"
-                data-nav-seccion="bitacora"
-                class="nav-destacado"
-                >Mi bitácora</a
-              >
-            </li>
-          </ul>
-        </nav>
+				<nav class="nav-principal" aria-label="Navegación principal">
+					<ul>
+						<li><a href="#inicio" data-nav-seccion="inicio">Inicio</a></li>
+						<li>
+							<a href="#descubrimientos" data-nav-seccion="descubrimientos"
+								>Descubrimientos</a
+							>
+						</li>
+						<li>
+							<a href="#cientificos" data-nav-seccion="cientificos"
+								>Científicos</a
+							>
+						</li>
+						<li>
+							<a href="#laboratorio" data-nav-seccion="laboratorio"
+								>Laboratorio</a
+							>
+						</li>
+						<li>
+							<a href="#cronologia" data-nav-seccion="cronologia">Cronología</a>
+						</li>
+						<li><a href="#desafio" data-nav-seccion="desafio">Desafío</a></li>
+						<li>
+							<a
+								href="#bitacora"
+								data-nav-seccion="bitacora"
+								class="nav-destacado"
+								>Mi bitácora</a
+							>
+						</li>
+					</ul>
+				</nav>
 
-        <div
-          id="barra-contexto-nav"
-          class="barra-contexto-nav"
-          role="region"
-          aria-label="Herramientas de la sección activa"
-        >
-          <div class="contexto-izquierda">
-            <button
-              type="button"
-              id="nav-btn-alternar-vista"
-              class="contexto-btn nav-btn-icono"
-              title="Ver menú de secciones"
-              aria-label="Ver menú de secciones"
-              aria-pressed="false"
-              hidden
-            ></button>
-            <span class="contexto-separador" aria-hidden="true">/</span>
-            <span id="contexto-seccion-actual" class="contexto-etiqueta"
-              >01 — Praesentatio</span
-            >
-          </div>
+				<div
+					id="barra-contexto-nav"
+					class="barra-contexto-nav"
+					role="region"
+					aria-label="Herramientas de la sección activa">
+					<div class="contexto-izquierda">
+						<button
+							type="button"
+							id="nav-btn-alternar-vista"
+							class="contexto-btn nav-btn-icono"
+							title="Ver menú de secciones"
+							aria-label="Ver menú de secciones"
+							aria-pressed="false"
+							hidden></button>
+						<span class="contexto-separador" aria-hidden="true">/</span>
+						<span id="contexto-seccion-actual" class="contexto-etiqueta"
+							>01 — Praesentatio</span
+						>
+					</div>
 
-          <div id="contexto-controles" class="contexto-controles">
-            <div
-              id="contexto-secciones-menu"
-              class="contexto-panel contexto-secciones-lista"
-              hidden
-            >
-              <a href="#inicio" class="contexto-link" data-nav-seccion="inicio"
-                >01. Inicio</a
-              >
-              <a
-                href="#descubrimientos"
-                class="contexto-link"
-                data-nav-seccion="descubrimientos"
-                >02. Descubrimientos</a
-              >
-              <a
-                href="#cientificos"
-                class="contexto-link"
-                data-nav-seccion="cientificos"
-                >03. Científicos</a
-              >
-              <a
-                href="#laboratorio"
-                class="contexto-link"
-                data-nav-seccion="laboratorio"
-                >04. Laboratorio</a
-              >
-              <a
-                href="#cronologia"
-                class="contexto-link"
-                data-nav-seccion="cronologia"
-                >05. Cronología</a
-              >
-              <a
-                href="#desafio"
-                class="contexto-link"
-                data-nav-seccion="desafio"
-                >06. Desafío</a
-              >
-              <a
-                href="#bitacora"
-                class="contexto-link"
-                data-nav-seccion="bitacora"
-                >07. Mi bitácora</a
-              >
-            </div>
+					<div id="contexto-controles" class="contexto-controles">
+						<div
+							id="contexto-secciones-menu"
+							class="contexto-panel contexto-secciones-lista"
+							hidden>
+							<a href="#inicio" class="contexto-link" data-nav-seccion="inicio"
+								>01. Inicio</a
+							>
+							<a
+								href="#descubrimientos"
+								class="contexto-link"
+								data-nav-seccion="descubrimientos"
+								>02. Descubrimientos</a
+							>
+							<a
+								href="#cientificos"
+								class="contexto-link"
+								data-nav-seccion="cientificos"
+								>03. Científicos</a
+							>
+							<a
+								href="#laboratorio"
+								class="contexto-link"
+								data-nav-seccion="laboratorio"
+								>04. Laboratorio</a
+							>
+							<a
+								href="#cronologia"
+								class="contexto-link"
+								data-nav-seccion="cronologia"
+								>05. Cronología</a
+							>
+							<a
+								href="#desafio"
+								class="contexto-link"
+								data-nav-seccion="desafio"
+								>06. Desafío</a
+							>
+							<a
+								href="#bitacora"
+								class="contexto-link"
+								data-nav-seccion="bitacora"
+								>07. Mi bitácora</a
+							>
+						</div>
 
-            <div class="contexto-panel" data-panel-seccion="inicio">
-              <a href="#descubrimientos" class="contexto-link"
-                >Explorar descubrimientos</a
-              >
-              <a href="#desafio" class="contexto-link">Desafío científico</a>
-              <button
-                type="button"
-                id="nav-btn-otro-destacado"
-                class="contexto-btn"
-              >
-                Mostrar otro
-              </button>
-            </div>
+						<div class="contexto-panel" data-panel-seccion="inicio">
+							<a href="#descubrimientos" class="contexto-link"
+								>Explorar descubrimientos</a
+							>
+							<a href="#desafio" class="contexto-link">Desafío científico</a>
+							<button
+								type="button"
+								id="nav-btn-otro-destacado"
+								class="contexto-btn">
+								Mostrar otro
+							</button>
+						</div>
 
-            <div
-              class="contexto-panel"
-              data-panel-seccion="descubrimientos"
-              hidden
-            >
-              <label for="nav-buscar-descubrimiento" class="sr-only"
-                >Buscar descubrimiento</label
-              >
-              <input
-                type="search"
-                id="nav-buscar-descubrimiento"
-                class="contexto-input"
-                placeholder="Buscar..."
-                autocomplete="off"
-              />
+						<div
+							class="contexto-panel"
+							data-panel-seccion="descubrimientos"
+							hidden>
+							<label for="nav-buscar-descubrimiento" class="sr-only"
+								>Buscar descubrimiento</label
+							>
+							<input
+								type="search"
+								id="nav-buscar-descubrimiento"
+								class="contexto-input"
+								placeholder="Buscar..."
+								autocomplete="off" />
 
-              <label for="nav-filtro-area" class="sr-only"
-                >Filtrar por área</label
-              >
-              <select id="nav-filtro-area" class="contexto-select">
-                <option value="Todas">Todas</option>
-              </select>
+							<label for="nav-filtro-area" class="sr-only"
+								>Filtrar por área</label
+							>
+							<select id="nav-filtro-area" class="contexto-select">
+								<option value="Todas">Todas</option>
+							</select>
 
-              <label for="nav-filtro-tipo" class="sr-only"
-                >Filtrar por tipo</label
-              >
-              <select id="nav-filtro-tipo" class="contexto-select">
-                <option value="Todos">Todos</option>
-              </select>
+							<label for="nav-filtro-tipo" class="sr-only"
+								>Filtrar por tipo</label
+							>
+							<select id="nav-filtro-tipo" class="contexto-select">
+								<option value="Todos">Todos</option>
+							</select>
 
-              <label for="nav-orden-descubrimientos" class="sr-only"
-                >Ordenar descubrimientos</label
-              >
-              <select id="nav-orden-descubrimientos" class="contexto-select">
-                <option value="anio-desc">Reciente</option>
-                <option value="anio-asc">Antiguo</option>
-                <option value="titulo-asc">A–Z</option>
-              </select>
+							<label for="nav-orden-descubrimientos" class="sr-only"
+								>Ordenar descubrimientos</label
+							>
+							<select id="nav-orden-descubrimientos" class="contexto-select">
+								<option value="anio-desc">Reciente</option>
+								<option value="anio-asc">Antiguo</option>
+								<option value="titulo-asc">A–Z</option>
+							</select>
 
-              <span
-                id="nav-contador-descubrimientos"
-                class="contexto-contador"
-                aria-live="polite"
-                >0/30</span
-              >
-            </div>
+							<span
+								id="nav-contador-descubrimientos"
+								class="contexto-contador"
+								aria-live="polite"
+								>0/30</span
+							>
+						</div>
 
-            <div class="contexto-panel" data-panel-seccion="cientificos" hidden>
-              <label for="nav-buscar-cientifico" class="sr-only"
-                >Buscar científico por nombre</label
-              >
-              <input
-                type="search"
-                id="nav-buscar-cientifico"
-                class="contexto-input"
-                placeholder="Buscar nombre..."
-                autocomplete="off"
-              />
+						<div class="contexto-panel" data-panel-seccion="cientificos" hidden>
+							<label for="nav-buscar-cientifico" class="sr-only"
+								>Buscar científico por nombre</label
+							>
+							<input
+								type="search"
+								id="nav-buscar-cientifico"
+								class="contexto-input"
+								placeholder="Buscar nombre..."
+								autocomplete="off" />
 
-              <label for="nav-filtro-disciplina" class="sr-only"
-                >Filtrar por disciplina</label
-              >
-              <select id="nav-filtro-disciplina" class="contexto-select">
-                <option value="Todas">Disciplinas</option>
-              </select>
+							<label for="nav-filtro-disciplina" class="sr-only"
+								>Filtrar por disciplina</label
+							>
+							<select id="nav-filtro-disciplina" class="contexto-select">
+								<option value="Todas">Disciplinas</option>
+							</select>
 
-              <label for="nav-orden-cientificos" class="sr-only"
-                >Ordenar científicos</label
-              >
-              <select id="nav-orden-cientificos" class="contexto-select">
-                <option value="nombre-asc">A–Z</option>
-                <option value="nombre-desc">Z–A</option>
-              </select>
-            </div>
+							<label for="nav-orden-cientificos" class="sr-only"
+								>Ordenar científicos</label
+							>
+							<select id="nav-orden-cientificos" class="contexto-select">
+								<option value="nombre-asc">A–Z</option>
+								<option value="nombre-desc">Z–A</option>
+							</select>
+						</div>
 
-            <div class="contexto-panel" data-panel-seccion="laboratorio" hidden>
-              <a href="#simulacion-ohm" class="contexto-link">Ley de Ohm</a>
-              <a href="#simulacion-mru" class="contexto-link">MRU</a>
-              <a href="#simulacion-autonomo" class="contexto-link"
-                >Vehículo autónomo</a
-              >
-            </div>
+						<div class="contexto-panel" data-panel-seccion="laboratorio" hidden>
+							<a href="#simulacion-ohm" class="contexto-link">Ley de Ohm</a>
+							<a href="#simulacion-mru" class="contexto-link">MRU</a>
+							<a href="#simulacion-autonomo" class="contexto-link"
+								>Vehículo autónomo</a
+							>
+						</div>
 
-            <div class="contexto-panel" data-panel-seccion="cronologia" hidden>
-              <label for="nav-filtro-cronologia-area" class="sr-only"
-                >Filtrar hitos por área</label
-              >
-              <select id="nav-filtro-cronologia-area" class="contexto-select">
-                <option value="Todas">Todas</option>
-              </select>
+						<div class="contexto-panel" data-panel-seccion="cronologia" hidden>
+							<label for="nav-filtro-cronologia-area" class="sr-only"
+								>Filtrar hitos por área</label
+							>
+							<select id="nav-filtro-cronologia-area" class="contexto-select">
+								<option value="Todas">Todas</option>
+							</select>
 
-              <label for="nav-filtro-periodo" class="sr-only"
-                >Filtrar hitos por periodo</label
-              >
-              <select id="nav-filtro-periodo" class="contexto-select">
-                <option value="todos">Todos los periodos</option>
-                <option value="antes-1950">Antes de 1950</option>
-                <option value="1950-1999">1950–1999</option>
-                <option value="2000-2019">2000–2019</option>
-                <option value="2020-adelante">2020+</option>
-              </select>
+							<label for="nav-filtro-periodo" class="sr-only"
+								>Filtrar hitos por periodo</label
+							>
+							<select id="nav-filtro-periodo" class="contexto-select">
+								<option value="todos">Todos los periodos</option>
+								<option value="antes-1950">Antes de 1950</option>
+								<option value="1950-1999">1950–1999</option>
+								<option value="2000-2019">2000–2019</option>
+								<option value="2020-adelante">2020+</option>
+							</select>
 
-              <span
-                id="nav-contador-cronologia"
-                class="contexto-contador"
-                aria-live="polite"
-                >0 hitos</span
-              >
-            </div>
+							<span
+								id="nav-contador-cronologia"
+								class="contexto-contador"
+								aria-live="polite"
+								>0 hitos</span
+							>
+						</div>
 
-            <div class="contexto-panel" data-panel-seccion="desafio" hidden>
-              <span
-                id="nav-progreso-desafio"
-                class="contexto-contador"
-                aria-live="polite"
-                >1/10</span
-              >
-              <span
-                id="nav-puntaje-desafio"
-                class="contexto-contador"
-                aria-live="polite"
-                >0 pts</span
-              >
-              <button
-                type="button"
-                id="nav-btn-nuevo-intento"
-                class="contexto-btn"
-              >
-                Nuevo intento
-              </button>
-            </div>
+						<div class="contexto-panel" data-panel-seccion="desafio" hidden>
+							<span
+								id="nav-progreso-desafio"
+								class="contexto-contador"
+								aria-live="polite"
+								>1/10</span
+							>
+							<span
+								id="nav-puntaje-desafio"
+								class="contexto-contador"
+								aria-live="polite"
+								>0 pts</span
+							>
+							<button
+								type="button"
+								id="nav-btn-nuevo-intento"
+								class="contexto-btn">
+								Nuevo intento
+							</button>
+						</div>
 
-            <div class="contexto-panel" data-panel-seccion="bitacora" hidden>
-              <a href="#bitacora-favoritos" class="contexto-link">Favoritos</a>
-              <a href="#bitacora-notas" class="contexto-link">Notas</a>
-              <button
-                type="button"
-                id="nav-btn-borrar-bitacora"
-                class="contexto-btn"
-              >
-                Borrar bitácora
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
+						<div class="contexto-panel" data-panel-seccion="bitacora" hidden>
+							<a href="#bitacora-favoritos" class="contexto-link">Favoritos</a>
+							<a href="#bitacora-notas" class="contexto-link">Notas</a>
+							<button
+								type="button"
+								id="nav-btn-borrar-bitacora"
+								class="contexto-btn">
+								Borrar bitácora
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
 
-    <main>
-      <section
-        id="inicio"
-        class="seccion-bloque"
-        aria-labelledby="titulo-inicio"
-      >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">01 — Praesentatio</span>
-          <h2 id="titulo-inicio">Inicio</h2>
-        </div>
-      </section>
+		<main>
+			<section
+				id="inicio"
+				class="seccion-bloque"
+				aria-labelledby="titulo-inicio">
+				<div class="contenedor">
+					<span class="etiqueta-modulo">01 — Praesentatio</span>
+					<h2 id="titulo-inicio">Inicio</h2>
+				</div>
+			</section>
 
-      <section
-        id="descubrimientos"
-        class="seccion-bloque"
-        aria-labelledby="titulo-descubrimientos"
-      >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">02 — Archivum</span>
-          <h2 id="titulo-descubrimientos">Biblioteca de descubrimientos</h2>
+			<section
+				id="descubrimientos"
+				class="seccion-bloque"
+				aria-labelledby="titulo-descubrimientos">
+				<div class="contenedor">
+					<span class="etiqueta-modulo">02 — Archivum</span>
+					<h2 id="titulo-descubrimientos">Biblioteca de descubrimientos</h2>
 
-          <div id="sin-resultados" hidden>
-            <p id="mensaje-sin-resultados">
-              No se encontraron descubrimientos con los filtros seleccionados.
-            </p>
-            <button type="button" id="btn-limpiar-filtros">
-              Limpiar filtros
-            </button>
-          </div>
+					<div id="sin-resultados" hidden>
+						<p id="mensaje-sin-resultados">
+							No se encontraron descubrimientos con los filtros seleccionados.
+						</p>
+						<button type="button" id="btn-limpiar-filtros">
+							Limpiar filtros
+						</button>
+					</div>
 
-          <!-- Template FUERA del contenedor para que replaceChildren no lo borre -->
-          <template id="tpl-ficha-card">
-            <article class="ficha-descubrimiento">
-              <figure class="ficha-media">
-                <img
-                  class="ficha-imagen"
-                  src=""
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption class="ficha-meta-superior">
-                  <span class="ficha-anio"></span>
-                  <span class="ficha-tipo"></span>
-                  <span class="ficha-madurez"></span>
-                </figcaption>
-              </figure>
+					<template id="tpl-ficha-card">
+						<article class="ficha-descubrimiento">
+							<figure class="ficha-media">
+								<img
+									class="ficha-imagen"
+									src=""
+									alt=""
+									loading="lazy"
+									decoding="async" />
+								<figcaption class="ficha-meta-superior">
+									<span class="ficha-anio"></span>
+									<span class="ficha-tipo"></span>
+									<span class="ficha-madurez"></span>
+								</figcaption>
+							</figure>
 
-              <div class="ficha-cuerpo">
-                <p class="ficha-area"></p>
-                <h3 class="ficha-titulo"></h3>
-                <p class="ficha-resumen"></p>
-              </div>
+							<div class="ficha-cuerpo">
+								<p class="ficha-area"></p>
+								<h3 class="ficha-titulo"></h3>
+								<p class="ficha-resumen"></p>
+							</div>
 
-              <footer class="ficha-pie">
-                <p class="ficha-protagonistas">
-                  <span class="ficha-etiqueta-inline">Protagonistas:</span>
-                  <span class="ficha-protagonistas-valor"></span>
-                </p>
+							<footer class="ficha-pie">
+								<p class="ficha-protagonistas">
+									<span class="ficha-etiqueta-inline">Protagonistas:</span>
+									<span class="ficha-protagonistas-valor"></span>
+								</p>
 
-                <ul class="ficha-etiquetas" aria-label="Etiquetas" hidden></ul>
+								<ul class="ficha-etiquetas" aria-label="Etiquetas" hidden></ul>
 
-                <div class="ficha-fuente-meta">
-                  <p class="ficha-fuente">
-                    Fuente:
-                    <a
-                      class="ficha-fuente-enlace"
-                      href="#"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    ></a>
-                  </p>
-                  <p class="ficha-fecha-consulta"></p>
-                </div>
+								<div class="ficha-fuente-meta">
+									<p class="ficha-fuente">
+										Fuente:
+										<a
+											class="ficha-fuente-enlace"
+											href="#"
+											target="_blank"
+											rel="noopener noreferrer"></a>
+									</p>
+									<p class="ficha-fecha-consulta"></p>
+								</div>
 
-                <div class="ficha-acciones">
-                  <button type="button" class="ficha-btn-detalle">
-                    Ver ficha completa
-                  </button>
-                  <button
-                    type="button"
-                    class="ficha-btn-favorito"
-                    aria-pressed="false"
-                  >
-                    <span class="ficha-corazon-icono" aria-hidden="true"
-                      >♡</span
-                    >
-                    <span class="sr-only">Guardar en favoritos</span>
-                  </button>
-                </div>
-                <p class="ficha-feedback" role="status" hidden></p>
-              </footer>
-            </article>
-          </template>
+								<div class="ficha-acciones">
+									<button type="button" class="ficha-btn-detalle">
+										Ver ficha completa
+									</button>
+									<button
+										type="button"
+										class="ficha-btn-favorito"
+										aria-pressed="false">
+										<span class="ficha-corazon-icono" aria-hidden="true"
+											>♡</span
+										>
+										<span class="sr-only">Guardar en favoritos</span>
+									</button>
+								</div>
+								<p class="ficha-feedback" role="status" hidden></p>
+							</footer>
+						</article>
+					</template>
 
-          <div class="--contenedor-fichas" id="contenedor-fichas"></div>
+					<div class="--contenedor-fichas" id="contenedor-fichas"></div>
 
-          <div id="paginacion-fichas" class="paginacion-fichas" hidden>
-            <button
-              type="button"
-              id="btn-pagina-anterior"
-              aria-label="Página anterior"
-            >
-              ← Anterior
-            </button>
-            <span
-              id="indicador-pagina"
-              class="indicador-pagina"
-              aria-live="polite"
-              >Página 1 de 1</span
-            >
-            <button
-              type="button"
-              id="btn-pagina-siguiente"
-              aria-label="Página siguiente"
-            >
-              Siguiente →
-            </button>
-          </div>
+					<div id="paginacion-fichas" class="paginacion-fichas" hidden>
+						<button
+							type="button"
+							id="btn-pagina-anterior"
+							aria-label="Página anterior">
+							← Anterior
+						</button>
+						<span
+							id="indicador-pagina"
+							class="indicador-pagina"
+							aria-live="polite"
+							>Página 1 de 1</span
+						>
+						<button
+							type="button"
+							id="btn-pagina-siguiente"
+							aria-label="Página siguiente">
+							Siguiente →
+						</button>
+					</div>
 
-          <dialog
-            id="modal-detalle-descubrimiento"
-            aria-labelledby="detalle-titulo"
-          >
-            <div class="modal-contenido">
-              <button
-                type="button"
-                id="cerrar-detalle-descubrimiento"
-                aria-label="Cerrar detalle"
-              >
-                Cerrar
-              </button>
-              <img id="detalle-imagen" src="" alt="" />
-              <span id="detalle-id"></span>
-              <h3 id="detalle-titulo"></h3>
-              <p id="detalle-anio"></p>
-              <p id="detalle-area"></p>
-              <p id="detalle-tipo"></p>
-              <p id="detalle-estado-madurez"></p>
-              <p id="detalle-protagonistas"></p>
-              <p id="detalle-resumen"></p>
-              <p id="detalle-problema"></p>
-              <p id="detalle-explicacion"></p>
-              <p id="detalle-impacto"></p>
-              <p id="detalle-limitaciones"></p>
-              <ul id="detalle-etiquetas"></ul>
-              <p>
-                Fuente:
-                <a
-                  id="detalle-fuente-url"
-                  href=""
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span id="detalle-fuente-titulo"></span>
-                </a>
-              </p>
-              <p id="detalle-fecha-consulta"></p>
-              <button type="button" id="detalle-btn-favorito">
-                Añadir a favoritos
-              </button>
-            </div>
-          </dialog>
-        </div>
-      </section>
+					<dialog
+						id="modal-detalle-descubrimiento"
+						aria-labelledby="detalle-titulo">
+						<div class="modal-contenido">
+							<button
+								type="button"
+								id="cerrar-detalle-descubrimiento"
+								aria-label="Cerrar detalle">
+								Cerrar
+							</button>
+							<img id="detalle-imagen" src="" alt="" />
+							<span id="detalle-id"></span>
+							<h3 id="detalle-titulo"></h3>
+							<p id="detalle-anio"></p>
+							<p id="detalle-area"></p>
+							<p id="detalle-tipo"></p>
+							<p id="detalle-estado-madurez"></p>
+							<p id="detalle-protagonistas"></p>
+							<p id="detalle-resumen"></p>
+							<p id="detalle-problema"></p>
+							<p id="detalle-explicacion"></p>
+							<p id="detalle-impacto"></p>
+							<p id="detalle-limitaciones"></p>
+							<ul id="detalle-etiquetas"></ul>
+							<p>
+								Fuente:
+								<a
+									id="detalle-fuente-url"
+									href=""
+									target="_blank"
+									rel="noopener noreferrer">
+									<span id="detalle-fuente-titulo"></span>
+								</a>
+							</p>
+							<p id="detalle-fecha-consulta"></p>
+							<button type="button" id="detalle-btn-favorito">
+								Añadir a favoritos
+							</button>
+						</div>
+					</dialog>
+				</div>
+			</section>
 
-      <section
-        id="cientificos"
-        class="seccion-bloque"
-        aria-labelledby="titulo-cientificos"
-      >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">03 — Biographiae</span>
-          <h2 id="titulo-cientificos">Grandes científicos</h2>
-          <div class="--contenedor-cientificos"></div>
-        </div>
-      </section>
+			<section
+				id="cientificos"
+				class="seccion-bloque"
+				aria-labelledby="titulo-cientificos">
+				<div class="contenedor">
+					<span class="etiqueta-modulo">03 — Biographiae</span>
+					<h2 id="titulo-cientificos">Grandes científicos</h2>
 
-      <section
-        id="laboratorio"
-        class="seccion-bloque"
-        aria-labelledby="titulo-laboratorio"
-      >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">04 — Simulationes</span>
-          <h2 id="titulo-laboratorio">Laboratorio interactivo</h2>
-        </div>
-      </section>
+					<div id="cientificos-sin-resultados" hidden>
+						<p id="mensaje-sin-cientificos">
+							No se encontraron descubrimientos con los filtros seleccionados.
+						</p>
+						<button type="button" id="btn-limpiar-filtros">
+							Limpiar filtros
+						</button>
+					</div>
 
-      <section
-        id="cronologia"
-        class="seccion-bloque"
-        aria-labelledby="titulo-cronologia"
-      >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">05 — Monumenta</span>
-          <h2 id="titulo-cronologia">Línea del tiempo</h2>
-        </div>
-      </section>
+					<template id="tpl-cientificos-card">
+						<article class="cientificos-card">
+							<figure class="cientificos-fig">
+								<img
+									class="cientificos-img"
+									src=""
+									alt=""
+									loading="lazy"
+									decoding="async" />
+							</figure>
+							<div class="cientificos-contenido">
+								<h3 class="cientificos-nombre"></h3>
+								<p class="cientificos-tipoPerfil"></p>
+								<p class="cientificos-pais-institucion"></p>
+								<p class="cientificos-disciplina"></p>
+							</div>
+							<footer class="cientificos-pie">
+								<p class="disciplina">
+									<span class="cientificos-etiquieta-inline"
+										>Disciplina Principal:
+									</span>
+									<span class="cientificos-disciplina-valor"></span>
+								</p>
 
-      <section
-        id="desafio"
-        class="seccion-bloque"
-        aria-labelledby="titulo-desafio"
-      >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">06 — Quaestio</span>
-          <h2 id="titulo-desafio">Desafío científico</h2>
-        </div>
-      </section>
+								<div class="cientificos-acciones">
+									<button type="button" class="cientificos-btn-detalle">
+										Ver más detalles
+									</button>
+								</div>
+							</footer>
+						</article>
+					</template>
+					<div
+						class="--contenedor-cientificos"
+						id="contenedor-cientificos"></div>
+				</div>
+			</section>
 
-      <section
-        id="bitacora"
-        class="seccion-bloque"
-        aria-labelledby="titulo-bitacora"
-      >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">07 — Commentarii</span>
-          <h2 id="titulo-bitacora">Mi bitácora científica</h2>
+			<section
+				id="laboratorio"
+				class="seccion-bloque"
+				aria-labelledby="titulo-laboratorio">
+				<div class="contenedor">
+					<span class="etiqueta-modulo">04 — Simulationes</span>
+					<h2 id="titulo-laboratorio">Laboratorio interactivo</h2>
+				</div>
+			</section>
 
-          <h3 id="bitacora-favoritos">Favoritos</h3>
-          <div id="bitacora-favoritos-lista"></div>
+			<section
+				id="cronologia"
+				class="seccion-bloque"
+				aria-labelledby="titulo-cronologia">
+				<div class="contenedor">
+					<span class="etiqueta-modulo">05 — Monumenta</span>
+					<h2 id="titulo-cronologia">Línea del tiempo</h2>
+				</div>
+			</section>
 
-          <h3 id="bitacora-notas">Notas</h3>
+			<section
+				id="desafio"
+				class="seccion-bloque"
+				aria-labelledby="titulo-desafio">
+				<div class="contenedor">
+					<span class="etiqueta-modulo">06 — Quaestio</span>
+					<h2 id="titulo-desafio">Desafío científico</h2>
+				</div>
+			</section>
 
-          <form id="form-nota" class="form-nota" novalidate>
-            <label for="nota-titulo">Título</label>
-            <input
-              id="nota-titulo"
-              name="titulo"
-              type="text"
-              minlength="3"
-              maxlength="80"
-              required
-            />
+			<section
+				id="bitacora"
+				class="seccion-bloque"
+				aria-labelledby="titulo-bitacora">
+				<div class="contenedor">
+					<span class="etiqueta-modulo">07 — Commentarii</span>
+					<h2 id="titulo-bitacora">Mi bitácora científica</h2>
 
-            <label for="nota-texto">Texto</label>
-            <textarea
-              id="nota-texto"
-              name="texto"
-              minlength="10"
-              maxlength="500"
-              required
-            ></textarea>
+					<h3 id="bitacora-favoritos">Favoritos</h3>
+					<div id="bitacora-favoritos-lista"></div>
 
-            <label for="nota-descubrimiento"
-              >Descubrimiento relacionado (opcional)</label
-            >
-            <select id="nota-descubrimiento" name="descubrimientoId">
-              <option value="">— Ninguno —</option>
-            </select>
+					<h3 id="bitacora-notas">Notas</h3>
 
-            <button type="submit">Guardar nota</button>
-          </form>
+					<form id="form-nota" class="form-nota" novalidate>
+						<label for="nota-titulo">Título</label>
+						<input
+							id="nota-titulo"
+							name="titulo"
+							type="text"
+							minlength="3"
+							maxlength="80"
+							required />
 
-          <div id="bitacora-notas-lista"></div>
+						<label for="nota-texto">Texto</label>
+						<textarea
+							id="nota-texto"
+							name="texto"
+							minlength="10"
+							maxlength="500"
+							required></textarea>
 
-          <button type="button" id="btn-borrar-bitacora">
-            Borrar mi bitácora
-          </button>
-        </div>
-      </section>
+						<label for="nota-descubrimiento"
+							>Descubrimiento relacionado (opcional)</label
+						>
+						<select id="nota-descubrimiento" name="descubrimientoId">
+							<option value="">— Ninguno —</option>
+						</select>
 
-      <footer class="site-footer">
-        <div class="contenedor footer-contenido">
-          <p>
-            Aplicación web educativa sobre ciencia, computación e inteligencia
-            artificial.
-          </p>
-          <span class="footer-estado">Ciencia · Computación · IA</span>
-        </div>
-      </footer>
-    </main>
+						<button type="submit">Guardar nota</button>
+					</form>
 
-    <button
-      type="button"
-      id="movil-btn-herramientas"
-      class="movil-herramientas-btn"
-      aria-label="Abrir herramientas de la sección"
-      aria-controls="movil-sheet-herramientas"
-      aria-expanded="false"
-    >
-      <span aria-hidden="true">≡</span>
-    </button>
+					<div id="bitacora-notas-lista"></div>
 
-    <div id="movil-backdrop-herramientas" class="movil-backdrop" hidden></div>
+					<button type="button" id="btn-borrar-bitacora">
+						Borrar mi bitácora
+					</button>
+				</div>
+			</section>
 
-    <aside
-      id="movil-sheet-herramientas"
-      class="movil-sheet"
-      aria-label="Filtros y herramientas"
-      hidden
-    >
-      <div class="movil-sheet-handle" aria-hidden="true"></div>
-      <div class="movil-sheet-cabecera">
-        <span id="movil-sheet-etiqueta" class="contexto-etiqueta"
-          >01 — Praesentatio</span
-        >
-        <button type="button" id="movil-sheet-cerrar" class="contexto-btn">
-          Cerrar
-        </button>
-      </div>
-      <div id="movil-sheet-cuerpo" class="movil-sheet-cuerpo"></div>
-    </aside>
+			<footer class="site-footer">
+				<div class="contenedor footer-contenido">
+					<p>
+						Aplicación web educativa sobre ciencia, computación e inteligencia
+						artificial.
+					</p>
+					<span class="footer-estado">Ciencia · Computación · IA</span>
+				</div>
+			</footer>
+		</main>
 
-    <script type="module" src="js/app.js"></script>
-  </body>
+		<button
+			type="button"
+			id="movil-btn-herramientas"
+			class="movil-herramientas-btn"
+			aria-label="Abrir herramientas de la sección"
+			aria-controls="movil-sheet-herramientas"
+			aria-expanded="false">
+			<span aria-hidden="true">≡</span>
+		</button>
+
+		<div id="movil-backdrop-herramientas" class="movil-backdrop" hidden></div>
+
+		<aside
+			id="movil-sheet-herramientas"
+			class="movil-sheet"
+			aria-label="Filtros y herramientas"
+			hidden>
+			<div class="movil-sheet-handle" aria-hidden="true"></div>
+			<div class="movil-sheet-cabecera">
+				<span id="movil-sheet-etiqueta" class="contexto-etiqueta"
+					>01 — Praesentatio</span
+				>
+				<button type="button" id="movil-sheet-cerrar" class="contexto-btn">
+					Cerrar
+				</button>
+			</div>
+			<div id="movil-sheet-cuerpo" class="movil-sheet-cuerpo"></div>
+		</aside>
+
+		<script type="module" src="js/app.js"></script>
+	</body>
 </html>
