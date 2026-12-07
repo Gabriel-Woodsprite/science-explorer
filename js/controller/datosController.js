@@ -113,13 +113,73 @@ function renderFicha(lista, contenedorDestino, setFavoritos) {
 	cont.replaceChildren(frag);
 }
 
-function renderCientifico() {}
+function crearCientifico(cientificos) {
+	const tpl = document.getElementById("tpl-cientificos-card");
+
+	if (!tpl?.content?.firstElementChild) {
+		console.error("No se encontró #tpl-cientificos-card en el DOM");
+		return null;
+	}
+
+	const nodo = tpl.content.firstElementChild.cloneNode(true);
+	const q = sel => nodo.querySelector(sel);
+
+	nodo.dataset.id = cientificos.id;
+	nodo.querySelectorAll(".cientifico-btn-detalle").forEach(b => {
+		b.dataset.fichaId = cientificos.id;
+	});
+
+	const nombre = q(".cientificos-nombre");
+	if (nombre) {
+		nombre.textContent = cientificos.nombre || "";
+		nombre.id = "cientifico-nombre-" + cientificos.id;
+		nodo.setAttribute("aria-labelledby", cientificos.id);
+	}
+
+	const img = q(".cientificos-img");
+	if (img) {
+		if (cientificos.imagen) img.src = cientificos.imagen;
+		img.alt = "Imagen de " + (cientificos.nombre || "cientificos");
+		img.addEventListener(
+			"error",
+			() => {
+				img.removeAttribute("src");
+				img.classList.add("ficha-img--sin-recurso");
+			},
+			{ once: true },
+		);
+	}
+
+	if (q(".cientificos-tipoPerfil"))
+		q(".cientificos-tipoPerfil").textContent = cientificos.tipoPerfil ?? "";
+	if (q(".cientificos-pais-institucion"))
+		q(".cientificos-pais-institucion").textContent =
+			cientificos.paisInstitucion ?? "";
+	if (q(".cientificos-disciplina"))
+		q(".cientificos-disciplina").textContent =
+			cientificos.disciplinaPrincipal ?? "";
+
+	return nodo;
+}
+function renderCientifico(lista, contenedorDestino) {
+	const cont =
+		contenedorDestino || document.getElementById("contenedor-cientificos");
+	if (!cont || !Array.isArray(lista)) return;
+	const frag = document.createDocumentFragment();
+	lista.forEach(c => {
+		const nodo = crearCientifico(c);
+		if (!nodo) return;
+		frag.appendChild(nodo);
+	});
+	cont.replaceChildren(frag);
+}
 function renderHito() {}
 
 export {
 	crearFicha,
 	renderFicha,
-	aplicarEstadoFavorito,
+	crearCientifico,
 	renderCientifico,
+	aplicarEstadoFavorito,
 	renderHito,
 };
