@@ -1,70 +1,92 @@
 # SCIENCE EXPLORER
 
-**Science Explorer** es una aplicación web educativa enfocada en la exploración de la ciencia, la computación y la inteligencia artificial. Su objetivo es ofrecer una experiencia interactiva que facilite el aprendizaje mediante información, experimentos virtuales, actividades y desafíos científicos.
+_Del problema al descubrimiento_ — Aplicación web interactiva dedicada a la exploración de la ciencia, la computación y la inteligencia artificial.
+
+---
 
 ## Estructura del proyecto
 
 ```text
 science-explorer/
 ├── css/
-│   └── estilos.css
-├── img/
+│   ├── base.css
+│   ├── descubrimientos.css
+│   ├── estilos.css
+│   ├── navegacion.css
+│   ├── secciones.css
+│   └── variables.css
 ├── js/
+│   ├── controller/
+│   │   ├── bibliotecaController.js
+│   │   ├── bitacoraController.js
+│   │   ├── cientificosController.js
+│   │   ├── datosController.js
+│   │   └── detalleController.js
+│   ├── model/
+│   │   └── datos.js
+│   ├── utils/
+│   │   ├── navContextual.js
+│   │   ├── splitText.js
+│   │   └── utileria.js
 │   ├── app.js
-│   ├── biblioteca.js
 │   ├── bitacora.js
-│   ├── datos.js
 │   ├── desafio.js
 │   └── laboratorio.js
+├── src/
+│   ├── img/
+│   └── logo/
+│       ├── mega_logo.svg
+│       └── mini_logo.svg
 ├── fuentes.md
 ├── index.html
 └── README.md
 ```
 
-## Funcionalidades
+---
 
-La aplicación cuenta con las siguientes secciones y funcionalidades:
+## Secciones y funcionalidades
 
-- **Inicio (`#inicio`):** Presentación de la aplicación y accesos directos a sus principales secciones.
-- **Biblioteca de descubrimientos (`#descubrimientos`):** Consulta y filtrado de 30 fichas informativas sobre descubrimientos científicos.
-- **Grandes científicos (`#cientificos`):** Biografías de científicos destacados y descripción de sus principales contribuciones.
-- **Laboratorio interactivo (`#laboratorio`):** Tres simulaciones educativas para explorar y comprender diferentes fenómenos científicos.
-- **Línea del tiempo (`#cronologia`):** Exploración cronológica de acontecimientos e hitos importantes de la ciencia.
-- **Desafío científico (`#desafio`):** Cuestionario interactivo con evaluación y calificación de los conocimientos adquiridos.
-- **Mi bitácora científica (`#bitacora`):** Espacio personal para guardar descubrimientos favoritos y registrar notas.
+| Sección                           | Ancla              | Qué ofrece                                                                                                            |
+| --------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| **Inicio**                        | `#inicio`          | Presentación del proyecto, accesos directos, contadores dinámicos y descubrimiento destacado.                         |
+| **Biblioteca de descubrimientos** | `#descubrimientos` | Exploración, búsqueda, filtrado, ordenamiento y paginación de 30 fichas científicas con vista de detalle y favoritos. |
+| **Grandes científicos**           | `#cientificos`     | Biografías y aportes clave de figuras relevantes en la ciencia y la computación.                                      |
+| **Laboratorio interactivo**       | `#laboratorio`     | Tres simulaciones educativas para experimentar y comprender fenómenos científicos.                                    |
+| **Línea del tiempo**              | `#cronologia`      | Recorrido cronológico por hitos e hitos históricos de la ciencia.                                                     |
+| **Desafío científico**            | `#desafio`         | Cuestionario interactivo con evaluación y calificación.                                                               |
+| **Mi bitácora científica**        | `#bitacora`        | Gestión de descubrimientos favoritos y notas personales.                                                              |
+
+---
+
+## Arquitectura visual y técnica
+
+- **CSS modular con punto de entrada único:** `css/estilos.css` centraliza mediante `@import` las variables de diseño (`variables.css`), la base y tipografía (`base.css`), el encabezado y la navegación contextual (`navegacion.css`), las escenas y el pie de página (`secciones.css`) y las tarjetas/paginación (`descubrimientos.css`), respetando `prefers-reduced-motion`.
+- **Arquitectura JavaScript por responsabilidades:** separa los datos (`js/model/datos.js`), la lógica de vista/control (`js/controller/`), utilerías de interfaz y animación (`js/utils/`) y los módulos de cada sección (`app.js`, `biblioteca.js`, `laboratorio.js`, `desafio.js`, `bitacora.js`).
+- **Referencias y fuentes:** consulta `fuentes.md` para revisar las fuentes verificadas y fechas de consulta asociadas al contenido del proyecto.
+
+---
 
 ## Ejecución local
 
-Para ejecutar el proyecto en tu equipo, sigue estos pasos:
-
 ### 1. Clonar el repositorio
-
-Abre una terminal y ejecuta el siguiente comando:
 
 ```bash
 git clone https://github.com/Gabriel-Woodsprite/science-explorer.git
 ```
 
-### 2. Abrir el proyecto
-
-Accede a la carpeta del proyecto:
+### 2. Entrar a la carpeta del proyecto
 
 ```bash
 cd science-explorer
 ```
 
-### 3. Ejecutar la aplicación
+### 3. Abrir en el navegador
 
-Abre el archivo `index.html` directamente en tu navegador web.
+Abre `index.html` directamente en tu navegador web o inicia el proyecto con la extensión **Live Server** en Visual Studio Code para previsualizarlo con recarga automática.
 
-También puedes utilizar la extensión **Live Server** de Visual Studio Code para ejecutar el proyecto mediante un servidor de desarrollo local.
+---
 
 ## Autores
 
-Proyecto desarrollado por:
-
-- Ángel Gabriel Gutiérrez Padilla
-- Astrid Oribio Garduño
-- Emmanuel Cardoza Esquivel
-- Frida Ivette Morales Guzmán
-- Hugo Emmnuel Corbella Barrera
+- **Ángel Gabriel Gutiérrez Padilla**
+- **Emmanuel Cardoza Esquivel**
