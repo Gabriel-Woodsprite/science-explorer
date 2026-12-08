@@ -1,7 +1,7 @@
 /*
-    +-----------------------------------------------------------------------+
-    |                  NAV CONTEXTUAL DINÁMICO (ESTILO MACOS)               |
-    +-----------------------------------------------------------------------+
+	+-----------------------------------------------------------------------+
+	|                  NAV CONTEXTUAL DINÁMICO (ESTILO MACOS)               |
+	+-----------------------------------------------------------------------+
 */
 
 const METADATOS_SECCIONES = {
@@ -49,9 +49,9 @@ function obtenerContenedorScroll() {
 }
 
 /*
-    +-----------------------------------------------------------------------+
-    |                     CONTROL DE ESTADO Y VISTA                         |
-    +-----------------------------------------------------------------------+
+	+-----------------------------------------------------------------------+
+	|                     CONTROL DE ESTADO Y VISTA                         |
+	+-----------------------------------------------------------------------+
 */
 function bloquearScrollTemporalmente(ms = 750) {
 	if (bloqueoScrollTimer) {
@@ -127,12 +127,46 @@ function activarPanelSeccion(seccionId, resetearMenu = true) {
 		header.classList.toggle("has-contexto-activo", idValido !== "inicio");
 	}
 
+	const logoNombreEl = document.querySelector(".logo-marca .logo-nombre");
+	if (logoNombreEl) {
+		const textoMarca = idValido === "inicio" ? "Science Explorer" : info.titulo;
+		const palabras = textoMarca.trim().split(/\s+/).filter(Boolean);
+
+		let lineaSuperior = "";
+		let lineaInferior = "";
+
+		if (palabras.length <= 1) {
+			lineaSuperior = palabras[0] || "";
+			lineaInferior = "";
+		} else if (palabras.length === 2) {
+			[lineaSuperior, lineaInferior] = palabras;
+		} else {
+			const puntoMedio = Math.ceil(palabras.length / 2);
+			lineaSuperior = palabras.slice(0, puntoMedio).join(" ");
+			lineaInferior = palabras.slice(puntoMedio).join(" ");
+		}
+
+		logoNombreEl.innerHTML = lineaInferior
+			? `<span class="logo-linea">${lineaSuperior}</span><span class="logo-linea">${lineaInferior}</span>`
+			: `<span class="logo-linea">${lineaSuperior}</span>`;
+	}
+
 	if (etiquetaEl) {
-		etiquetaEl.textContent = info.etiqueta;
+		etiquetaEl.textContent = "";
+		etiquetaEl.hidden = true;
 	}
 
 	enlacesNav.forEach(enlace => {
-		const esActiva = enlace.dataset.navSeccion === idValido;
+		const seccionEnlace = enlace.dataset.navSeccion;
+		const esActiva = seccionEnlace === idValido;
+		const dentroDeMenuContextual = Boolean(
+			enlace.closest("#contexto-secciones-menu"),
+		);
+
+		enlace.hidden =
+			(idValido === "inicio" && seccionEnlace === "inicio") ||
+			(dentroDeMenuContextual && esActiva);
+
 		enlace.classList.toggle("is-active", esActiva);
 		if (esActiva) {
 			enlace.setAttribute("aria-current", "page");
@@ -172,9 +206,9 @@ function desplazarASeccion(seccionId) {
 }
 
 /*
-    +-----------------------------------------------------------------------+
-    |                  SINCRONIZACIÓN Y ACCIONES RÁPIDAS                    |
-    +-----------------------------------------------------------------------+
+	+-----------------------------------------------------------------------+
+	|                  SINCRONIZACIÓN Y ACCIONES RÁPIDAS                    |
+	+-----------------------------------------------------------------------+
 */
 function vincularBotonAlternarVista() {
 	const btnAlternar = document.getElementById("nav-btn-alternar-vista");
@@ -327,9 +361,9 @@ function vincularAccionesRapidasNav() {
 }
 
 /*
-    +-----------------------------------------------------------------------+
-    |         AVANCE COMPLETO POR GESTO DE SCROLL Y DETECCIÓN ACTIVA        |
-    +-----------------------------------------------------------------------+
+	+-----------------------------------------------------------------------+
+	|         AVANCE COMPLETO POR GESTO DE SCROLL Y DETECCIÓN ACTIVA        |
+	+-----------------------------------------------------------------------+
 */
 function configurarGestoSeccionCompleta() {
 	const scroller = obtenerContenedorScroll();
@@ -536,9 +570,9 @@ function observarSeccionesEnScroll() {
 }
 
 /*
-    +-----------------------------------------------------------------------+
-    |                  HOJA INFERIOR (BOTTOM SHEET) MÓVIL                   |
-    +-----------------------------------------------------------------------+
+	+-----------------------------------------------------------------------+
+	|                  HOJA INFERIOR (BOTTOM SHEET) MÓVIL                   |
+	+-----------------------------------------------------------------------+
 */
 function vincularSheetMovil() {
 	const btnAbrir = document.getElementById("movil-btn-herramientas");
@@ -608,9 +642,9 @@ function vincularSheetMovil() {
 }
 
 /*
-    +-----------------------------------------------------------------------+
-    |                        INICIALIZACIÓN GENERAL                       |
-    +-----------------------------------------------------------------------+
+	+-----------------------------------------------------------------------+
+	|                        INICIALIZACIÓN GENERAL                       |
+	+-----------------------------------------------------------------------+
 */
 function initNavContextual() {
 	const arrancar = () => {
