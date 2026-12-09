@@ -246,23 +246,56 @@
 								<option value="Todas">Todas</option>
 							</select>
 
-							<label for="nav-filtro-periodo" class="sr-only"
+							<label for="fromSlider" class="sr-only"
 								>Filtrar hitos por periodo</label
 							>
-							<select id="nav-filtro-periodo" class="contexto-select">
-								<option value="todos">Todos los periodos</option>
-								<option value="antes-1950">Antes de 1950</option>
-								<option value="1950-1999">1950–1999</option>
-								<option value="2000-2019">2000–2019</option>
-								<option value="2020-adelante">2020+</option>
-							</select>
+
+							<div
+								class="container-filtro-periodo contexto-select form-control">
+								<div class="sliders_control">
+									<!-- Los min/max se asignan desde JS según los índices del array de años -->
+									<input
+										id="fromSlider"
+										type="range"
+										min="0"
+										max="0"
+										value="0"
+										step="1" />
+									<input
+										id="toSlider"
+										type="range"
+										min="0"
+										max="0"
+										value="0"
+										step="1" />
+								</div>
+
+								<div class="form_control">
+									<div class="form_control_container">
+										<div class="form_control_container__time">Min</div>
+										<input
+											class="form_control_container__time__input"
+											type="number"
+											id="fromInput"
+											value="0" />
+									</div>
+									<div class="form_control_container">
+										<div class="form_control_container__time">Max</div>
+										<input
+											class="form_control_container__time__input"
+											type="number"
+											id="toInput"
+											value="0" />
+									</div>
+								</div>
+							</div>
 
 							<span
 								id="nav-contador-cronologia"
 								class="contexto-contador"
-								aria-live="polite"
-								>0 hitos</span
-							>
+								aria-live="polite">
+								0 hitos
+							</span>
 						</div>
 
 						<div class="contexto-panel" data-panel-seccion="desafio" hidden>
@@ -528,6 +561,16 @@
 				<div class="contenedor">
 					<span class="etiqueta-modulo">05 — Monumenta</span>
 					<h2 id="titulo-cronologia">Línea del tiempo</h2>
+
+					<div id="linea-sin-resultados" hidden>
+						<p id="mensaje-sin-evento">
+							No hay sucesos en la linea de tiempo con estos resultados
+						</p>
+						<button type="button" id="btn-limpiar-filtros">
+							Limpiar Filtros
+						</button>
+					</div>
+					<div class="--contenedor-linea" id="contenedor-linea"></div>
 				</div>
 			</section>
 

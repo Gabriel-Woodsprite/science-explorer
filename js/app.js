@@ -5,6 +5,7 @@ import { initBitacora } from "./controller/bitacoraController.js";
 import { initDetalle } from "./controller/detalleController.js";
 import { initNavContextual } from "./utils/navContextual.js";
 import { initSplitText } from "./utils/splitText.js";
+import { initLineaTiempo } from "./controller/lineaController.js";
 
 function iniciarApp() {
 	try {
@@ -41,6 +42,12 @@ function iniciarApp() {
 		initSplitText();
 	} catch (err) {
 		console.error("Error en initSplitText():", err);
+	}
+
+	try {
+		initLineaTiempo();
+	} catch (err) {
+		console.log("Error en initLineaTiempo()", err);
 	}
 }
 

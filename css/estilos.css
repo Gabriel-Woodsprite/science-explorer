@@ -732,6 +732,54 @@ h4,
 	white-space: nowrap;
 }
 
+.sliders_control {
+	position: relative;
+	min-height: 40px;
+}
+.sliders_control input[type="range"] {
+	position: absolute;
+	width: 100%;
+	left: 0;
+	pointer-events: none; /* permite clics en ambos thumbs */
+	-webkit-appearance: none;
+	appearance: none;
+	background: transparent;
+}
+.sliders_control input[type="range"]::-webkit-slider-thumb {
+	pointer-events: all;
+	-webkit-appearance: none;
+	appearance: none;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #2c7be5;
+	cursor: pointer;
+	border: 2px solid #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.sliders_control input[type="range"]::-moz-range-thumb {
+	pointer-events: all;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #2c7be5;
+	cursor: pointer;
+	border: 2px solid #fff;
+}
+.form_control {
+	display: flex;
+	gap: 12px;
+	margin-top: 12px;
+}
+.form_control_container {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.form_control_container__time__input {
+	width: 80px;
+}
+
 /* Hoja inferior de herramientas en móvil */
 .movil-herramientas-btn {
 	position: fixed;
