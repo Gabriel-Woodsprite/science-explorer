@@ -1,0 +1,179 @@
+/*
+    +-----------------------------------------------------------------------+
+    |                        2. RESET Y BASE GLOBAL                         |
+    +-----------------------------------------------------------------------+
+*/
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	height: 100vh;
+	height: 100dvh;
+	overflow: hidden;
+	font-size: 16px;
+}
+
+body {
+	height: 100vh;
+	height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--bg-principal);
+	color: var(--texto-principal);
+	font-family: var(--fuente-cuerpo);
+	font-size: var(--fs-base);
+	font-weight: 400;
+	line-height: 1.65;
+	-webkit-font-smoothing: antialiased;
+	overflow: hidden;
+}
+
+main {
+	flex: 1 1 auto;
+	height: calc(100vh - var(--alto-header));
+	height: calc(100dvh - var(--alto-header));
+	min-height: 0;
+	overflow-y: auto;
+	overflow-x: hidden;
+	scroll-behavior: smooth;
+	scroll-padding-top: 0;
+	scroll-snap-type: y mandatory;
+	-webkit-overflow-scrolling: touch;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+ul {
+	list-style: none;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+	transition:
+		color var(--transicion-rapida),
+		border-color var(--transicion-rapida),
+		opacity var(--transicion-rapida);
+}
+
+button,
+input,
+select {
+	font-family: inherit;
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--resalte-principal);
+	outline-offset: 2px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/*
+    +-----------------------------------------------------------------------+
+    |            3. TIPOGRAFÍA Y SOMBRA EDITORIAL EN TÍTULOS               |
+    +-----------------------------------------------------------------------+
+*/
+h1,
+h2,
+h3,
+h4,
+.titulo-display,
+.titulo-seccion,
+.ficha-titulo {
+	font-family: var(--fuente-display);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--texto-invertido);
+	-webkit-text-stroke: 1.25px var(--borde-marcado);
+	paint-order: stroke fill;
+	line-height: 1.04;
+	text-shadow:
+		1px 1px 0 var(--borde-marcado),
+		2px 2px 0 var(--borde-marcado),
+		3px 3px 0 var(--borde-marcado);
+}
+
+h2,
+.titulo-seccion {
+	font-size: var(--fs-h2);
+	margin-top: var(--espacio-xs);
+	margin-bottom: var(--espacio-md);
+	-webkit-text-stroke: 1.75px var(--borde-marcado);
+	text-shadow:
+		1px 1px 0 var(--borde-marcado),
+		2px 2px 0 var(--borde-marcado),
+		3px 3px 0 var(--borde-marcado),
+		4px 4px 0 var(--borde-marcado),
+		5px 5px 0 var(--borde-marcado);
+}
+
+h3,
+h4,
+.ficha-titulo {
+	font-size: var(--fs-h3);
+	letter-spacing: 0.04em;
+}
+
+.texto-mono {
+	font-family: var(--fuente-mono);
+	font-weight: 400;
+}
+
+.texto-secundario {
+	color: var(--texto-secundario);
+}
+
+.texto-apagado {
+	color: var(--texto-apagado);
+}
+
+.texto-resalte {
+	color: var(--resalte-lectura);
+	font-weight: 500;
+}
+
+.contenedor {
+	width: 100%;
+	max-width: var(--ancho-maximo);
+	margin: 0 auto;
+	padding: 0 var(--espacio-sm);
+}
+
+.separador-editorial {
+	height: 1px;
+	width: 100%;
+	background-color: var(--borde-sutil);
+	margin: var(--espacio-md) 0;
+}
+
+@media (min-width: 641px) {
+	:root {
+		--alto-header: 68px;
+	}
+
+	.contenedor {
+		padding: 0 var(--espacio-md);
+	}
+}
