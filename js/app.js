@@ -5,6 +5,7 @@ import { initBitacora } from "./controller/bitacoraController.js";
 import { initDetalle } from "./controller/detalleController.js";
 import { initNavContextual } from "./utils/navContextual.js";
 import { initSplitText } from "./utils/splitText.js";
+import { buscadorCronologia } from "./controller/cronologiaController.js";
 
 function iniciarApp() {
 	try {
@@ -17,6 +18,12 @@ function iniciarApp() {
 		buscadorCientificos();
 	} catch (err) {
 		console.error("Error en buscador cientificos", err);
+	}
+
+	try {
+		buscadorCronologia();
+	} catch (err) {
+		console.error("Error en buscador cronología", err);
 	}
 
 	try {

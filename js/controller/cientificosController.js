@@ -80,8 +80,6 @@ function getResultados() {
 		return okTexto && okDisciplina;
 	});
 
-	console.log(filtradas);
-
 	return ordenarLista(filtradas, estado.orden);
 }
 

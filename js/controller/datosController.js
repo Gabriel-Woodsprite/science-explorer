@@ -1,4 +1,5 @@
 // js/controller/datosController.js
+import { fichas } from "../model/datos.js";
 
 function aplicarEstadoFavorito(btn, esFav) {
 	if (!btn) return;
@@ -173,13 +174,59 @@ function renderCientifico(lista, contenedorDestino) {
 	});
 	cont.replaceChildren(frag);
 }
-function renderHito() {}
+
+const AREA_POR_FICHA = new Map(fichas.map(f => [f.id, f.area]));
+
+function crearHito(hito) {
+	const tpl = document.getElementById("tpl-cronologia-card");
+	if (!tpl?.content?.firstElementChild) {
+		console.error("No se encontró #tpl-cronologia-card en el DOM");
+		return null;
+	}
+
+	const nodo = tpl.content.firstElementChild.cloneNode(true);
+	const q = sel => nodo.querySelector(sel);
+
+	nodo.dataset.id = hito.id;
+	nodo.dataset.descubrimientoId = hito.descubrimientoId;
+
+	if (q(".cronologia-anio"))
+		q(".cronologia-anio").textContent = hito.anio ?? "";
+
+	if (q(".cronologia-area")) {
+		const area = AREA_POR_FICHA.get(hito.descubrimientoId) ?? "Sin clasificar";
+		q(".cronologia-area").textContent = area;
+	}
+
+	if (q(".cronologia-titulo"))
+		q(".cronologia-titulo").textContent = hito.ficha ?? "";
+
+	// No hay descripción ni imagen en el modelo de hitos.
+	// Deja los nodos vacíos o elimínalos del template.
+
+	return nodo;
+}
+
+function renderHito(lista, contenedorDestino) {
+	const cont =
+		contenedorDestino || document.getElementById("contenedor-cronologia");
+	if (!cont || !Array.isArray(lista)) return;
+
+	const frag = document.createDocumentFragment();
+	lista.forEach(h => {
+		const nodo = crearHito(h);
+		if (!nodo) return;
+		frag.appendChild(nodo);
+	});
+	cont.replaceChildren(frag);
+}
 
 export {
 	crearFicha,
 	renderFicha,
 	crearCientifico,
 	renderCientifico,
-	aplicarEstadoFavorito,
 	renderHito,
+	crearHito,
+	aplicarEstadoFavorito,
 };
