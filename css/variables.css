@@ -4,26 +4,26 @@
     +-----------------------------------------------------------------------+
 */
 :root {
-	/* --- Paleta monocromática editorial + sistema de resalte #ff018d --- */
-	--bg-principal: #f7f6f2;
-	--bg-secundario: #efede6;
-	--bg-elevado: #e4e1d8;
-	--bg-header: rgba(247, 246, 242, 0.95);
-	--bg-oscuro: #111113;
+	/* --- Paleta oscura editorial + sistema de resalte ámbar/dorado --- */
+	--bg-principal: hsl(60, 8%, 3%);
+	--bg-secundario: #131518;
+	--bg-elevado: #1b1e23;
+	--bg-header: rgba(13, 14, 16, 0.94);
+	--bg-oscuro: #08090a;
 
-	--texto-principal: #111113;
-	--texto-secundario: #47474d;
-	--texto-apagado: #73737a;
-	--texto-invertido: #f7f6f2;
+	--texto-principal: #f4f3ef;
+	--texto-secundario: #b8b6ae;
+	--texto-apagado: #7e7c75;
+	--texto-invertido: #0d0e10;
 
-	--borde-sutil: #d5d1c7;
-	--borde-marcado: #111113;
+	--borde-sutil: #262930;
+	--borde-marcado: #e5e2d9;
 
-	--resalte-principal: #ff018d;
-	--resalte-intenso: #d60077;
-	--resalte-lectura: #b80066;
-	--resalte-suave: #ffe6f4;
-	--resalte-borde: #f5a6d2;
+	--resalte-principal: #e5a93c;
+	--resalte-intenso: #c98d24;
+	--resalte-lectura: #f2be59;
+	--resalte-suave: rgba(229, 169, 60, 0.14);
+	--resalte-borde: rgba(229, 169, 60, 0.45);
 
 	/* --- Tipografía --- */
 	--fuente-display: "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -42,8 +42,8 @@
 	--fs-h3: 1.125rem;
 
 	/* --- Espaciado, dimensiones y ritmo (base móvil) --- */
-	--ancho-maximo: 1240px;
-	--ancho-header: 1400px;
+	--ancho-maximo: 100%;
+	--ancho-header: 100%;
 	--alto-header: 62px;
 	--espacio-xs: 0.375rem;
 	--espacio-sm: 0.75rem;
@@ -54,7 +54,7 @@
 
 	/* --- Sombras, curvas y tiempos de movimiento editorial --- */
 	--sombra-ficha: 4px 4px 0 var(--borde-marcado);
-	--sombra-ficha-hover: 6px 6px 0 var(--borde-marcado);
+	--sombra-ficha-hover: 6px 6px 0 var(--resalte-principal);
 	--transicion-rapida: 0.16s ease;
 	--transicion-media: 0.24s ease;
 	--curva-escena-entrada: cubic-bezier(0.22, 1, 0.36, 1);
