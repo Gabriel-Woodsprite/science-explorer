@@ -1,0 +1,438 @@
+/*
+    +-----------------------------------------------------------------------+
+    |     7. GRANDES CIENTÍFICOS — DISTRIBUCIÓN ESCENA A PANTALLA LLENA     |
+    +-----------------------------------------------------------------------+
+*/
+
+@keyframes escenaEntradaTexto {
+	0% {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+section#cientificos.seccion-bloque.cientificos-escena {
+	position: relative;
+	width: 100%;
+	height: calc(100dvh - var(--alto-header, 56px));
+	min-height: calc(100dvh - var(--alto-header, 56px));
+	padding: 0;
+	overflow: hidden;
+	color: var(--color-texto, #f5f5f5);
+	background-color: hsl(0, 0%, 3.5%);
+	background-image:
+		radial-gradient(ellipse 70% 70% at 0% 0%, hsl(0, 0%, 4%) 0%, transparent 72%),
+		radial-gradient(ellipse 70% 70% at 100% 0%, hsl(0, 0%, 3%) 0%, transparent 72%),
+		radial-gradient(ellipse 70% 70% at 0% 100%, hsl(240, 14%, 4%) 0%, transparent 72%),
+		radial-gradient(ellipse 70% 70% at 100% 100%, hsl(210, 9%, 4%) 0%, transparent 72%);
+	background-repeat: no-repeat;
+}
+
+section#cientificos > .contenedor.cientificos-layout-escena {
+	position: relative;
+	width: 100%;
+	max-width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: clamp(0.75rem, 1.4vw, 1.35rem);
+	display: grid;
+	grid-template-columns: minmax(145px, 215px) minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr) auto;
+	grid-template-areas:
+		"carril escena"
+		"carril barra";
+	gap: clamp(0.65rem, 1.2vw, 1.1rem);
+}
+
+/* Carril vertical izquierdo distribuido en toda la altura disponible */
+.cientificos-carril-izq {
+	grid-area: carril;
+	height: 100%;
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	display: flex;
+	flex-direction: column;
+	padding-right: 0.25rem;
+	position: relative;
+	z-index: 2;
+}
+
+.cientificos-miniaturas-lista {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	min-height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.cientificos-miniatura-btn {
+	width: 100%;
+	flex: 0 0 auto;
+	min-height: 0;
+	padding: 0.35rem 0.5rem;
+	background: transparent;
+	color: inherit;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	text-align: left;
+	cursor: pointer;
+	opacity: 0.74;
+	transition: opacity 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.cientificos-miniatura-btn:hover,
+.cientificos-miniatura-btn:focus-visible {
+	opacity: 1;
+	background-color: rgba(255, 255, 255, 0.06);
+}
+
+.cientificos-miniatura-btn.is-activa {
+	opacity: 1;
+	background-color: rgba(255, 255, 255, 0.14);
+	border-color: rgba(255, 255, 255, 0.28);
+}
+
+.cientificos-miniatura-thumb {
+	flex: 0 0 clamp(46px, 3.6vw, 56px);
+	width: clamp(46px, 3.6vw, 56px);
+	height: clamp(46px, 3.6vw, 56px);
+	border-radius: 4px;
+	object-fit: cover;
+	object-position: center 20%;
+}
+
+.cientificos-miniatura-nombre {
+	min-width: 0;
+	font-size: 0.84rem;
+	font-weight: 500;
+	line-height: 1.25;
+}
+
+/* Espacio principal: imagen ocupando todo el recuadro detrás de los textos */
+.cientificos-escena-principal {
+	grid-area: escena;
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-start;
+	padding: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.cientificos-escena-fondo {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.cientificos-escena-img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center 18%;
+	-webkit-mask-image:
+		radial-gradient(ellipse 82% 78% at 58% 45%, #000 52%, rgba(0, 0, 0, 0.55) 78%, transparent 100%),
+		linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.7) 24%, #000 48%);
+	-webkit-mask-composite: source-in;
+	mask-image:
+		radial-gradient(ellipse 82% 78% at 58% 45%, #000 52%, rgba(0, 0, 0, 0.55) 78%, transparent 100%),
+		linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.7) 24%, #000 48%);
+	mask-composite: intersect;
+}
+
+.cientificos-escena-img--bn {
+	z-index: 1;
+	opacity: 1;
+	transform: scale(1);
+	transition: opacity 0.35s ease, transform 0.55s ease;
+}
+
+.cientificos-escena-img--bn.is-oculta {
+	opacity: 0;
+	transform: scale(1.025);
+}
+
+/* Imagen completa a color encima de todo al pasar el cursor por la escena */
+.cientificos-escena-img--color {
+	z-index: 4;
+	opacity: 0;
+	transform: scale(1);
+	-webkit-mask-image: none;
+	mask-image: none;
+	transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cientificos-escena-principal:hover .cientificos-escena-img--color {
+	opacity: 1;
+	transform: scale(1.008);
+}
+
+/* Fundido de las 4 esquinas y colchón oscuro inferior para garantizar lectura de textos */
+.cientificos-escena-principal::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	background:
+		radial-gradient(ellipse 68% 68% at 0% 0%, hsl(0, 0%, 4%) 0%, transparent 72%),
+		radial-gradient(ellipse 68% 68% at 100% 0%, hsl(0, 0%, 3%) 0%, transparent 72%),
+		radial-gradient(ellipse 68% 68% at 0% 100%, hsl(240, 14%, 4%) 0%, transparent 72%),
+		radial-gradient(ellipse 68% 68% at 100% 100%, hsl(210, 9%, 4%) 0%, transparent 72%),
+		linear-gradient(
+			to top,
+			hsla(0, 0%, 3.5%, 0.96) 0%,
+			hsla(0, 0%, 3.5%, 0.84) 24%,
+			hsla(0, 0%, 3.5%, 0.48) 46%,
+			transparent 72%
+		);
+}
+
+/* Bloque inferior izquierdo con mayor alcance y presencia */
+.cientificos-info-principal {
+	position: relative;
+	z-index: 3;
+	max-width: min(980px, 100%);
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1rem, 2vw, 1.75rem);
+	padding-bottom: clamp(0.5rem, 1.2vw, 1rem);
+	min-width: 0;
+	opacity: 1;
+	transform: translateY(0);
+	transition: opacity 0.32s ease, transform 0.38s ease;
+}
+
+.cientificos-info-principal.is-oculta {
+	opacity: 0;
+	transform: translateY(10px);
+}
+
+.cientificos-tipoPerfil {
+	font-size: 0.72rem;
+	font-weight: 500;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.78);
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* Título con mayor presencia y distribución en 2 renglones */
+.cientificos-nombre-hero {
+	margin: 0;
+	font-family: var(--fuente-display, Georgia, "Times New Roman", serif);
+	font-size: clamp(3.2rem, 6.8vw, 6.8rem);
+	font-weight: 600;
+	line-height: 0.98;
+	letter-spacing: -0.015em;
+	text-transform: uppercase;
+	color: #ffffff;
+	max-width: 15ch;
+	text-shadow: 0 10px 36px rgba(0, 0, 0, 0.85);
+}
+
+/* Ocultar el botón de detalle si aún sigue en el HTML */
+.cientificos-acciones-hero {
+	display: none;
+}
+
+.cientificos-metadatos-grid {
+	margin-top: 0.25rem;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem 2.25rem;
+	max-width: min(860px, 100%);
+}
+
+.cientificos-meta-item {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.22rem;
+}
+
+.cientificos-meta-label {
+	font-size: 0.65rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.72);
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.cientificos-meta-valor {
+	margin: 0;
+	font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+	font-weight: 500;
+	line-height: 1.28;
+	color: #ffffff;
+	text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+/* Barra inferior: sin contador ni flechas, solo la línea centrada del ancho amarillo */
+.cientificos-barra-inferior {
+	grid-area: barra;
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 28px;
+	padding-top: 0.2rem;
+}
+
+/* Ocultar contador y botones de paso marcados en rojo */
+.cientificos-barra-inferior > *:not(.cientificos-regla-marcas),
+.cientificos-controles-paso {
+	display: none;
+}
+
+/* Regla continua fina, muy sutil y de ancho completo como el trazo amarillo */
+.cientificos-regla-marcas {
+	width: 100%;
+	max-width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+}
+
+.cientificos-regla-marca {
+	position: relative;
+	flex: 1 1 0;
+	height: 12px;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Línea continua fina y casi imperceptible en el centro vertical */
+.cientificos-regla-marca::before {
+	content: "";
+	display: block;
+	width: 100%;
+	height: 1px;
+	background-color: rgba(255, 255, 255, 0.12);
+	transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Divisores verticales sutiles tipo |------|------| */
+.cientificos-regla-marca::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 1px;
+	height: 6px;
+	background-color: rgba(255, 255, 255, 0.16);
+}
+
+.cientificos-regla-marca:last-child {
+	border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.cientificos-regla-marca:hover::before,
+.cientificos-regla-marca:focus-visible::before {
+	background-color: rgba(255, 255, 255, 0.3);
+}
+
+.cientificos-regla-marca.is-activa::before {
+	height: 1px;
+	background-color: rgba(255, 255, 255, 0.42);
+}
+
+.cientificos-regla-marca.is-activa::after {
+	height: 8px;
+	background-color: rgba(255, 255, 255, 0.52);
+}
+
+#cientificos-sin-resultados {
+	position: absolute;
+	inset: 1rem;
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	background-color: rgba(11, 11, 12, 0.92);
+}
+
+#cientificos-sin-resultados[hidden] {
+	display: none;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+	section#cientificos.seccion-bloque.cientificos-escena {
+		height: auto;
+		min-height: calc(100dvh - var(--alto-header, 56px));
+		overflow: visible;
+	}
+
+	section#cientificos > .contenedor.cientificos-layout-escena {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(360px, 1fr) auto;
+		grid-template-areas:
+			"carril"
+			"escena"
+			"barra";
+	}
+
+	.cientificos-carril-izq,
+	.cientificos-miniaturas-lista {
+		min-height: 0;
+		height: auto;
+		justify-content: flex-start;
+	}
+
+	.cientificos-miniaturas-lista {
+		flex-direction: row;
+		overflow-x: auto;
+	}
+
+	.cientificos-miniatura-btn {
+		width: auto;
+		flex: 0 0 auto;
+	}
+
+	.cientificos-miniatura-thumb {
+		flex: 0 0 44px;
+		width: 44px;
+		height: 44px;
+	}
+
+	.cientificos-metadatos-grid {
+		grid-template-columns: 1fr;
+	}
+}

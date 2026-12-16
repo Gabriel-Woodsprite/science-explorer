@@ -39,6 +39,7 @@
 	height: 40px;
 	flex-shrink: 0;
 	object-fit: contain;
+	filter: invert(0.95) contrast(1.05);
 }
 
 .logo-marca h1.logo-nombre {

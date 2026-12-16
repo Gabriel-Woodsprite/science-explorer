@@ -296,7 +296,7 @@ const fichas = [
 		impacto:
 			"El proyecto ofrece una solución de bajo costo y energía limpia para la rehabilitación de cuerpos de agua urbanos. Si se escala, podría contribuir a la recuperación ecológica de Xochimilco y servir como modelo para otros humedales contaminados en México. También demuestra la aplicación de tecnología de nanoburbujas en contextos de patrimonio cultural y biodiversidad.",
 		estadoMadurez: "PROTOTIPO",
-		imagen: "img/nanoburbujas-xochimilco.jpg",
+		imagen: "../../src/img/2.jpg",
 		fuenteTitulo:
 			"Biotecnología ambiental: soluciones mexicanas para enfrentar la contaminación",
 		fuenteURL:
@@ -931,7 +931,8 @@ const cientificos = [
 		aportaciones:
 			"1. Desarrollo de DeepSeek R1, modelo de razonamiento con RLVR y pesos abiertos.\n2. Demostración de que capacidades avanzadas de razonamiento pueden lograrse con presupuestos de entrenamiento significativamente menores a los de laboratorios líderes.\n3. Publicación de metodologías y resultados que impulsaron la adopción de RLVR en la comunidad investigadora.",
 		descubrimientosRelacionados: ["comp-001"],
-		img: "img/deepseek-team.jpg",
+		img: "",
+		imgColor: "",
 		fuenteURL: "https://www.c114.net.cn/industry/46756.html",
 	},
 	{
@@ -946,7 +947,8 @@ const cientificos = [
 		aportaciones:
 			"1. Implementación del sistema de nanoburbujas con energía solar en Xochimilco.\n2. Desarrollo de metodologías de remediación de aguas contaminadas adaptadas a humedales urbanos.\n3. Formación de recursos humanos en biotecnología ambiental en México.",
 		descubrimientosRelacionados: ["med-004"],
-		img: "img/refugio-rodriguez.jpg",
+		img: "src/img/DraRefugioRodríguezVázquez.jpeg",
+		imgColor: "src/img/ii.jpeg",
 		fuenteURL:
 			"https://centrosconacyt.mx/biotecnologia-ambiental-soluciones-mexicanas-para-enfrentar-la-contaminacion/",
 	},
@@ -962,7 +964,8 @@ const cientificos = [
 		aportaciones:
 			"1. Desarrollo de biorreactores de membrana con 96% de eficiencia en reducción de nitratos en aguas metalúrgicas.\n2. Demostración de la autosuficiencia energética del tratamiento mediante biogás.\n3. Vinculación con la industria para la transferencia de tecnologías de tratamiento de efluentes.",
 		descubrimientosRelacionados: ["med-003"],
-		img: "img/francisco-cervantes.jpg",
+		img: "src/img/DrFranciscoJavierCervantesCarrillo.jpeg",
+		imgColor: "src/img/iii.jpeg",
 		fuenteURL:
 			"https://centrosconacyt.mx/biotecnologia-ambiental-soluciones-mexicanas-para-enfrentar-la-contaminacion/",
 	},
@@ -978,7 +981,8 @@ const cientificos = [
 		aportaciones:
 			"1. Desarrollo y comercialización de BioUrban, torres de purificación de aire con microalgas.\n2. Implementación en México y expansión internacional (Londres, Panamá).\n3. Demostración de la viabilidad comercial de biotecnología ambiental mexicana.",
 		descubrimientosRelacionados: ["med-002"],
-		img: "img/biomitech-fundadores.jpg",
+		img: "src/img/Monroy&Ferrer.jpeg",
+		imgColor: "src/img/iv.jpeg",
 		fuenteURL:
 			"https://centrosconacyt.mx/biotecnologia-ambiental-soluciones-mexicanas-para-enfrentar-la-contaminacion/",
 	},
@@ -994,7 +998,8 @@ const cientificos = [
 		aportaciones:
 			"1. Desarrollo de un dispositivo de IA para clasificación de arritmias por morfología de ECG.\n2. Reconocimiento en el Premio a la Innovación Mexicana 2025.\n3. Contribución a la investigación en diagnóstico cardiovascular asistido por IA en México.",
 		descubrimientosRelacionados: ["med-001"],
-		img: "img/unam-arritmias-team.jpg",
+		img: "src/img/investigaciónUNAM.jpeg",
+		imgColor: "src/img/v.jpeg",
 		fuenteURL:
 			"https://www.gob.mx/impi/prensa/secretaria-de-economia-e-impi-reconocen-el-talento-mexicano-a-traves-del-premio-a-la-innovacion-mexicana-2025",
 	},
@@ -1010,7 +1015,8 @@ const cientificos = [
 		aportaciones:
 			"1. Coordinación del desarrollo del prototipo de vehículo eléctrico Olinia.\n2. Avances en la integración del sistema aéreo no tripulado Quetzal.\n3. Consolidación del Centro Nacional de Diseño de Semiconductores Kutsari.",
 		descubrimientosRelacionados: ["veh-001", "veh-002", "rob-002", "cos-001"],
-		img: "img/secihti-insignia.jpg",
+		img: "src/img/EquipoSECIHTI.jpeg",
+		imgColor: "src/img/vi.jpeg",
 		fuenteURL:
 			"https://www.gob.mx/cms/uploads/attachment/file/1101346/38-PS-CHTI.pdf",
 	},
@@ -1026,7 +1032,8 @@ const cientificos = [
 		aportaciones:
 			"1. Impulso al modelo de triple hélice en Puebla para proyectos de soberanía tecnológica.\n2. Vinculación entre el CERHAN-UTP y Audi para formación técnica especializada.\n3. Promoción del centro de semiconductores Kutsari y su vinculación con el INAOE.",
 		descubrimientosRelacionados: ["rob-001", "rob-002", "veh-001"],
-		img: "img/celina-pena.jpg",
+		img: "src/img/Dra.CelinaPeñaGuzmán.jpeg",
+		imgColor: "src/img/vii.jpeg",
 		fuenteURL:
 			"https://puebla.gob.mx/index.php/noticias/item/20652-puebla-se-afianza-como-polo-de-soberania-tecnologica-con-respaldo-de-diputados-federales",
 	},
@@ -1042,7 +1049,8 @@ const cientificos = [
 		aportaciones:
 			"1. Primera aplicación de la metodología RAM de UNESCO en un gobierno subnacional de América Latina.\n2. Diseño participativo de 21 acciones para el desarrollo ético de IA en Jalisco.\n3. Co-creación de estrategias digitales con comunidades wixárika y o'dam.",
 		descubrimientosRelacionados: ["comp-003", "ciu-001"],
-		img: "img/unesco-jalisco-team.jpg",
+		img: "src/img/EquipoUNESCO.jpeg",
+		imgColor: "src/img/viii.jpeg",
 		fuenteURL:
 			"https://www.unesco.org/en/articles/jalisco-and-united-nations-present-results-drive-inclusive-and-people-centred-digital-transformation",
 	},
@@ -1058,7 +1066,8 @@ const cientificos = [
 		aportaciones:
 			"1. Desarrollo de una celda solar de perovskita estabilizada con teofilina.\n2. Depósito sobre nanofibras de óxido de grafeno mediante electrohilado.\n3. Reconocimiento en el Premio a la Innovación Mexicana 2025.",
 		descubrimientosRelacionados: ["qui-001"],
-		img: "img/ciqa-perovskita-team.jpg",
+		img: "src/img/EquipoCIQA.jpeg",
+		imgColor: "src/img/ix.jpeg",
 		fuenteURL:
 			"https://www.gob.mx/impi/prensa/secretaria-de-economia-e-impi-reconocen-el-talento-mexicano-a-traves-del-premio-a-la-innovacion-mexicana-2025",
 	},
@@ -1074,7 +1083,8 @@ const cientificos = [
 		aportaciones:
 			"1. Desarrollo de métodos de recuperación de tierras raras de residuos electrónicos.\n2. Reconocimiento en el Premio a la Innovación Mexicana 2025.\n3. Contribución a la economía circular y al suministro de metales críticos en México.",
 		descubrimientosRelacionados: ["qui-002"],
-		img: "img/uam-tierras-raras-team.jpg",
+		img: "src/img/EquipoUAM.jpeg",
+		imgColor: "src/img/x.jpeg",
 		fuenteURL:
 			"https://www.gob.mx/impi/prensa/secretaria-de-economia-e-impi-reconocen-el-talento-mexicano-a-traves-del-premio-a-la-innovacion-mexicana-2025",
 	},
@@ -1090,7 +1100,8 @@ const cientificos = [
 		aportaciones:
 			"1. Liderazgo del INAOE en el proyecto Kutsari de diseño de semiconductores.\n2. Vinculación del INAOE con la industria de microelectrónica en Puebla.\n3. Formación de talento especializado en diseño de chips y sistemas embebidos.",
 		descubrimientosRelacionados: ["rob-002", "cos-003"],
-		img: "img/david-sanchez.jpg",
+		img: "src/img/Dr.DavidSánchez.jpeg",
+		imgColor: "src/img/xi.jpeg",
 		fuenteURL:
 			"https://puebla.gob.mx/index.php/noticias/item/20652-puebla-se-afianza-como-polo-de-soberania-tecnologica-con-respaldo-de-diputados-federales",
 	},
@@ -1106,12 +1117,12 @@ const cientificos = [
 		aportaciones:
 			"1. Desarrollo del primer prototipo de vehículo eléctrico compacto de diseño mexicano (Olinia).\n2. Integración de capacidades del TecNM, IPN y otras instituciones en electromovilidad.\n3. Formación de estudiantes en un proyecto real de ingeniería automotriz nacional.",
 		descubrimientosRelacionados: ["veh-001", "rob-001"],
-		img: "img/olinia-team.jpg",
+		img: "src/img/EquipoTecNM.jpeg",
+		imgColor: "src/img/xii.jpeg",
 		fuenteURL:
 			"https://www.gob.mx/presidencia/prensa/mexico-potencia-cientifica-presidenta-claudia-sheinbaum-anuncia-fondo-innovatecnm-para-impulsar-proyectos-tecnologicos-iniciara-en-2026",
 	},
 ];
-
 // ============================================================
 // HITOS (15)
 // Mínimo 8 computación/IA, al menos 4 anteriores a 2000

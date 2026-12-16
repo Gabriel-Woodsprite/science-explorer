@@ -1,4 +1,3 @@
-// js/controller/datosController.js
 import { fichas } from "../model/datos.js";
 
 function aplicarEstadoFavorito(btn, esFav) {
@@ -74,6 +73,7 @@ function crearFicha(ficha) {
 
 	const ulEtiquetas = q(".ficha-etiquetas");
 	if (ulEtiquetas && Array.isArray(ficha.etiquetas) && ficha.etiquetas.length) {
+		ulEtiquetas.innerHTML = "";
 		ficha.etiquetas.forEach(txt => {
 			const li = document.createElement("li");
 			li.className = "ficha-etiqueta";
@@ -114,9 +114,8 @@ function renderFicha(lista, contenedorDestino, setFavoritos) {
 	cont.replaceChildren(frag);
 }
 
-function crearCientifico(cientificos) {
+function crearCientifico(cientifico) {
 	const tpl = document.getElementById("tpl-cientificos-card");
-
 	if (!tpl?.content?.firstElementChild) {
 		console.error("No se encontró #tpl-cientificos-card en el DOM");
 		return null;
@@ -125,22 +124,37 @@ function crearCientifico(cientificos) {
 	const nodo = tpl.content.firstElementChild.cloneNode(true);
 	const q = sel => nodo.querySelector(sel);
 
-	nodo.dataset.id = cientificos.id;
-	nodo.querySelectorAll(".cientifico-btn-detalle").forEach(b => {
-		b.dataset.fichaId = cientificos.id;
-	});
+	nodo.dataset.id = cientifico.id ?? "";
 
 	const nombre = q(".cientificos-nombre");
 	if (nombre) {
-		nombre.textContent = cientificos.nombre || "";
-		nombre.id = "cientifico-nombre-" + cientificos.id;
-		nodo.setAttribute("aria-labelledby", cientificos.id);
+		nombre.textContent = cientifico.nombre || "";
+		nombre.id = "cientifico-nombre-" + (cientifico.id ?? "");
+		nodo.setAttribute("aria-labelledby", nombre.id);
+	}
+
+	if (q(".cientificos-tipoPerfil"))
+		q(".cientificos-tipoPerfil").textContent = cientifico.tipoPerfil ?? "";
+
+	if (q(".cientificos-pais-institucion")) {
+		q(".cientificos-pais-institucion").textContent =
+			cientifico.paisOInstitucion ?? cientifico.paisInstitucion ?? "";
+	}
+
+	if (q(".cientificos-disciplina")) {
+		q(".cientificos-disciplina").textContent =
+			cientifico.disciplinaPrincipal ?? "";
+	}
+
+	if (q(".cientificos-disciplina-valor")) {
+		q(".cientificos-disciplina-valor").textContent =
+			cientifico.disciplinaPrincipal ?? "";
 	}
 
 	const img = q(".cientificos-img");
 	if (img) {
-		if (cientificos.imagen) img.src = cientificos.imagen;
-		img.alt = "Imagen de " + (cientificos.nombre || "cientificos");
+		if (cientifico.imagen) img.src = cientifico.imagen;
+		img.alt = "Imagen de " + (cientifico.nombre || "perfil científico");
 		img.addEventListener(
 			"error",
 			() => {
@@ -151,24 +165,17 @@ function crearCientifico(cientificos) {
 		);
 	}
 
-	if (q(".cientificos-tipoPerfil"))
-		q(".cientificos-tipoPerfil").textContent = cientificos.tipoPerfil ?? "";
-	if (q(".cientificos-pais-institucion"))
-		q(".cientificos-pais-institucion").textContent =
-			cientificos.paisInstitucion ?? "";
-	if (q(".cientificos-disciplina"))
-		q(".cientificos-disciplina").textContent =
-			cientificos.disciplinaPrincipal ?? "";
-
 	return nodo;
 }
-function renderCientifico(lista, contenedorDestino) {
+
+function renderCientifico(lista, contenedor) {
 	const cont =
-		contenedorDestino || document.getElementById("contenedor-cientificos");
+		contenedor || document.getElementById("contenedor-cientificos");
 	if (!cont || !Array.isArray(lista)) return;
+
 	const frag = document.createDocumentFragment();
-	lista.forEach(c => {
-		const nodo = crearCientifico(c);
+	lista.forEach(perfil => {
+		const nodo = crearCientifico(perfil);
 		if (!nodo) return;
 		frag.appendChild(nodo);
 	});
@@ -200,9 +207,6 @@ function crearHito(hito) {
 
 	if (q(".cronologia-titulo"))
 		q(".cronologia-titulo").textContent = hito.ficha ?? "";
-
-	// No hay descripción ni imagen en el modelo de hitos.
-	// Deja los nodos vacíos o elimínalos del template.
 
 	return nodo;
 }
