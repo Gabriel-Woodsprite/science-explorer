@@ -6,6 +6,8 @@ import { initDetalle } from "./controller/detalleController.js";
 import { initNavContextual } from "./utils/navContextual.js";
 import { initSplitText } from "./utils/splitText.js";
 import { buscadorCronologia } from "./controller/cronologiaController.js";
+import { initLaboratorio } from "./controller/laboratorioController.js";
+import { initDesafio } from "./controller/desafioController.js";
 
 function iniciarApp() {
 	try {
@@ -24,6 +26,20 @@ function iniciarApp() {
 		buscadorCronologia();
 	} catch (err) {
 		console.error("Error en buscador cronología", err);
+	}
+
+	// dentro de iniciarApp():
+	try {
+		initLaboratorio();
+	} catch (err) {
+		console.error("Error en initLaboratorio():", err);
+	}
+
+	// dentro de iniciarApp():
+	try {
+		initDesafio();
+	} catch (err) {
+		console.error("Error en initDesafio():", err);
 	}
 
 	try {
