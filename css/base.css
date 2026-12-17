@@ -91,16 +91,13 @@ select {
 
 /*
     +-----------------------------------------------------------------------+
-    |            3. TIPOGRAFÍA Y SOMBRA EDITORIAL EN TÍTULOS               |
+    |            3. TIPOGRAFÍA EDITORIAL Y LECTURA ESTÁNDAR                 |
     +-----------------------------------------------------------------------+
 */
 h1,
 h2,
-h3,
-h4,
 .titulo-display,
-.titulo-seccion,
-.ficha-titulo {
+.titulo-seccion {
 	font-family: var(--fuente-display);
 	font-weight: 700;
 	text-transform: uppercase;
@@ -129,11 +126,20 @@ h2,
 		5px 5px 0 var(--borde-marcado);
 }
 
+/* Títulos de bloque/ficha limpios y legibles por defecto (estilo científicos) */
 h3,
 h4,
 .ficha-titulo {
+	font-family: var(--fuente-cuerpo);
 	font-size: var(--fs-h3);
-	letter-spacing: 0.04em;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+	text-transform: none;
+	color: var(--texto-principal);
+	-webkit-text-stroke: 0;
+	paint-order: normal;
+	text-shadow: none;
 }
 
 .texto-mono {

@@ -31,7 +31,7 @@ const fichas = [
 		impacto:
 			"La irrupción de DeepSeek R1 aceleró la competencia en IA de frontera y cuestionó supuestos sobre los costos necesarios para entrenar modelos avanzados. Impulsó la adopción de RLVR en otros laboratorios y abrió el debate sobre soberanía tecnológica y acceso equitativo a capacidades de IA. Para México y América Latina, evidenció la posibilidad de desarrollar talento y modelos con recursos limitados si se prioriza la eficiencia algorítmica.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/deepseek-r1.jpg",
+		imagen: "src/img/fichas/deepseekr1.jpg",
 		fuenteTitulo: "Andrej Karpathy: 2025 LLM Year in Review",
 		fuenteURL: "https://www.c114.net.cn/industry/46756.html",
 		fechaConsulta: "2026-11-29",
@@ -59,7 +59,7 @@ const fichas = [
 		impacto:
 			"Constituye el primer pronunciamiento formal del Ejecutivo mexicano sobre gobernanza de IA. Sienta precedentes para la regulación de sistemas de alto riesgo y para la creación de un Registro Nacional de Sistemas de IA propuesto en el Congreso. Para investigadores y desarrolladores mexicanos, ofrece un marco de referencia ético que puede orientar proyectos académicos y de emprendimiento.",
 		estadoMadurez: "REGULADO_SEGÚN_USO",
-		imagen: "img/etica-ia-mexico.jpg",
+		imagen: "src/img/fichas/declaracion-etica-ia-mexico.jpg",
 		fuenteTitulo:
 			"Documento de análisis legislativo: Tecnologías de la Información en el Paquete Económico 2026",
 		fuenteURL:
@@ -92,7 +92,7 @@ const fichas = [
 		impacto:
 			"El caso de Jalisco se posiciona como referencia nacional para la gobernanza subnacional de IA. Demuestra que es posible aplicar estándares internacionales en contextos locales y articular a múltiples actores. Para México, ofrece un modelo replicable en otras entidades y evidencia concreta para la discusión de la ley federal de IA.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/jalisco-ia-unesco.jpg",
+		imagen: "src/img/fichas/jalisco-readiness-ia-unesco.jpg",
 		fuenteTitulo:
 			"Jalisco and the United Nations present results to drive an inclusive and people-centred digital transformation",
 		fuenteURL:
@@ -123,7 +123,7 @@ const fichas = [
 		impacto:
 			"De concretarse, Coatlique dotaría a México de infraestructura estratégica para IA y ciencia de datos, reduciendo la brecha con países que ya operan supercomputadoras de propósito mixto. Facilitaría investigación en salud, energía y clima, y sentaría bases para un ecosistema nacional de IA. Su éxito dependerá de la ejecución presupuestal y de la formación de talento para aprovechar la capacidad instalada.",
 		estadoMadurez: "INVESTIGACIÓN",
-		imagen: "img/coatlicue-supercomputadora.jpg",
+		imagen: "src/img/fichas/coatlique-supercomputadora.jpg",
 		fuenteTitulo:
 			"Análisis legislativo: Capacidad nacional de supercómputo (Coatlique)",
 		fuenteURL:
@@ -154,7 +154,7 @@ const fichas = [
 		impacto:
 			"Para aplicaciones críticas como diagnóstico médico, análisis financiero o sistemas de gobierno, la IA neurosimbólica ofrece un camino hacia mayor confiabilidad y auditabilidad. Para México, donde se discute la adopción de IA en el sector público, este enfoque podría informar requisitos de verificación en la futura regulación. También abre líneas de investigación en universidades con grupos de lógica y computación.",
 		estadoMadurez: "INVESTIGACIÓN",
-		imagen: "img/ia-neurosimbolica.jpg",
+		imagen: "src/img/fichas/ia-neurosimbolica-llm.jpg.jpg",
 		fuenteTitulo: "Neurosymbolic AI: Solving AI's reliability problem",
 		fuenteURL:
 			"https://www.weforum.org/stories/artificial-intelligence/neurosymbolic-ai-solving-reliability-problem",
@@ -184,7 +184,7 @@ const fichas = [
 		impacto:
 			"El fondo busca convertir prototipos académicos en soluciones con impacto regional, fortaleciendo la soberanía tecnológica mexicana. Si se institucionaliza, podría crear un pipeline sostenido de innovación desde el TecNM hacia la industria. Para los estudiantes, representa una vía concreta de financiamiento y vinculación que no dependía de convocatorias internacionales.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/innova-tecnm.jpg",
+		imagen: "src/img/fichas/fondo-innovatecnm-proyectos.jpg",
 		fuenteTitulo:
 			"México potencia científica: Presidenta Claudia Sheinbaum anuncia fondo InnovatecNM",
 		fuenteURL:
@@ -215,7 +215,7 @@ const fichas = [
 		impacto:
 			"De validarse clínicamente, esta tecnología podría ampliar la capacidad de diagnóstico cardiológico en zonas con acceso limitado a especialistas. Para México, representa un caso de innovación académica con potencial de transferencia al sistema de salud. También evidencia la capacidad de grupos de investigación nacionales para desarrollar dispositivos médicos con IA.",
 		estadoMadurez: "INVESTIGACIÓN",
-		imagen: "img/arritmias-ia-unam.jpg",
+		imagen: "src/img/fichas/deteccion-arritmias-ia-unam.jpg",
 		fuenteTitulo:
 			"Secretaría de Economía e IMPI reconocen el talento mexicano a través del Premio a la Innovación Mexicana 2025",
 		fuenteURL:
@@ -242,7 +242,7 @@ const fichas = [
 		impacto:
 			"BioUrban ofrece una solución complementaria a la reforestación en entornos urbanos densos. Su implementación en México y su exportación a otras ciudades latinoamericanas demuestran la viabilidad comercial de biotecnología ambiental mexicana. Contribuye a la reducción de contaminantes criterio y a la mitigación de CO₂ en ciudades con limitaciones de espacio para arbolado.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/biourban.jpg",
+		imagen: "src/img/fichas/biourban-microalgas-aire.jpg",
 		fuenteTitulo:
 			"Biotecnología ambiental: soluciones mexicanas para enfrentar la contaminación",
 		fuenteURL:
@@ -269,7 +269,7 @@ const fichas = [
 		impacto:
 			"Esta tecnología ofrece una vía para que la industria metalúrgica mexicana trate sus efluentes de manera más sostenible y cumpla con normativas ambientales más estrictas. La posibilidad de autosuficiencia energética reduce los costos operativos. Para las comunidades cercanas a zonas industriales, representa una reducción de la exposición a contaminantes.",
 		estadoMadurez: "PROTOTIPO",
-		imagen: "img/biorreactor-ipicyt.jpg",
+		imagen: "src/img/fichas/biorreactores-membrana-aguas.jpg",
 		fuenteTitulo:
 			"Biotecnología ambiental: soluciones mexicanas para enfrentar la contaminación",
 		fuenteURL:
@@ -296,7 +296,7 @@ const fichas = [
 		impacto:
 			"El proyecto ofrece una solución de bajo costo y energía limpia para la rehabilitación de cuerpos de agua urbanos. Si se escala, podría contribuir a la recuperación ecológica de Xochimilco y servir como modelo para otros humedales contaminados en México. También demuestra la aplicación de tecnología de nanoburbujas en contextos de patrimonio cultural y biodiversidad.",
 		estadoMadurez: "PROTOTIPO",
-		imagen: "../../src/img/2.jpg",
+		imagen: "src/img/fichas/nanoburbujas-solares-xochimilco.jpg",
 		fuenteTitulo:
 			"Biotecnología ambiental: soluciones mexicanas para enfrentar la contaminación",
 		fuenteURL:
@@ -325,7 +325,7 @@ const fichas = [
 		impacto:
 			"Olinia busca demostrar que México puede desarrollar capacidades propias en electromovilidad, no solo como ensamblador sino como diseñador y fabricante. Si prospera, podría generar empleos especializados, atraer proveedores nacionales y reducir la dependencia de importaciones de vehículos eléctricos. También fortalecería la cadena de valor del litio y las baterías.",
 		estadoMadurez: "PROTOTIPO",
-		imagen: "img/olinia.jpg",
+		imagen: "src/img/fichas/olinia-vehiculo-electrico.jpg",
 		fuenteTitulo:
 			"México potencia científica: Presidenta Claudia Sheinbaum anuncia fondo InnovatecNM",
 		fuenteURL:
@@ -355,7 +355,7 @@ const fichas = [
 		impacto:
 			"Quetzal representa un paso hacia la capacidad nacional en sistemas aéreos no tripulados, con potenciales aplicaciones en monitoreo ambiental, agricultura de precisión, respuesta a desastres y seguridad. Para el ecosistema científico mexicano, significa oportunidades de investigación en aeronáutica, control autónomo y sensores. Su éxito dependería de la validación operativa y de la transferencia a usuarios finales.",
 		estadoMadurez: "PROTOTIPO",
-		imagen: "img/quetzal-dron.jpg",
+		imagen: "src/img/fichas/quetzal-sistema-aereo.jpg",
 		fuenteTitulo: "Informe de avances SECIHTI: Proyectos insignia 2025",
 		fuenteURL:
 			"https://www.gob.mx/cms/uploads/attachment/file/1101346/38-PS-CHTI.pdf",
@@ -381,7 +381,7 @@ const fichas = [
 		impacto:
 			"Un marco regulatorio claro permitiría a México atraer inversiones en pruebas y despliegue de vehículos autónomos, así como posicionar a la industria automotriz nacional en la transición hacia la conducción automatizada. Para las ciudades, una regulación adecuada podría mejorar la seguridad vial y la movilidad. Sin embargo, el proceso legislativo avanza lentamente y no hay fecha comprometida para una ley federal.",
 		estadoMadurez: "INVESTIGACIÓN",
-		imagen: "img/regulacion-autonomos-mexico.jpg",
+		imagen: "src/img/fichas/regulacion-vehiculos-autonomos-mexico.jpg",
 		fuenteTitulo:
 			"Análisis legislativo: Tecnologías de la Información en el Paquete Económico 2026",
 		fuenteURL:
@@ -415,7 +415,7 @@ const fichas = [
 		impacto:
 			"La adopción de cobots en la industria automotriz mexicana mejora la productividad y la ergonomía de los trabajadores, y posiciona a Puebla como polo de formación técnica especializada. El modelo CERHAN-Audi demuestra que la automatización puede coexistir con empleo calificado cuando se invierte en formación. Para el resto de la industria, ofrece una referencia de cómo escalar la robótica colaborativa con talento local.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/cobots-audi-puebla.jpg",
+		imagen: "src/img/fichas/robots-colaborativos-audi-puebla.jpg",
 		fuenteTitulo:
 			"Puebla se afianza como polo de soberanía tecnológica con respaldo de diputados federales",
 		fuenteURL:
@@ -442,7 +442,7 @@ const fichas = [
 		impacto:
 			"Un centro de diseño de semiconductores permite a México ascender en la cadena de valor tecnológica, pasando del ensamblaje al diseño con propiedad intelectual propia. Para la robótica, esto significa la posibilidad de desarrollar controladores y sensores especializados adaptados a necesidades locales. A largo plazo, podría reducir la dependencia de importaciones y atraer inversión en diseño de chips.",
 		estadoMadurez: "INVESTIGACIÓN",
-		imagen: "img/kutsari-semiconductores.jpg",
+		imagen: "src/img/fichas/kutsari-semiconductores-robotica.jpg",
 		fuenteTitulo:
 			"Puebla se afianza como polo de soberanía tecnológica; SECIHTI destaca avances en Kutsari",
 		fuenteURL:
@@ -469,7 +469,7 @@ const fichas = [
 		impacto:
 			"La automatización con IA puede mejorar la competitividad de la maquila mexicana y sostener empleos calificados, pero también plantea riesgos de desplazamiento laboral en tareas rutinarias. Para las políticas públicas, el desafío es facilitar la transición de PYMES hacia la automatización sin profundizar desigualdades regionales. El bajo porcentaje de adopción a gran escala sugiere que el impacto transformador aún está por materializarse.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/maquila-automatizacion.jpg",
+		imagen: "src/img/fichas/automatizacion-ia-maquiladora.jpg",
 		fuenteTitulo:
 			"Análisis legislativo: Tecnologías de la Información en el Paquete Económico 2026",
 		fuenteURL:
@@ -504,7 +504,7 @@ const fichas = [
 		impacto:
 			"El programa dejó capacidades instaladas en el gobierno de Jalisco y un plan de acción concreto para la transformación digital inclusiva. Para las comunidades indígenas, representa un primer paso hacia la participación en el diseño de políticas tecnológicas que les afectan. El modelo de colaboración multiagencia (UNESCO, FAO, OIT) y multiactor es replicable en otros estados mexicanos.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/jalisco-transformacion-digital.jpg",
+		imagen: "src/img/fichas/jalisco-transformacion-digital-inclusiva.jpg",
 		fuenteTitulo:
 			"Jalisco and the United Nations present results to drive an inclusive and people-centred digital transformation",
 		fuenteURL:
@@ -539,7 +539,7 @@ const fichas = [
 		impacto:
 			"Un sistema de alerta temprana más robusto puede salvar vidas y reducir daños económicos en zonas vulnerables. Para las ciudades inteligentes, Apixqui representa la integración de datos y análisis en la gestión de riesgos urbanos. Su éxito dependería de la cobertura de sensores, la calidad de los datos y la capacidad de respuesta de las autoridades locales.",
 		estadoMadurez: "INVESTIGACIÓN",
-		imagen: "img/apixqui-alerta.jpg",
+		imagen: "src/img/fichas/apixqui-monitoreo-alerta-temprana.jpg",
 		fuenteTitulo: "Informe de avances SECIHTI: Proyectos insignia 2025",
 		fuenteURL:
 			"https://www.gob.mx/cms/uploads/attachment/file/1101346/38-PS-CHTI.pdf",
@@ -571,7 +571,7 @@ const fichas = [
 		impacto:
 			"Un satélite mexicano permitiría al país obtener datos propios para agricultura, gestión de recursos hídricos, monitoreo de desastres y planificación urbana. También impulsaría la formación de ingenieros especializados en tecnología espacial y la creación de una incipiente industria de servicios satelitales. Su éxito requeriría continuidad presupuestal y transferencia efectiva de conocimiento.",
 		estadoMadurez: "INVESTIGACIÓN",
-		imagen: "img/ixtli-satelite.jpg",
+		imagen: "src/img/fichas/mision-espacial-ixtli.jpg",
 		fuenteTitulo: "Informe de avances SECIHTI: Proyectos insignia 2025",
 		fuenteURL:
 			"https://www.gob.mx/cms/uploads/attachment/file/1101346/38-PS-CHTI.pdf",
@@ -600,7 +600,7 @@ const fichas = [
 		impacto:
 			"Un sistema de monitoreo del Pacífico permitiría a México mejorar sus pronósticos climáticos estacionales, con beneficios directos para la planificación agrícola y la gestión de embalses. También fortalecería la investigación nacional en ciencias del clima y la colaboración con organismos internacionales. Su implementación requeriría inversión sostenida en infraestructura marina y capacidad de procesamiento de datos.",
 		estadoMadurez: "INVESTIGACIÓN",
-		imagen: "img/pacifico-clima-mexico.jpg",
+		imagen: "src/img/fichas/clima-oceano-pacifico-mexico.jpg",
 		fuenteTitulo:
 			"México potencia científica: Presidenta Claudia Sheinbaum anuncia fondo InnovatecNM",
 		fuenteURL:
@@ -627,7 +627,7 @@ const fichas = [
 		impacto:
 			"El GTM ha permitido a México participar en colaboraciones internacionales como el Event Horizon Telescope (EHT), que produjo la primera imagen de un agujero negro. Forma a estudiantes de posgrado en radioastronomía y ha generado publicaciones en revistas de alto impacto. Para la comunidad científica mexicana, representa un caso de infraestructura de clase mundial operando en territorio nacional, aunque su pleno aprovechamiento requiere inversión continua en instrumentación y mantenimiento.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/gtm-puebla.jpg",
+		imagen: "src/img/fichas/gran-telescopio-milimetrico-gtm.jpg",
 		fuenteTitulo:
 			"Puebla se afianza como polo de soberanía tecnológica: INAOE destaca avances en chips y semiconductores",
 		fuenteURL:
@@ -655,7 +655,7 @@ const fichas = [
 		impacto:
 			"La energía undimotriz podría contribuir a la descarbonización del sistema eléctrico mexicano y a la electrificación de comunidades costeras remotas. Sin embargo, los costos de instalación y mantenimiento en ambientes marinos son elevados, y la tecnología aún no alcanza madurez comercial. Para México, representa una oportunidad de desarrollar propiedad intelectual en un sector emergente y de formar especialistas en ingeniería oceánica y energías renovables.",
 		estadoMadurez: "PROTOTIPO",
-		imagen: "img/undimotriz-mexico.jpg",
+		imagen: "src/img/fichas/energia-undimotriz-mexico.jpg",
 		fuenteTitulo:
 			"Informe de avances SECIHTI: Proyectos de energías renovables 2025",
 		fuenteURL:
@@ -686,7 +686,7 @@ const fichas = [
 		impacto:
 			"El desarrollo de una cadena de valor del litio en México podría generar empleos especializados y reducir la dependencia de importaciones de baterías. Para la transición energética, significa asegurar el suministro de un componente crítico para vehículos eléctricos y almacenamiento estacionario. La investigación en materiales también contribuye a la formación de físicos e ingenieros en un campo de alta demanda global.",
 		estadoMadurez: "INVESTIGACIÓN",
-		imagen: "img/litio-baterias-mexico.jpg",
+		imagen: "src/img/fichas/materiales-baterias-litio-mexico.jpg",
 		fuenteTitulo:
 			"Informe de avances SECIHTI: Proyectos insignia 2025 (litio y baterías)",
 		fuenteURL:
@@ -718,7 +718,7 @@ const fichas = [
 		impacto:
 			"Esta innovación podría contribuir a la comercialización de celdas solares de perovskita más duraderas y flexibles, con aplicaciones en techos curvos, textiles inteligentes y dispositivos portátiles. Para México, representa un caso de investigación química aplicada con propiedad intelectual nacional y potencial de licenciamiento a la industria fotovoltaica.",
 		estadoMadurez: "PROTOTIPO",
-		imagen: "img/perovskita-ciqa.jpg",
+		imagen: "src/img/fichas/celda-solar-perovskita-teofilina.jpg",
 		fuenteTitulo:
 			"Secretaría de Economía e IMPI reconocen el talento mexicano a través del Premio a la Innovación Mexicana 2025",
 		fuenteURL:
@@ -748,7 +748,7 @@ const fichas = [
 		impacto:
 			"La recuperación de tierras raras de residuos electrónicos ofrece una fuente secundaria de estos metales críticos, reduciendo la dependencia de importaciones y mitigando el impacto ambiental de la minería. Para México, representa una oportunidad de desarrollar una industria de reciclaje especializado y de avanzar hacia una economía circular. También contribuye a la gestión sostenible de residuos electrónicos, un problema creciente en el país.",
 		estadoMadurez: "PROTOTIPO",
-		imagen: "img/tierras-raras-uam.jpg",
+		imagen: "src/img/fichas/recuperacion-tierras-raras-ewaste.jpg",
 		fuenteTitulo:
 			"Secretaría de Economía e IMPI reconocen el talento mexicano a través del Premio a la Innovación Mexicana 2025",
 		fuenteURL:
@@ -782,7 +782,7 @@ const fichas = [
 		impacto:
 			"La genómica de poblaciones mexicanas permite avanzar hacia una medicina de precisión que considere la ancestralidad y el contexto genético local. Puede mejorar la eficacia y seguridad de tratamientos, y contribuir a reducir desigualdades en salud. También fortalece la soberanía en datos genómicos y la capacidad de investigación biomédica nacional.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/genomica-mexicana.jpg",
+		imagen: "src/img/fichas/genomica-poblaciones-mexicanas.jpg",
 		fuenteTitulo:
 			"Informe de avances SECIHTI: Proyectos de salud y genómica 2025",
 		fuenteURL:
@@ -813,7 +813,7 @@ const fichas = [
 		impacto:
 			"La fitorremediación ofrece una solución de bajo costo y ambientalmente sostenible para la rehabilitación de suelos mineros en México. A largo plazo, la fitominería podría contribuir a la recuperación de metales críticos de residuos, reduciendo la dependencia de importaciones. Para las comunidades afectadas, representa una vía para recuperar tierras para agricultura o reforestación.",
 		estadoMadurez: "PROTOTIPO",
-		imagen: "img/fitorremediacion-arsenico.jpg",
+		imagen: "src/img/fichas/fitorremediacion-plantas-arsenico.jpg",
 		fuenteTitulo:
 			"Biotecnología ambiental: soluciones mexicanas para enfrentar la contaminación",
 		fuenteURL:
@@ -845,7 +845,7 @@ const fichas = [
 		impacto:
 			"Los biosensores de bajo costo y fácil operación podrían ampliar la cobertura diagnóstica en comunidades sin acceso a laboratorios. Para el sistema de salud mexicano, representan una vía para la detección temprana y el tratamiento oportuno, reduciendo complicaciones y costos. También abren oportunidades de emprendimiento biotecnológico y transferencia de tecnología a empresas nacionales.",
 		estadoMadurez: "PROTOTIPO",
-		imagen: "img/biosensores-mexico.jpg",
+		imagen: "src/img/fichas/biosensores-diagnostico-molecular.jpg",
 		fuenteTitulo:
 			"Secretaría de Economía e IMPI reconocen el talento mexicano a través del Premio a la Innovación Mexicana 2025",
 		fuenteURL:
@@ -874,7 +874,7 @@ const fichas = [
 		impacto:
 			"El monitoreo satelital con IA facilita la identificación temprana de focos de deforestación y permite a las autoridades ambientales actuar con mayor rapidez. Para las comunidades forestales, ofrece evidencia para la defensa de sus territorios. Sin embargo, la capacidad de respuesta institucional y la aplicación de la ley siguen siendo limitaciones críticas para traducir la detección en conservación efectiva.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/deforestacion-ia-mexico.jpg",
+		imagen: "src/img/fichas/monitoreo-deforestacion-ia-satelite.jpg",
 		fuenteTitulo:
 			"Análisis de capacidades nacionales en tecnologías de la información y geointeligencia",
 		fuenteURL:
@@ -901,7 +901,7 @@ const fichas = [
 		impacto:
 			"El SASMEX ha demostrado su utilidad en sismos recientes, permitiendo evacuaciones y activación de protocolos de emergencia. Para México, representa una infraestructura crítica de protección civil que requiere mantenimiento e inversión continua. Los avances en IA y procesamiento de señales podrían mejorar la precisión y reducir los tiempos de alerta en el futuro.",
 		estadoMadurez: "IMPLEMENTADO",
-		imagen: "img/sasmex-alerta.jpg",
+		imagen: "src/img/fichas/sasmex-alerta-sismica-mexicana.jpg",
 		fuenteTitulo:
 			"Sistema de Alerta Sísmica Mexicana: documentación técnica y operativa",
 		fuenteURL:
