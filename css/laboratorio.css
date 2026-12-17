@@ -1,0 +1,410 @@
+/* css/laboratorio.css — Laboratorio: 100vh + distribución uniforme */
+
+section#laboratorio.laboratorio-escena {
+	height: calc(100dvh - var(--alto-header));
+	min-height: 0;
+	max-height: calc(100dvh - var(--alto-header));
+	overflow: hidden;
+	padding: 0;
+	display: flex;
+}
+
+section#laboratorio .laboratorio-layout {
+	flex: 1 1 auto;
+	min-height: 0;
+	width: 100%;
+	max-width: var(--ancho-maximo);
+	margin: 0 auto;
+	padding: var(--espacio-sm) var(--espacio-md);
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	gap: var(--espacio-sm);
+}
+
+.laboratorio-cabecera {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	min-height: 0;
+}
+
+.laboratorio-vistas {
+	position: relative;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+}
+
+.laboratorio-vista {
+	min-height: 0;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.laboratorio-vista[hidden] {
+	display: none;
+}
+
+/* ---------- Placeholder para vistas pendientes ---------- */
+.laboratorio-placeholder {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--espacio-sm);
+	border: 1px dashed var(--borde-sutil);
+	border-radius: var(--radio-borde);
+	background: var(--bg-secundario);
+	text-align: center;
+	padding: var(--espacio-md);
+}
+
+.laboratorio-placeholder-titulo {
+	font-family: var(--fuente-display);
+	font-size: var(--fs-lg);
+	color: var(--texto-principal);
+}
+
+.laboratorio-placeholder-texto {
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-sm);
+	color: var(--texto-apagado);
+}
+
+/* ---------- Simulador Ohm ---------- */
+.ohm-sim {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-sm);
+	color: var(--texto-principal);
+	font-family: var(--fuente-cuerpo);
+}
+
+.ohm-topbar {
+	flex: 0 0 auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--espacio-sm);
+	padding: var(--espacio-sm);
+	background: var(--bg-secundario);
+	border: 1px solid var(--borde-sutil);
+	border-radius: var(--radio-borde);
+}
+
+.ohm-etiqueta {
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--texto-apagado);
+}
+
+.ohm-select,
+.ohm-btn {
+	background: var(--bg-elevado);
+	color: var(--texto-principal);
+	border: 1px solid var(--borde-sutil);
+	border-radius: var(--radio-borde);
+	padding: 0.35rem 0.6rem;
+	font-family: var(--fuente-cuerpo);
+	font-size: var(--fs-md);
+	cursor: pointer;
+	transition: border-color var(--transicion-rapida);
+}
+
+.ohm-select:hover,
+.ohm-btn:hover {
+	border-color: var(--resalte-borde);
+}
+
+.ohm-formula {
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-md);
+	color: var(--resalte-principal);
+	padding: 0.35rem 0.6rem;
+	border: 1px solid var(--borde-sutil);
+	border-radius: var(--radio-borde);
+}
+
+/* Grid principal: 2 columnas, ocupa todo el alto restante */
+.ohm-main {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+	grid-template-rows: minmax(0, 1fr);
+	gap: var(--espacio-sm);
+}
+
+.ohm-panel {
+	min-height: 0;
+	min-width: 0;
+	background: var(--bg-secundario);
+	border: 1px solid var(--borde-sutil);
+	border-radius: var(--radio-borde);
+	padding: var(--espacio-sm);
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-sm);
+	overflow: hidden;
+}
+
+.ohm-sliders {
+	flex: 0 0 auto;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--espacio-xs);
+}
+
+.ohm-slider-box {
+	background: var(--bg-elevado);
+	border: 1px solid var(--borde-sutil);
+	border-radius: var(--radio-borde);
+	padding: 0.45rem 0.6rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.ohm-slider-label {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	font-size: var(--fs-xs);
+	color: var(--texto-secundario);
+}
+
+.ohm-slider-box input[type="range"] {
+	width: 100%;
+	accent-color: var(--resalte-principal);
+}
+
+/* Circuito: ocupa el resto del panel izquierdo, cuadrado centrado */
+.ohm-circuit {
+	flex: 1 1 auto;
+	min-height: 0;
+	position: relative;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--resalte-principal);
+}
+
+.ohm-circuit-svg {
+	width: min(100%, 420px);
+	height: min(100%, 420px);
+	aspect-ratio: 1 / 1;
+	overflow: visible;
+}
+
+@keyframes ohmDashFlow {
+	to {
+		stroke-dashoffset: -24;
+	}
+}
+
+.ohm-wire-flow {
+	fill: none;
+	stroke: var(--resalte-principal);
+	stroke-width: 4;
+	stroke-dasharray: 8 8;
+	animation: ohmDashFlow 0.5s linear infinite;
+	pointer-events: none;
+}
+
+.ohm-battery,
+.ohm-ammeter,
+.ohm-resistor {
+	position: absolute;
+}
+
+.ohm-battery {
+	top: 10%;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.ohm-battery-body {
+	display: flex;
+	width: 65px;
+	height: 22px;
+	border: 1px solid var(--borde-marcado);
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.ohm-battery-cell {
+	flex: 1;
+}
+
+.ohm-battery-cell--left {
+	background: var(--bg-oscuro);
+}
+
+.ohm-battery-cell--right {
+	background: var(--resalte-intenso);
+}
+
+.ohm-ammeter {
+	bottom: 8%;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 90px;
+	height: 90px;
+	border-radius: 50%;
+	background: var(--bg-elevado);
+	border: 2px solid var(--resalte-principal);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.15rem;
+}
+
+.ohm-ammeter-letter {
+	font-family: var(--fuente-display);
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: var(--resalte-principal);
+}
+
+.ohm-ammeter-value {
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	color: var(--texto-principal);
+}
+
+.ohm-resistor {
+	right: 2%;
+	top: 50%;
+	transform: translateY(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.ohm-resistor-body {
+	width: 18px;
+	height: 55px;
+	border-radius: 6px;
+	background: linear-gradient(180deg, #8d6e63, #5d4037);
+	border: 2px solid var(--borde-sutil);
+}
+
+.ohm-temp-bar {
+	width: 10px;
+	height: 70px;
+	background: var(--bg-oscuro);
+	border: 1px solid var(--borde-sutil);
+	border-radius: 5px;
+	overflow: hidden;
+	position: relative;
+}
+
+.ohm-temp-fill {
+	position: absolute;
+	bottom: 0;
+	width: 100%;
+	height: 0%;
+	background: linear-gradient(0deg, #2196f3, #ffeb3b, #ff5722);
+	transition: height 0.2s;
+}
+
+/* Panel derecho: cabecera auto + canvas 1fr + status auto */
+.ohm-panel--grafica {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	gap: var(--espacio-sm);
+}
+
+.ohm-graph-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: var(--espacio-sm);
+	min-height: 0;
+}
+
+.ohm-graph-title {
+	font-family: var(--fuente-display);
+	font-size: var(--fs-lg);
+	color: var(--texto-principal);
+}
+
+.ohm-legend {
+	display: flex;
+	gap: var(--espacio-sm);
+	font-size: var(--fs-xs);
+	color: var(--texto-apagado);
+	margin-top: 0.25rem;
+	flex-wrap: wrap;
+}
+
+.ohm-table {
+	border-collapse: collapse;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	color: var(--texto-secundario);
+}
+
+.ohm-table th,
+.ohm-table td {
+	border: 1px solid var(--borde-sutil);
+	padding: 0.15rem 0.5rem;
+	text-align: center;
+}
+
+.ohm-table th {
+	color: var(--resalte-principal);
+}
+
+.ohm-canvas-wrap {
+	min-height: 0;
+	min-width: 0;
+	position: relative;
+}
+
+.ohm-canvas-wrap canvas {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+.ohm-status {
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	color: var(--resalte-lectura);
+	padding: 0.35rem 0.6rem;
+	border: 1px solid var(--borde-sutil);
+	border-radius: var(--radio-borde);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+	section#laboratorio.laboratorio-escena {
+		height: auto;
+		max-height: none;
+		min-height: calc(100dvh - var(--alto-header));
+		overflow: visible;
+	}
+
+	.ohm-main {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.ohm-sliders {
+		grid-template-columns: 1fr;
+	}
+}

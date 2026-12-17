@@ -621,12 +621,312 @@
 
       <section
         id="laboratorio"
-        class="seccion-bloque"
+        class="seccion-bloque laboratorio-escena"
         aria-labelledby="titulo-laboratorio"
       >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">04 — Simulationes</span>
-          <h2 id="titulo-laboratorio">Laboratorio interactivo</h2>
+        <div class="contenedor laboratorio-layout">
+          <header class="laboratorio-cabecera">
+            <span class="etiqueta-modulo">04 — Simulationes</span>
+            <h2 id="titulo-laboratorio">Laboratorio interactivo</h2>
+          </header>
+
+          <div class="laboratorio-vistas" data-laboratorio-vistas>
+            <!-- Vista: Ley de Ohm -->
+            <div
+              id="simulacion-ohm"
+              class="laboratorio-vista"
+              data-vista="ohm"
+              role="tabpanel"
+              aria-labelledby="titulo-ohm"
+            >
+              <div
+                id="simulacion-ohm-root"
+                class="ohm-sim"
+                data-sim="ohm"
+                aria-label="Simulador de la Ley de Ohm"
+              >
+                <div class="ohm-topbar">
+                  <label for="ohm-formula" class="ohm-etiqueta">Despeje</label>
+                  <select
+                    id="ohm-formula"
+                    class="ohm-select"
+                    data-ohm="formula"
+                  >
+                    <option value="V">Calcular Voltaje (V = I · R)</option>
+                    <option value="I">Calcular Intensidad (I = V / R)</option>
+                    <option value="R">Calcular Resistencia (R = V / I)</option>
+                  </select>
+
+                  <label for="ohm-effect" class="ohm-etiqueta"
+                    >Efecto no óhmico</label
+                  >
+                  <select id="ohm-effect" class="ohm-select" data-ohm="effect">
+                    <option value="none">Conductor óhmico ideal</option>
+                    <option value="joule">
+                      Calentamiento (Efecto Joule — R aumenta)
+                    </option>
+                    <option value="diode">
+                      Semiconductor / Diodo (saturación)
+                    </option>
+                    <option value="rupture">Ruptura dieléctrica (R cae)</option>
+                  </select>
+
+                  <div
+                    id="ohm-formula-display"
+                    class="ohm-formula"
+                    data-ohm="formulaDisplay"
+                    aria-live="polite"
+                  >
+                    V = 4.00 V
+                  </div>
+
+                  <button
+                    type="button"
+                    id="ohm-reset"
+                    class="ohm-btn"
+                    data-ohm="reset"
+                  >
+                    ↺ Reiniciar
+                  </button>
+                </div>
+
+                <div class="ohm-main">
+                  <div class="ohm-panel ohm-panel--circuito">
+                    <div class="ohm-sliders">
+                      <div class="ohm-slider-box">
+                        <label for="ohm-v" class="ohm-slider-label">
+                          Voltaje (V)
+                          <span id="ohm-v-label" data-ohm="vLabel">4.0 V</span>
+                        </label>
+                        <input
+                          type="range"
+                          id="ohm-v"
+                          data-ohm="v"
+                          min="0"
+                          max="12"
+                          step="0.2"
+                          value="4"
+                        />
+                      </div>
+                      <div class="ohm-slider-box">
+                        <label for="ohm-r" class="ohm-slider-label">
+                          Resistencia base (Ω)
+                          <span id="ohm-r-label" data-ohm="rLabel">1.0 Ω</span>
+                        </label>
+                        <input
+                          type="range"
+                          id="ohm-r"
+                          data-ohm="r"
+                          min="0.2"
+                          max="10"
+                          step="0.1"
+                          value="1"
+                        />
+                      </div>
+                      <div class="ohm-slider-box">
+                        <label for="ohm-temp" class="ohm-slider-label">
+                          Temp. ambiente (°C)
+                          <span id="ohm-temp-label" data-ohm="tempLabel"
+                            >25 °C</span
+                          >
+                        </label>
+                        <input
+                          type="range"
+                          id="ohm-temp"
+                          data-ohm="temp"
+                          min="0"
+                          max="80"
+                          step="1"
+                          value="25"
+                        />
+                      </div>
+                      <div class="ohm-slider-box">
+                        <label for="ohm-alpha" class="ohm-slider-label">
+                          Coef. térmico (α)
+                          <span id="ohm-alpha-label" data-ohm="alphaLabel"
+                            >0.004</span
+                          >
+                        </label>
+                        <input
+                          type="range"
+                          id="ohm-alpha"
+                          data-ohm="alpha"
+                          min="0"
+                          max="0.02"
+                          step="0.001"
+                          value="0.004"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="ohm-circuit" data-ohm="circuit">
+                      <svg
+                        class="ohm-circuit-svg"
+                        viewBox="0 0 380 380"
+                        role="img"
+                        aria-label="Circuito eléctrico animado"
+                      >
+                        <rect
+                          x="60"
+                          y="60"
+                          width="260"
+                          height="260"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-opacity="0.35"
+                          stroke-width="6"
+                        />
+                        <rect
+                          id="ohm-wire-flow"
+                          class="ohm-wire-flow"
+                          data-ohm="wireFlow"
+                          x="60"
+                          y="60"
+                          width="260"
+                          height="260"
+                        />
+                        <g class="ohm-nodes" fill="currentColor">
+                          <circle cx="60" cy="75" r="5" />
+                          <circle cx="60" cy="115" r="5" />
+                          <circle cx="60" cy="155" r="5" />
+                          <circle cx="60" cy="195" r="5" />
+                          <circle cx="60" cy="235" r="5" />
+                          <circle cx="60" cy="275" r="5" />
+                          <circle cx="320" cy="75" r="5" />
+                          <circle cx="320" cy="115" r="5" />
+                          <circle cx="320" cy="155" r="5" />
+                          <circle cx="320" cy="195" r="5" />
+                          <circle cx="320" cy="235" r="5" />
+                          <circle cx="320" cy="275" r="5" />
+                          <circle cx="90" cy="320" r="5" />
+                          <circle cx="130" cy="320" r="5" />
+                          <circle cx="250" cy="320" r="5" />
+                          <circle cx="290" cy="320" r="5" />
+                          <circle cx="105" cy="60" r="5" />
+                          <circle cx="150" cy="60" r="5" />
+                          <circle cx="200" cy="60" r="5" />
+                          <circle cx="245" cy="60" r="5" />
+                        </g>
+                      </svg>
+
+                      <div class="ohm-battery" data-ohm="battery">
+                        <div class="ohm-battery-body">
+                          <span
+                            class="ohm-battery-cell ohm-battery-cell--left"
+                          ></span>
+                          <span
+                            class="ohm-battery-cell ohm-battery-cell--right"
+                          ></span>
+                        </div>
+                      </div>
+
+                      <div class="ohm-ammeter" data-ohm="ammeter">
+                        <span class="ohm-ammeter-letter">A</span>
+                        <span
+                          id="ohm-ammeter-value"
+                          class="ohm-ammeter-value"
+                          data-ohm="ammeterValue"
+                          >4.00 A</span
+                        >
+                      </div>
+
+                      <div class="ohm-resistor" data-ohm="resistor">
+                        <div
+                          id="ohm-resistor-body"
+                          class="ohm-resistor-body"
+                          data-ohm="resistorBody"
+                        ></div>
+                        <div class="ohm-temp-bar">
+                          <div
+                            id="ohm-temp-fill"
+                            class="ohm-temp-fill"
+                            data-ohm="tempFill"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ohm-panel ohm-panel--grafica">
+                    <div class="ohm-graph-header">
+                      <div>
+                        <div class="ohm-graph-title">
+                          Intensidad (A) vs Voltaje (V)
+                        </div>
+                        <div class="ohm-legend">
+                          <span>Curva actual</span>
+                          <span>Línea óhmica ideal</span>
+                          <span>Punto de operación</span>
+                        </div>
+                      </div>
+
+                      <table class="ohm-table" data-ohm="table">
+                        <thead>
+                          <tr>
+                            <th>V (V)</th>
+                            <th>I (A)</th>
+                            <th>R ef. (Ω)</th>
+                          </tr>
+                        </thead>
+                        <tbody id="ohm-table-body" data-ohm="tableBody"></tbody>
+                      </table>
+                    </div>
+
+                    <div class="ohm-canvas-wrap">
+                      <canvas
+                        id="ohm-canvas"
+                        data-ohm="canvas"
+                        aria-label="Gráfica de corriente contra voltaje"
+                      ></canvas>
+                    </div>
+
+                    <div
+                      id="ohm-status"
+                      class="ohm-status"
+                      data-ohm="status"
+                      aria-live="polite"
+                    >
+                      Conductor óhmico ideal
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vista: MRU (pendiente) -->
+            <div
+              id="simulacion-mru"
+              class="laboratorio-vista"
+              data-vista="mru"
+              role="tabpanel"
+              hidden
+            >
+              <div class="laboratorio-placeholder">
+                <p class="laboratorio-placeholder-titulo">
+                  Movimiento rectilíneo uniforme
+                </p>
+                <p class="laboratorio-placeholder-texto">
+                  Simulación en construcción.
+                </p>
+              </div>
+            </div>
+
+            <!-- Vista: Vehículo autónomo (pendiente) -->
+            <div
+              id="simulacion-autonomo"
+              class="laboratorio-vista"
+              data-vista="autonomo"
+              role="tabpanel"
+              hidden
+            >
+              <div class="laboratorio-placeholder">
+                <p class="laboratorio-placeholder-titulo">Vehículo autónomo</p>
+                <p class="laboratorio-placeholder-texto">
+                  Simulación en construcción.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -722,12 +1022,25 @@
 
       <section
         id="desafio"
-        class="seccion-bloque"
+        class="seccion-bloque desafio-escena"
         aria-labelledby="titulo-desafio"
       >
-        <div class="contenedor">
+        <div class="contenedor desafio-layout">
           <span class="etiqueta-modulo">06 — Quaestio</span>
           <h2 id="titulo-desafio">Desafío científico</h2>
+
+          <div id="desafio-sin-resultados" hidden>
+            <p id="mensaje-sin-desafio">
+              No hay preguntas disponibles en este momento.
+            </p>
+            <button type="button" id="btn-nuevo-intento">Nuevo intento</button>
+          </div>
+
+          <div
+            id="desafio-contenedor"
+            class="desafio-contenedor"
+            aria-live="polite"
+          ></div>
         </div>
       </section>
 
