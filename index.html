@@ -1044,55 +1044,585 @@
         </div>
       </section>
 
+      <!-- bita -->
       <section
         id="bitacora"
-        class="seccion-bloque"
-        aria-labelledby="titulo-bitacora"
+        class="seccion-bloque bitacora-workspace"
+        aria-label="Mi bitácora científica"
       >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">07 — Commentarii</span>
-          <h2 id="titulo-bitacora">Mi bitácora científica</h2>
-
-          <h3 id="bitacora-favoritos">Favoritos</h3>
-          <div id="bitacora-favoritos-lista"></div>
-
-          <h3 id="bitacora-notas">Notas</h3>
-
-          <form id="form-nota" class="form-nota" novalidate>
-            <label for="nota-titulo">Título</label>
-            <input
-              id="nota-titulo"
-              name="titulo"
-              type="text"
-              minlength="3"
-              maxlength="80"
-              required
-            />
-
-            <label for="nota-texto">Texto</label>
-            <textarea
-              id="nota-texto"
-              name="texto"
-              minlength="10"
-              maxlength="500"
-              required
-            ></textarea>
-
-            <label for="nota-descubrimiento"
-              >Descubrimiento relacionado (opcional)</label
+        <div class="contenedor bitacora-shell">
+          <!-- ================= Barra lateral ================= -->
+          <aside
+            class="bitacora-sidebar"
+            aria-label="Explorador de la bitácora"
+          >
+            <div
+              class="bitacora-sidebar-toolbar"
+              role="toolbar"
+              aria-label="Acciones del explorador"
             >
-            <select id="nota-descubrimiento" name="descubrimientoId">
-              <option value="">— Ninguno —</option>
-            </select>
+              <button
+                type="button"
+                id="btn-nueva-nota-rapida"
+                class="bitacora-icono-btn"
+                aria-label="Nueva nota"
+                title="Nueva nota"
+              >
+                <svg
+                  class="bitacora-icono"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                  />
+                  <path
+                    d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"
+                  />
+                </svg>
+              </button>
 
-            <button type="submit">Guardar nota</button>
-          </form>
+              <button
+                type="button"
+                id="btn-bitacora-ordenar"
+                class="bitacora-icono-btn"
+                aria-pressed="false"
+                aria-label="Orden de notas: más recientes primero"
+                title="Orden de notas: más recientes primero"
+              >
+                <svg
+                  class="bitacora-icono"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m3 8 4-4 4 4" />
+                  <path d="M7 4v16" />
+                  <path d="M11 12h4" />
+                  <path d="M11 16h7" />
+                  <path d="M11 20h10" />
+                </svg>
+              </button>
 
-          <div id="bitacora-notas-lista"></div>
+              <button
+                type="button"
+                id="btn-bitacora-colapsar"
+                class="bitacora-icono-btn"
+                aria-pressed="false"
+                aria-label="Contraer todas las carpetas"
+                title="Contraer todas las carpetas"
+              >
+                <svg
+                  class="bitacora-icono icono-colapsar"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m7 20 5-5 5 5" />
+                  <path d="m7 4 5 5 5-5" />
+                </svg>
+                <svg
+                  class="bitacora-icono icono-expandir"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m7 15 5 5 5-5" />
+                  <path d="m7 9 5-5 5 5" />
+                </svg>
+              </button>
+            </div>
 
-          <button type="button" id="btn-borrar-bitacora">
-            Borrar mi bitácora
-          </button>
+            <div id="bitacora-buscador" class="bitacora-buscador" hidden>
+              <label for="bitacora-filtro" class="sr-only"
+                >Filtrar notas y favoritos</label
+              >
+              <input
+                type="search"
+                id="bitacora-filtro"
+                placeholder="Filtrar notas y favoritos..."
+                autocomplete="off"
+              />
+            </div>
+
+            <nav class="bitacora-arbol" aria-label="Favoritos y notas">
+              <div
+                class="bitacora-carpeta"
+                id="bitacora-favoritos"
+                data-carpeta="favoritos"
+              >
+                <button
+                  type="button"
+                  class="bitacora-carpeta-cab"
+                  data-carpeta-cab="favoritos"
+                  aria-expanded="true"
+                  aria-controls="bitacora-favoritos-lista"
+                >
+                  <svg
+                    class="bitacora-icono bitacora-chevron"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"
+                    />
+                  </svg>
+                  <span class="bitacora-carpeta-nombre">Favoritos</span>
+                  <span
+                    class="bitacora-contador"
+                    data-carpeta-contador="favoritos"
+                    >0</span
+                  >
+                </button>
+                <div
+                  id="bitacora-favoritos-lista"
+                  class="bitacora-carpeta-lista bitacora-favoritos-lista"
+                ></div>
+              </div>
+
+              <div
+                class="bitacora-carpeta"
+                id="bitacora-notas"
+                data-carpeta="notas"
+              >
+                <button
+                  type="button"
+                  class="bitacora-carpeta-cab"
+                  data-carpeta-cab="notas"
+                  aria-expanded="true"
+                  aria-controls="bitacora-notas-lista"
+                >
+                  <svg
+                    class="bitacora-icono bitacora-chevron"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+                    />
+                  </svg>
+                  <span class="bitacora-carpeta-nombre">Notas</span>
+                  <span class="bitacora-contador" data-carpeta-contador="notas"
+                    >0</span
+                  >
+                </button>
+                <div
+                  id="bitacora-notas-lista"
+                  class="bitacora-carpeta-lista bitacora-notas-lista"
+                ></div>
+              </div>
+            </nav>
+
+            <div class="bitacora-calendario" aria-label="Calendario de notas">
+              <div class="bitacora-cal-cab">
+                <span
+                  id="bitacora-cal-titulo"
+                  class="bitacora-cal-titulo"
+                ></span>
+                <div class="bitacora-cal-nav">
+                  <button
+                    type="button"
+                    id="bitacora-cal-prev"
+                    class="bitacora-icono-btn"
+                    aria-label="Mes anterior"
+                  >
+                    <svg
+                      class="bitacora-icono"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    id="bitacora-cal-hoy"
+                    class="bitacora-cal-hoy"
+                  >
+                    Hoy
+                  </button>
+                  <button
+                    type="button"
+                    id="bitacora-cal-next"
+                    class="bitacora-icono-btn"
+                    aria-label="Mes siguiente"
+                  >
+                    <svg
+                      class="bitacora-icono"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="bitacora-cal-semana" aria-hidden="true">
+                <span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span
+                ><span>VIE</span><span>SÁB</span><span>DOM</span>
+              </div>
+              <div id="bitacora-cal-dias" class="bitacora-cal-dias"></div>
+            </div>
+
+            <div class="bitacora-sidebar-pie">
+              <span class="bitacora-vault">
+                <svg
+                  class="bitacora-icono"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m7 15 5 5 5-5" />
+                  <path d="m7 9 5-5 5 5" />
+                </svg>
+                <span>Mi bitácora</span>
+              </span>
+              <button
+                type="button"
+                id="btn-borrar-bitacora"
+                class="bitacora-icono-btn"
+                aria-label="Borrar bitácora"
+                title="Borrar bitácora"
+              >
+                <svg
+                  class="bitacora-icono"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M3 6h18" />
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                  <line x1="10" x2="10" y1="11" y2="17" />
+                  <line x1="14" x2="14" y1="11" y2="17" />
+                </svg>
+              </button>
+            </div>
+          </aside>
+
+          <!-- ================= Zona principal ================= -->
+          <div class="bitacora-main">
+            <header class="bitacora-tabbar">
+              <div class="bitacora-nav-historial">
+                <button
+                  type="button"
+                  id="btn-bitacora-atras"
+                  class="bitacora-icono-btn"
+                  aria-label="Vista anterior"
+                  title="Vista anterior"
+                  disabled
+                >
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="m12 19-7-7 7-7" />
+                    <path d="M19 12H5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="btn-bitacora-adelante"
+                  class="bitacora-icono-btn"
+                  aria-label="Vista siguiente"
+                  title="Vista siguiente"
+                  disabled
+                >
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <h2 id="titulo-bitacora" class="bitacora-titulo-pestana">
+                Nueva pestaña
+              </h2>
+
+              <div
+                class="bitacora-tabbar-acciones"
+                role="toolbar"
+                aria-label="Acciones de la vista"
+              >
+                <button
+                  type="button"
+                  id="btn-bitacora-editar"
+                  class="bitacora-icono-btn"
+                  aria-label="Editar nota"
+                  title="Editar nota"
+                  hidden
+                >
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                    />
+                    <path d="m15 5 4 4" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="btn-bitacora-eliminar"
+                  class="bitacora-icono-btn"
+                  aria-label="Eliminar nota"
+                  title="Eliminar nota"
+                  hidden
+                >
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 6h18" />
+                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                    <line x1="10" x2="10" y1="11" y2="17" />
+                    <line x1="14" x2="14" y1="11" y2="17" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="btn-bitacora-buscar"
+                  class="bitacora-icono-btn"
+                  aria-expanded="false"
+                  aria-controls="bitacora-buscador"
+                  aria-label="Buscar en la bitácora"
+                  title="Buscar en la bitácora"
+                >
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                </button>
+              </div>
+            </header>
+
+            <div class="bitacora-vistas">
+              <!-- Vista: pestaña vacía -->
+              <div
+                id="bitacora-vista-inicio"
+                class="bitacora-vista bitacora-vista--inicio"
+                data-vista="inicio"
+              >
+                <ul class="bitacora-acciones-rapidas">
+                  <li>
+                    <button
+                      type="button"
+                      id="btn-enfocar-nota"
+                      class="bitacora-accion-pill"
+                    >
+                      <svg
+                        class="bitacora-icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                        />
+                        <path
+                          d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"
+                        />
+                      </svg>
+                      <span>Nueva nota</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      id="btn-bitacora-ir-nota"
+                      class="bitacora-accion-pill"
+                    >
+                      <svg
+                        class="bitacora-icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                      </svg>
+                      <span>Ir a nota</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      id="btn-borrar-bitacora-rapido"
+                      class="bitacora-accion-pill"
+                    >
+                      <svg
+                        class="bitacora-icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        <line x1="10" x2="10" y1="11" y2="17" />
+                        <line x1="14" x2="14" y1="11" y2="17" />
+                      </svg>
+                      <span>Borrar bitácora</span>
+                    </button>
+                  </li>
+                </ul>
+                <p class="bitacora-aviso-local">
+                  Las notas y favoritos se guardan solo en este navegador y
+                  dispositivo. Pueden perderse si borras los datos del
+                  navegador.
+                </p>
+              </div>
+
+              <!-- Vista: editor de nota -->
+              <div
+                id="bitacora-vista-editor"
+                class="bitacora-vista"
+                data-vista="editor"
+                hidden
+              >
+                <form id="form-nota" class="form-nota" novalidate>
+                  <label for="nota-titulo" class="sr-only"
+                    >Título de la nota</label
+                  >
+                  <input
+                    id="nota-titulo"
+                    name="titulo"
+                    type="text"
+                    class="nota-input-titulo"
+                    placeholder="Título"
+                    minlength="3"
+                    maxlength="80"
+                    autocomplete="off"
+                    required
+                    aria-describedby="nota-titulo-error"
+                  />
+                  <p
+                    id="nota-titulo-error"
+                    class="campo-error"
+                    role="alert"
+                    hidden
+                  ></p>
+
+                  <div class="nota-propiedades">
+                    <label
+                      for="nota-descubrimiento"
+                      class="nota-propiedad-etiqueta"
+                      >Descubrimiento relacionado</label
+                    >
+                    <select id="nota-descubrimiento" name="descubrimientoId">
+                      <option value="">— Ninguno —</option>
+                    </select>
+                  </div>
+
+                  <label for="nota-texto" class="sr-only"
+                    >Texto de la nota</label
+                  >
+                  <textarea
+                    id="nota-texto"
+                    name="texto"
+                    class="nota-input-texto"
+                    placeholder="Escribe tu observación..."
+                    minlength="10"
+                    maxlength="500"
+                    required
+                    aria-describedby="nota-texto-error"
+                  ></textarea>
+                  <p
+                    id="nota-texto-error"
+                    class="campo-error"
+                    role="alert"
+                    hidden
+                  ></p>
+
+                  <div class="form-nota-pie">
+                    <p class="bitacora-aviso-local">
+                      Se guarda solo en este navegador y dispositivo.
+                    </p>
+                    <span id="nota-contador" class="nota-contador"></span>
+                    <button
+                      type="button"
+                      id="btn-nota-cancelar"
+                      class="bitacora-btn"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="submit"
+                      id="btn-nota-guardar"
+                      class="bitacora-btn bitacora-btn--primario"
+                    >
+                      Guardar nota
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Vista: lectura de nota -->
+              <article
+                id="bitacora-vista-nota"
+                class="bitacora-vista"
+                data-vista="nota"
+                hidden
+              >
+                <h3 id="nota-leer-titulo" class="nota-leer-titulo"></h3>
+                <dl class="nota-propiedades-lectura">
+                  <div class="nota-propiedad">
+                    <dt>Creada</dt>
+                    <dd id="nota-leer-fecha"></dd>
+                  </div>
+                  <div id="nota-leer-relacion" class="nota-propiedad" hidden>
+                    <dt>Descubrimiento</dt>
+                    <dd>
+                      <button
+                        type="button"
+                        id="btn-nota-ver-ficha"
+                        class="bitacora-enlace"
+                      >
+                        <span id="nota-leer-relacion-titulo"></span>
+                        <svg
+                          class="bitacora-icono"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7h10v10" />
+                          <path d="M7 17 17 7" />
+                        </svg>
+                      </button>
+                    </dd>
+                  </div>
+                </dl>
+                <p id="nota-leer-texto" class="nota-leer-texto"></p>
+              </article>
+            </div>
+
+            <footer class="bitacora-estado-barra">
+              <p
+                id="bitacora-mensaje"
+                class="bitacora-mensaje"
+                role="status"
+              ></p>
+              <p id="bitacora-resumen" class="bitacora-resumen"></p>
+            </footer>
+          </div>
         </div>
       </section>
 
