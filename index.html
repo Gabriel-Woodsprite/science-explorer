@@ -371,13 +371,10 @@
 
       <section
         id="descubrimientos"
-        class="seccion-bloque"
-        aria-labelledby="titulo-descubrimientos"
+        class="seccion-bloque biblioteca-galeria-scroll"
+        aria-label="Biblioteca de descubrimientos"
       >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">02 — Archivum</span>
-          <h2 id="titulo-descubrimientos">Biblioteca de descubrimientos</h2>
-
+        <div class="contenedor biblioteca-layout">
           <div id="sin-resultados" hidden>
             <p id="mensaje-sin-resultados">
               No se encontraron descubrimientos con los filtros seleccionados.
@@ -451,30 +448,13 @@
             </article>
           </template>
 
-          <div class="contenedor-fichas" id="contenedor-fichas"></div>
-
-          <div id="paginacion-fichas" class="paginacion-fichas" hidden>
-            <button
-              type="button"
-              id="btn-pagina-anterior"
-              aria-label="Página anterior"
-            >
-              ← Anterior
-            </button>
-            <span
-              id="indicador-pagina"
-              class="indicador-pagina"
-              aria-live="polite"
-              >Página 1 de 1</span
-            >
-            <button
-              type="button"
-              id="btn-pagina-siguiente"
-              aria-label="Siguiente página"
-            >
-              Siguiente →
-            </button>
-          </div>
+          <div
+            class="biblioteca-carrusel-paginas"
+            id="biblioteca-carrusel-paginas"
+            role="region"
+            aria-label="Páginas de la biblioteca (desplazamiento horizontal)"
+            tabindex="0"
+          ></div>
 
           <dialog
             id="modal-detalle-descubrimiento"
@@ -641,24 +621,322 @@
 
       <section
         id="laboratorio"
-        class="seccion-bloque"
+        class="seccion-bloque laboratorio-escena"
         aria-labelledby="titulo-laboratorio"
       >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">04 — Simulationes</span>
-          <h2 id="titulo-laboratorio">Laboratorio interactivo</h2>
+        <div class="contenedor laboratorio-layout">
+          <header class="laboratorio-cabecera">
+            <span class="etiqueta-modulo">04 — Simulationes</span>
+            <h2 id="titulo-laboratorio">Laboratorio interactivo</h2>
+          </header>
+
+          <div class="laboratorio-vistas" data-laboratorio-vistas>
+            <!-- Vista: Ley de Ohm -->
+            <div
+              id="simulacion-ohm"
+              class="laboratorio-vista"
+              data-vista="ohm"
+              role="tabpanel"
+              aria-labelledby="titulo-ohm"
+            >
+              <div
+                id="simulacion-ohm-root"
+                class="ohm-sim"
+                data-sim="ohm"
+                aria-label="Simulador de la Ley de Ohm"
+              >
+                <div class="ohm-topbar">
+                  <label for="ohm-formula" class="ohm-etiqueta">Despeje</label>
+                  <select
+                    id="ohm-formula"
+                    class="ohm-select"
+                    data-ohm="formula"
+                  >
+                    <option value="V">Calcular Voltaje (V = I · R)</option>
+                    <option value="I">Calcular Intensidad (I = V / R)</option>
+                    <option value="R">Calcular Resistencia (R = V / I)</option>
+                  </select>
+
+                  <label for="ohm-effect" class="ohm-etiqueta"
+                    >Efecto no óhmico</label
+                  >
+                  <select id="ohm-effect" class="ohm-select" data-ohm="effect">
+                    <option value="none">Conductor óhmico ideal</option>
+                    <option value="joule">
+                      Calentamiento (Efecto Joule — R aumenta)
+                    </option>
+                    <option value="diode">
+                      Semiconductor / Diodo (saturación)
+                    </option>
+                    <option value="rupture">Ruptura dieléctrica (R cae)</option>
+                  </select>
+
+                  <div
+                    id="ohm-formula-display"
+                    class="ohm-formula"
+                    data-ohm="formulaDisplay"
+                    aria-live="polite"
+                  >
+                    V = 4.00 V
+                  </div>
+
+                  <button
+                    type="button"
+                    id="ohm-reset"
+                    class="ohm-btn"
+                    data-ohm="reset"
+                  >
+                    ↺ Reiniciar
+                  </button>
+                </div>
+
+                <div class="ohm-main">
+                  <div class="ohm-panel ohm-panel--circuito">
+                    <div class="ohm-sliders">
+                      <div class="ohm-slider-box">
+                        <label for="ohm-v" class="ohm-slider-label">
+                          Voltaje (V)
+                          <span id="ohm-v-label" data-ohm="vLabel">4.0 V</span>
+                        </label>
+                        <input
+                          type="range"
+                          id="ohm-v"
+                          data-ohm="v"
+                          min="0"
+                          max="12"
+                          step="0.2"
+                          value="4"
+                        />
+                      </div>
+                      <div class="ohm-slider-box">
+                        <label for="ohm-r" class="ohm-slider-label">
+                          Resistencia base (Ω)
+                          <span id="ohm-r-label" data-ohm="rLabel">1.0 Ω</span>
+                        </label>
+                        <input
+                          type="range"
+                          id="ohm-r"
+                          data-ohm="r"
+                          min="0.2"
+                          max="10"
+                          step="0.1"
+                          value="1"
+                        />
+                      </div>
+                      <div class="ohm-slider-box">
+                        <label for="ohm-temp" class="ohm-slider-label">
+                          Temp. ambiente (°C)
+                          <span id="ohm-temp-label" data-ohm="tempLabel"
+                            >25 °C</span
+                          >
+                        </label>
+                        <input
+                          type="range"
+                          id="ohm-temp"
+                          data-ohm="temp"
+                          min="0"
+                          max="80"
+                          step="1"
+                          value="25"
+                        />
+                      </div>
+                      <div class="ohm-slider-box">
+                        <label for="ohm-alpha" class="ohm-slider-label">
+                          Coef. térmico (α)
+                          <span id="ohm-alpha-label" data-ohm="alphaLabel"
+                            >0.004</span
+                          >
+                        </label>
+                        <input
+                          type="range"
+                          id="ohm-alpha"
+                          data-ohm="alpha"
+                          min="0"
+                          max="0.02"
+                          step="0.001"
+                          value="0.004"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="ohm-circuit" data-ohm="circuit">
+                      <svg
+                        class="ohm-circuit-svg"
+                        viewBox="0 0 380 380"
+                        role="img"
+                        aria-label="Circuito eléctrico animado"
+                      >
+                        <rect
+                          x="60"
+                          y="60"
+                          width="260"
+                          height="260"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-opacity="0.35"
+                          stroke-width="6"
+                        />
+                        <rect
+                          id="ohm-wire-flow"
+                          class="ohm-wire-flow"
+                          data-ohm="wireFlow"
+                          x="60"
+                          y="60"
+                          width="260"
+                          height="260"
+                        />
+                        <g class="ohm-nodes" fill="currentColor">
+                          <circle cx="60" cy="75" r="5" />
+                          <circle cx="60" cy="115" r="5" />
+                          <circle cx="60" cy="155" r="5" />
+                          <circle cx="60" cy="195" r="5" />
+                          <circle cx="60" cy="235" r="5" />
+                          <circle cx="60" cy="275" r="5" />
+                          <circle cx="320" cy="75" r="5" />
+                          <circle cx="320" cy="115" r="5" />
+                          <circle cx="320" cy="155" r="5" />
+                          <circle cx="320" cy="195" r="5" />
+                          <circle cx="320" cy="235" r="5" />
+                          <circle cx="320" cy="275" r="5" />
+                          <circle cx="90" cy="320" r="5" />
+                          <circle cx="130" cy="320" r="5" />
+                          <circle cx="250" cy="320" r="5" />
+                          <circle cx="290" cy="320" r="5" />
+                          <circle cx="105" cy="60" r="5" />
+                          <circle cx="150" cy="60" r="5" />
+                          <circle cx="200" cy="60" r="5" />
+                          <circle cx="245" cy="60" r="5" />
+                        </g>
+                      </svg>
+
+                      <div class="ohm-battery" data-ohm="battery">
+                        <div class="ohm-battery-body">
+                          <span
+                            class="ohm-battery-cell ohm-battery-cell--left"
+                          ></span>
+                          <span
+                            class="ohm-battery-cell ohm-battery-cell--right"
+                          ></span>
+                        </div>
+                      </div>
+
+                      <div class="ohm-ammeter" data-ohm="ammeter">
+                        <span class="ohm-ammeter-letter">A</span>
+                        <span
+                          id="ohm-ammeter-value"
+                          class="ohm-ammeter-value"
+                          data-ohm="ammeterValue"
+                          >4.00 A</span
+                        >
+                      </div>
+
+                      <div class="ohm-resistor" data-ohm="resistor">
+                        <div
+                          id="ohm-resistor-body"
+                          class="ohm-resistor-body"
+                          data-ohm="resistorBody"
+                        ></div>
+                        <div class="ohm-temp-bar">
+                          <div
+                            id="ohm-temp-fill"
+                            class="ohm-temp-fill"
+                            data-ohm="tempFill"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ohm-panel ohm-panel--grafica">
+                    <div class="ohm-graph-header">
+                      <div>
+                        <div class="ohm-graph-title">
+                          Intensidad (A) vs Voltaje (V)
+                        </div>
+                        <div class="ohm-legend">
+                          <span>Curva actual</span>
+                          <span>Línea óhmica ideal</span>
+                          <span>Punto de operación</span>
+                        </div>
+                      </div>
+
+                      <table class="ohm-table" data-ohm="table">
+                        <thead>
+                          <tr>
+                            <th>V (V)</th>
+                            <th>I (A)</th>
+                            <th>R ef. (Ω)</th>
+                          </tr>
+                        </thead>
+                        <tbody id="ohm-table-body" data-ohm="tableBody"></tbody>
+                      </table>
+                    </div>
+
+                    <div class="ohm-canvas-wrap">
+                      <canvas
+                        id="ohm-canvas"
+                        data-ohm="canvas"
+                        aria-label="Gráfica de corriente contra voltaje"
+                      ></canvas>
+                    </div>
+
+                    <div
+                      id="ohm-status"
+                      class="ohm-status"
+                      data-ohm="status"
+                      aria-live="polite"
+                    >
+                      Conductor óhmico ideal
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vista: MRU (pendiente) -->
+            <div
+              id="simulacion-mru"
+              class="laboratorio-vista"
+              data-vista="mru"
+              role="tabpanel"
+              hidden
+            >
+              <div class="laboratorio-placeholder">
+                <p class="laboratorio-placeholder-titulo">
+                  Movimiento rectilíneo uniforme
+                </p>
+                <p class="laboratorio-placeholder-texto">
+                  Simulación en construcción.
+                </p>
+              </div>
+            </div>
+
+            <!-- Vista: Vehículo autónomo (pendiente) -->
+            <div
+              id="simulacion-autonomo"
+              class="laboratorio-vista"
+              data-vista="autonomo"
+              role="tabpanel"
+              hidden
+            >
+              <div class="laboratorio-placeholder">
+                <p class="laboratorio-placeholder-titulo">Vehículo autónomo</p>
+                <p class="laboratorio-placeholder-texto">
+                  Simulación en construcción.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
+      <!-- Crono -->
       <section
         id="cronologia"
-        class="seccion-bloque"
-        aria-labelledby="titulo-cronologia"
+        class="seccion-bloque cronologia-orbital"
+        aria-label="Línea del tiempo"
       >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">05 — Monumenta</span>
-          <h2 id="titulo-cronologia">Línea del tiempo</h2>
-
+        <div class="contenedor cronologia-layout">
           <div id="cronologia-sin-resultados" hidden>
             <p id="mensaje-sin-cronologia">
               No se encontraron hitos con los filtros seleccionados.
@@ -668,78 +946,683 @@
             </button>
           </div>
 
-          <template id="tpl-cronologia-card">
-            <article class="cronologia-card">
-              <span class="cronologia-anio"></span>
-              <span class="cronologia-area"></span>
-              <h3 class="cronologia-titulo"></h3>
-            </article>
-          </template>
+          <div class="cronologia-escena" id="contenedor-cronologia">
+            <div class="cronologia-dial-zona">
+              <div
+                class="cronologia-arco"
+                id="cronologia-arco"
+                role="listbox"
+                aria-label="Años de la línea del tiempo"
+                tabindex="0"
+              ></div>
+            </div>
 
-          <div class="contenedor-cronologia" id="contenedor-cronologia"></div>
+            <article
+              class="cronologia-detalle"
+              id="cronologia-detalle"
+              aria-live="polite"
+            >
+              <div class="cronologia-detalle-cabecera">
+                <span
+                  class="cronologia-detalle-anio"
+                  id="cronologia-detalle-anio"
+                ></span>
+                <span
+                  class="cronologia-detalle-periodo"
+                  id="cronologia-detalle-periodo"
+                ></span>
+              </div>
+
+              <div
+                class="cronologia-hitos-del-anio cronologia-carrusel-hitos"
+                id="cronologia-hitos-del-anio"
+                role="tablist"
+                aria-label="Hitos del año seleccionado"
+              ></div>
+
+              <div class="cronologia-ficha-activa" id="cronologia-ficha-activa">
+                <div class="cronologia-ficha-cuerpo">
+                  <span class="cronologia-area" id="cronologia-area"></span>
+                  <h3 class="cronologia-titulo" id="cronologia-titulo"></h3>
+                  <p class="cronologia-meta-linea" id="cronologia-meta-linea">
+                    <span
+                      class="cronologia-meta-etiqueta"
+                      id="cronologia-meta-etiqueta"
+                    ></span>
+                    <span
+                      class="cronologia-meta-valor"
+                      id="cronologia-meta-valor"
+                    ></span>
+                  </p>
+                  <p class="cronologia-resumen" id="cronologia-resumen"></p>
+                  <blockquote
+                    class="cronologia-nota"
+                    id="cronologia-nota"
+                  ></blockquote>
+                </div>
+
+                <figure class="cronologia-figura" id="cronologia-figura">
+                  <img
+                    class="cronologia-img"
+                    id="cronologia-img"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption
+                    class="cronologia-pie-img"
+                    id="cronologia-pie-img"
+                  ></figcaption>
+                </figure>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
       <section
         id="desafio"
-        class="seccion-bloque"
+        class="seccion-bloque desafio-escena"
         aria-labelledby="titulo-desafio"
       >
-        <div class="contenedor">
+        <div class="contenedor desafio-layout">
           <span class="etiqueta-modulo">06 — Quaestio</span>
           <h2 id="titulo-desafio">Desafío científico</h2>
+
+          <div id="desafio-sin-resultados" hidden>
+            <p id="mensaje-sin-desafio">
+              No hay preguntas disponibles en este momento.
+            </p>
+            <button type="button" id="btn-nuevo-intento">Nuevo intento</button>
+          </div>
+
+          <div
+            id="desafio-contenedor"
+            class="desafio-contenedor"
+            aria-live="polite"
+          ></div>
         </div>
       </section>
 
+      <!-- bita -->
       <section
         id="bitacora"
-        class="seccion-bloque"
-        aria-labelledby="titulo-bitacora"
+        class="seccion-bloque bitacora-workspace"
+        aria-label="Mi bitácora científica"
       >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">07 — Commentarii</span>
-          <h2 id="titulo-bitacora">Mi bitácora científica</h2>
-
-          <h3 id="bitacora-favoritos">Favoritos</h3>
-          <div id="bitacora-favoritos-lista"></div>
-
-          <h3 id="bitacora-notas">Notas</h3>
-
-          <form id="form-nota" class="form-nota" novalidate>
-            <label for="nota-titulo">Título</label>
-            <input
-              id="nota-titulo"
-              name="titulo"
-              type="text"
-              minlength="3"
-              maxlength="80"
-              required
-            />
-
-            <label for="nota-texto">Texto</label>
-            <textarea
-              id="nota-texto"
-              name="texto"
-              minlength="10"
-              maxlength="500"
-              required
-            ></textarea>
-
-            <label for="nota-descubrimiento"
-              >Descubrimiento relacionado (opcional)</label
+        <div class="contenedor bitacora-shell">
+          <!-- ================= Barra lateral ================= -->
+          <aside
+            class="bitacora-sidebar"
+            aria-label="Explorador de la bitácora"
+          >
+            <div
+              class="bitacora-sidebar-toolbar"
+              role="toolbar"
+              aria-label="Acciones del explorador"
             >
-            <select id="nota-descubrimiento" name="descubrimientoId">
-              <option value="">— Ninguno —</option>
-            </select>
+              <button
+                type="button"
+                id="btn-nueva-nota-rapida"
+                class="bitacora-icono-btn"
+                aria-label="Nueva nota"
+                title="Nueva nota"
+              >
+                <svg
+                  class="bitacora-icono"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                  />
+                  <path
+                    d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"
+                  />
+                </svg>
+              </button>
 
-            <button type="submit">Guardar nota</button>
-          </form>
+              <button
+                type="button"
+                id="btn-bitacora-ordenar"
+                class="bitacora-icono-btn"
+                aria-pressed="false"
+                aria-label="Orden de notas: más recientes primero"
+                title="Orden de notas: más recientes primero"
+              >
+                <svg
+                  class="bitacora-icono"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m3 8 4-4 4 4" />
+                  <path d="M7 4v16" />
+                  <path d="M11 12h4" />
+                  <path d="M11 16h7" />
+                  <path d="M11 20h10" />
+                </svg>
+              </button>
 
-          <div id="bitacora-notas-lista"></div>
+              <button
+                type="button"
+                id="btn-bitacora-colapsar"
+                class="bitacora-icono-btn"
+                aria-pressed="false"
+                aria-label="Contraer todas las carpetas"
+                title="Contraer todas las carpetas"
+              >
+                <svg
+                  class="bitacora-icono icono-colapsar"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m7 20 5-5 5 5" />
+                  <path d="m7 4 5 5 5-5" />
+                </svg>
+                <svg
+                  class="bitacora-icono icono-expandir"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m7 15 5 5 5-5" />
+                  <path d="m7 9 5-5 5 5" />
+                </svg>
+              </button>
+            </div>
 
-          <button type="button" id="btn-borrar-bitacora">
-            Borrar mi bitácora
-          </button>
+            <div id="bitacora-buscador" class="bitacora-buscador" hidden>
+              <label for="bitacora-filtro" class="sr-only"
+                >Filtrar notas y favoritos</label
+              >
+              <input
+                type="search"
+                id="bitacora-filtro"
+                placeholder="Filtrar notas y favoritos..."
+                autocomplete="off"
+              />
+            </div>
+
+            <nav class="bitacora-arbol" aria-label="Favoritos y notas">
+              <div
+                class="bitacora-carpeta"
+                id="bitacora-favoritos"
+                data-carpeta="favoritos"
+              >
+                <button
+                  type="button"
+                  class="bitacora-carpeta-cab"
+                  data-carpeta-cab="favoritos"
+                  aria-expanded="true"
+                  aria-controls="bitacora-favoritos-lista"
+                >
+                  <svg
+                    class="bitacora-icono bitacora-chevron"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"
+                    />
+                  </svg>
+                  <span class="bitacora-carpeta-nombre">Favoritos</span>
+                  <span
+                    class="bitacora-contador"
+                    data-carpeta-contador="favoritos"
+                    >0</span
+                  >
+                </button>
+                <div
+                  id="bitacora-favoritos-lista"
+                  class="bitacora-carpeta-lista bitacora-favoritos-lista"
+                ></div>
+              </div>
+
+              <div
+                class="bitacora-carpeta"
+                id="bitacora-notas"
+                data-carpeta="notas"
+              >
+                <button
+                  type="button"
+                  class="bitacora-carpeta-cab"
+                  data-carpeta-cab="notas"
+                  aria-expanded="true"
+                  aria-controls="bitacora-notas-lista"
+                >
+                  <svg
+                    class="bitacora-icono bitacora-chevron"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+                    />
+                  </svg>
+                  <span class="bitacora-carpeta-nombre">Notas</span>
+                  <span class="bitacora-contador" data-carpeta-contador="notas"
+                    >0</span
+                  >
+                </button>
+                <div
+                  id="bitacora-notas-lista"
+                  class="bitacora-carpeta-lista bitacora-notas-lista"
+                ></div>
+              </div>
+            </nav>
+
+            <div class="bitacora-calendario" aria-label="Calendario de notas">
+              <div class="bitacora-cal-cab">
+                <span
+                  id="bitacora-cal-titulo"
+                  class="bitacora-cal-titulo"
+                ></span>
+                <div class="bitacora-cal-nav">
+                  <button
+                    type="button"
+                    id="bitacora-cal-prev"
+                    class="bitacora-icono-btn"
+                    aria-label="Mes anterior"
+                  >
+                    <svg
+                      class="bitacora-icono"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    id="bitacora-cal-hoy"
+                    class="bitacora-cal-hoy"
+                  >
+                    Hoy
+                  </button>
+                  <button
+                    type="button"
+                    id="bitacora-cal-next"
+                    class="bitacora-icono-btn"
+                    aria-label="Mes siguiente"
+                  >
+                    <svg
+                      class="bitacora-icono"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="bitacora-cal-semana" aria-hidden="true">
+                <span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span
+                ><span>VIE</span><span>SÁB</span><span>DOM</span>
+              </div>
+              <div id="bitacora-cal-dias" class="bitacora-cal-dias"></div>
+            </div>
+
+            <div class="bitacora-sidebar-pie">
+              <span class="bitacora-vault">
+                <svg
+                  class="bitacora-icono"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m7 15 5 5 5-5" />
+                  <path d="m7 9 5-5 5 5" />
+                </svg>
+                <span>Mi bitácora</span>
+              </span>
+              <button
+                type="button"
+                id="btn-borrar-bitacora"
+                class="bitacora-icono-btn"
+                aria-label="Borrar bitácora"
+                title="Borrar bitácora"
+              >
+                <svg
+                  class="bitacora-icono"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M3 6h18" />
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                  <line x1="10" x2="10" y1="11" y2="17" />
+                  <line x1="14" x2="14" y1="11" y2="17" />
+                </svg>
+              </button>
+            </div>
+          </aside>
+
+          <!-- ================= Zona principal ================= -->
+          <div class="bitacora-main">
+            <header class="bitacora-tabbar">
+              <div class="bitacora-nav-historial">
+                <button
+                  type="button"
+                  id="btn-bitacora-atras"
+                  class="bitacora-icono-btn"
+                  aria-label="Vista anterior"
+                  title="Vista anterior"
+                  disabled
+                >
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="m12 19-7-7 7-7" />
+                    <path d="M19 12H5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="btn-bitacora-adelante"
+                  class="bitacora-icono-btn"
+                  aria-label="Vista siguiente"
+                  title="Vista siguiente"
+                  disabled
+                >
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <h2 id="titulo-bitacora" class="bitacora-titulo-pestana">
+                Nueva pestaña
+              </h2>
+
+              <div
+                class="bitacora-tabbar-acciones"
+                role="toolbar"
+                aria-label="Acciones de la vista"
+              >
+                <button
+                  type="button"
+                  id="btn-bitacora-editar"
+                  class="bitacora-icono-btn"
+                  aria-label="Editar nota"
+                  title="Editar nota"
+                  hidden
+                >
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                    />
+                    <path d="m15 5 4 4" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="btn-bitacora-eliminar"
+                  class="bitacora-icono-btn"
+                  aria-label="Eliminar nota"
+                  title="Eliminar nota"
+                  hidden
+                >
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 6h18" />
+                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                    <line x1="10" x2="10" y1="11" y2="17" />
+                    <line x1="14" x2="14" y1="11" y2="17" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="btn-bitacora-buscar"
+                  class="bitacora-icono-btn"
+                  aria-expanded="false"
+                  aria-controls="bitacora-buscador"
+                  aria-label="Buscar en la bitácora"
+                  title="Buscar en la bitácora"
+                >
+                  <svg
+                    class="bitacora-icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                </button>
+              </div>
+            </header>
+
+            <div class="bitacora-vistas">
+              <!-- Vista: pestaña vacía -->
+              <div
+                id="bitacora-vista-inicio"
+                class="bitacora-vista bitacora-vista--inicio"
+                data-vista="inicio"
+              >
+                <ul class="bitacora-acciones-rapidas">
+                  <li>
+                    <button
+                      type="button"
+                      id="btn-enfocar-nota"
+                      class="bitacora-accion-pill"
+                    >
+                      <svg
+                        class="bitacora-icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                        />
+                        <path
+                          d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"
+                        />
+                      </svg>
+                      <span>Nueva nota</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      id="btn-bitacora-ir-nota"
+                      class="bitacora-accion-pill"
+                    >
+                      <svg
+                        class="bitacora-icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                      </svg>
+                      <span>Ir a nota</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      id="btn-borrar-bitacora-rapido"
+                      class="bitacora-accion-pill"
+                    >
+                      <svg
+                        class="bitacora-icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        <line x1="10" x2="10" y1="11" y2="17" />
+                        <line x1="14" x2="14" y1="11" y2="17" />
+                      </svg>
+                      <span>Borrar bitácora</span>
+                    </button>
+                  </li>
+                </ul>
+                <p class="bitacora-aviso-local">
+                  Las notas y favoritos se guardan solo en este navegador y
+                  dispositivo. Pueden perderse si borras los datos del
+                  navegador.
+                </p>
+              </div>
+
+              <!-- Vista: editor de nota -->
+              <div
+                id="bitacora-vista-editor"
+                class="bitacora-vista"
+                data-vista="editor"
+                hidden
+              >
+                <form id="form-nota" class="form-nota" novalidate>
+                  <label for="nota-titulo" class="sr-only"
+                    >Título de la nota</label
+                  >
+                  <input
+                    id="nota-titulo"
+                    name="titulo"
+                    type="text"
+                    class="nota-input-titulo"
+                    placeholder="Título"
+                    minlength="3"
+                    maxlength="80"
+                    autocomplete="off"
+                    required
+                    aria-describedby="nota-titulo-error"
+                  />
+                  <p
+                    id="nota-titulo-error"
+                    class="campo-error"
+                    role="alert"
+                    hidden
+                  ></p>
+
+                  <div class="nota-propiedades">
+                    <label
+                      for="nota-descubrimiento"
+                      class="nota-propiedad-etiqueta"
+                      >Descubrimiento relacionado</label
+                    >
+                    <select id="nota-descubrimiento" name="descubrimientoId">
+                      <option value="">— Ninguno —</option>
+                    </select>
+                  </div>
+
+                  <label for="nota-texto" class="sr-only"
+                    >Texto de la nota</label
+                  >
+                  <textarea
+                    id="nota-texto"
+                    name="texto"
+                    class="nota-input-texto"
+                    placeholder="Escribe tu observación..."
+                    minlength="10"
+                    maxlength="500"
+                    required
+                    aria-describedby="nota-texto-error"
+                  ></textarea>
+                  <p
+                    id="nota-texto-error"
+                    class="campo-error"
+                    role="alert"
+                    hidden
+                  ></p>
+
+                  <div class="form-nota-pie">
+                    <p class="bitacora-aviso-local">
+                      Se guarda solo en este navegador y dispositivo.
+                    </p>
+                    <span id="nota-contador" class="nota-contador"></span>
+                    <button
+                      type="button"
+                      id="btn-nota-cancelar"
+                      class="bitacora-btn"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="submit"
+                      id="btn-nota-guardar"
+                      class="bitacora-btn bitacora-btn--primario"
+                    >
+                      Guardar nota
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Vista: lectura de nota -->
+              <article
+                id="bitacora-vista-nota"
+                class="bitacora-vista"
+                data-vista="nota"
+                hidden
+              >
+                <h3 id="nota-leer-titulo" class="nota-leer-titulo"></h3>
+                <dl class="nota-propiedades-lectura">
+                  <div class="nota-propiedad">
+                    <dt>Creada</dt>
+                    <dd id="nota-leer-fecha"></dd>
+                  </div>
+                  <div id="nota-leer-relacion" class="nota-propiedad" hidden>
+                    <dt>Descubrimiento</dt>
+                    <dd>
+                      <button
+                        type="button"
+                        id="btn-nota-ver-ficha"
+                        class="bitacora-enlace"
+                      >
+                        <span id="nota-leer-relacion-titulo"></span>
+                        <svg
+                          class="bitacora-icono"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7h10v10" />
+                          <path d="M7 17 17 7" />
+                        </svg>
+                      </button>
+                    </dd>
+                  </div>
+                </dl>
+                <p id="nota-leer-texto" class="nota-leer-texto"></p>
+              </article>
+            </div>
+
+            <footer class="bitacora-estado-barra">
+              <p
+                id="bitacora-mensaje"
+                class="bitacora-mensaje"
+                role="status"
+              ></p>
+              <p id="bitacora-resumen" class="bitacora-resumen"></p>
+            </footer>
+          </div>
         </div>
       </section>
 
