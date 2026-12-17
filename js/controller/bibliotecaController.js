@@ -4,7 +4,7 @@ import { renderFicha } from "./datosController.js";
 import { obtenerFavoritos } from "./bitacoraController.js";
 import { normalizar } from "../utils/utileria.js";
 
-const POR_PAGINA = 6;
+const POR_PAGINA = 10;
 
 const estado = {
 	texto: "",
@@ -27,26 +27,8 @@ function prefiereMovimientoReducido() {
 }
 
 function resolverElementos() {
-	const seccionDescubrimientos = document.querySelector("#descubrimientos");
-	const paginacion = document.querySelector("#paginacion-fichas");
-
-	let mazo = document.querySelector("#mazo-solitario-fichas");
-	if (!mazo && seccionDescubrimientos) {
-		mazo = document.createElement("div");
-		mazo.id = "mazo-solitario-fichas";
-		mazo.className = "mazo-solitario";
-		mazo.setAttribute("aria-hidden", "true");
-		mazo.innerHTML = `
-      <span class="mazo-solitario__carta"></span>
-      <span class="mazo-solitario__carta"></span>
-      <span class="mazo-solitario__carta"></span>
-    `;
-		if (paginacion) paginacion.appendChild(mazo);
-		else seccionDescubrimientos.appendChild(mazo);
-	}
-
 	els = {
-		seccion: seccionDescubrimientos,
+		seccion: document.querySelector("#descubrimientos"),
 		buscar: document.querySelector("#nav-buscar-descubrimiento"),
 		area: document.querySelector("#nav-filtro-area"),
 		tipo: document.querySelector("#nav-filtro-tipo"),
@@ -55,12 +37,7 @@ function resolverElementos() {
 		sinResultados: document.querySelector("#sin-resultados"),
 		mensajeSinResultados: document.querySelector("#mensaje-sin-resultados"),
 		btnLimpiar: document.querySelector("#btn-limpiar-filtros"),
-		contenedor: document.querySelector("#contenedor-fichas"),
-		paginacion,
-		btnAnterior: document.querySelector("#btn-pagina-anterior"),
-		btnSiguiente: document.querySelector("#btn-pagina-siguiente"),
-		indicadorPagina: document.querySelector("#indicador-pagina"),
-		mazo,
+		carrusel: document.querySelector("#biblioteca-carrusel-paginas"),
 	};
 }
 
@@ -146,89 +123,52 @@ function contador(n) {
 function sinResultados(n) {
 	if (!els.sinResultados) return;
 	els.sinResultados.hidden = n !== 0;
+	if (els.carrusel) els.carrusel.hidden = n === 0;
 	if (n === 0 && els.mensajeSinResultados) {
 		els.mensajeSinResultados.textContent =
 			"No se encontraron descubrimientos con los filtros o búsqueda actuales.";
 	}
 }
 
-function actualizarPaginacion(total, totalPaginas) {
-	if (!els.paginacion) return;
-	els.paginacion.hidden = total <= POR_PAGINA;
+/* ---------- Pantallas (carrusel lateral) ---------- */
 
-	if (els.indicadorPagina) {
-		els.indicadorPagina.textContent = `Página ${estado.pagina + 1} de ${totalPaginas}`;
-	}
-	if (els.btnAnterior) els.btnAnterior.disabled = estado.pagina <= 0;
-	if (els.btnSiguiente)
-		els.btnSiguiente.disabled = estado.pagina >= totalPaginas - 1;
-}
-
-function pulsarMazoSolitario() {
-	if (!els?.mazo || prefiereMovimientoReducido()) return;
-	els.mazo.classList.remove("is-repartiendo");
-	void els.mazo.offsetWidth;
-	els.mazo.classList.add("is-repartiendo");
-	setTimeout(() => {
-		els?.mazo?.classList.remove("is-repartiendo");
-	}, 450);
-}
-
-function animarDesdeMazoSolitario() {
-	if (!els?.contenedor || prefiereMovimientoReducido()) return;
-	const tarjetas = Array.from(
-		els.contenedor.querySelectorAll(".ficha-descubrimiento"),
+function listaPantallas() {
+	return Array.from(
+		els?.carrusel?.querySelectorAll(".biblioteca-pagina-pantalla") ?? [],
 	);
-	if (!tarjetas.length) return;
+}
 
-	pulsarMazoSolitario();
+/* Distancia entre pantallas consecutivas (ancho + separación) */
+function pasoEntrePantallas() {
+	const lista = listaPantallas();
+	if (lista.length > 1) return lista[1].offsetLeft - lista[0].offsetLeft;
+	return els?.carrusel?.clientWidth || 1;
+}
 
-	const mazoRect = els.mazo?.getBoundingClientRect();
-	const destinoFallbackX = (window.innerWidth || 1024) - 48;
-	const destinoFallbackY =
-		els.paginacion?.getBoundingClientRect().top ?? window.innerHeight - 60;
+function irAPantalla(indice, comportamiento = "smooth") {
+	const lista = listaPantallas();
+	if (!lista.length || !els?.carrusel) return;
 
-	const origenX = mazoRect
-		? mazoRect.left + mazoRect.width / 2
-		: destinoFallbackX;
-	const origenY = mazoRect
-		? mazoRect.top + mazoRect.height / 2
-		: destinoFallbackY;
+	const i = Math.max(0, Math.min(lista.length - 1, indice));
+	estado.pagina = i;
+	els.carrusel.scrollTo({ left: lista[i].offsetLeft, behavior: comportamiento });
+}
 
-	tarjetas.forEach((tarjeta, idx) => {
-		tarjeta.classList.remove(
-			"is-ficha-entrando",
-			"is-ficha-visible",
-			"is-mazo-animando",
-		);
+function actualizarFadeCarrusel() {
+	if (!els?.carrusel) return;
+	const maxScroll = els.carrusel.scrollWidth - els.carrusel.clientWidth;
+	const tieneDesborde = maxScroll > 4;
+	const hayIzquierda = tieneDesborde && els.carrusel.scrollLeft > 4;
+	const hayDerecha = tieneDesborde && els.carrusel.scrollLeft < maxScroll - 4;
 
-		const rect = tarjeta.getBoundingClientRect();
-		const dx = Math.round(origenX - (rect.left + rect.width / 2));
-		const dy = Math.round(origenY - (rect.top + rect.height / 2));
-		const rotacion = idx % 2 === 0 ? "5deg" : "-5deg";
-
-		tarjeta.style.setProperty("--mazo-dx", `${dx}px`);
-		tarjeta.style.setProperty("--mazo-dy", `${dy}px`);
-		tarjeta.style.setProperty("--mazo-rot", rotacion);
-		tarjeta.style.setProperty("--mazo-retraso", `${idx * 65}ms`);
-		tarjeta.style.setProperty("--ficha-idx", String(idx));
-		tarjeta.classList.add("is-mazo-origen");
-	});
-
-	window.requestAnimationFrame(() => {
-		window.requestAnimationFrame(() => {
-			tarjetas.forEach(tarjeta => {
-				tarjeta.classList.remove("is-mazo-origen");
-				tarjeta.classList.add("is-mazo-animando");
-			});
-		});
-	});
+	els.carrusel.style.setProperty("--fade-izq", hayIzquierda ? "4%" : "0%");
+	els.carrusel.style.setProperty("--fade-der", hayDerecha ? "92%" : "100%");
 }
 
 function animarLlegadaPorScroll(direccion = "abajo") {
-	if (!els?.contenedor || prefiereMovimientoReducido()) return;
+	if (!els?.carrusel || prefiereMovimientoReducido()) return;
 	const tarjetas = Array.from(
-		els.contenedor.querySelectorAll(".ficha-descubrimiento"),
+		els.carrusel.querySelectorAll(".ficha-descubrimiento"),
 	);
 	if (!tarjetas.length) return;
 
@@ -242,9 +182,9 @@ function animarLlegadaPorScroll(direccion = "abajo") {
 			"is-ficha-visible",
 		);
 		const ordenRelativo = esSubida ? total - 1 - idx : idx;
-		const retrasoMs = 140 + ordenRelativo * 55;
+		const retrasoMs = 110 + ordenRelativo * 35;
 
-		tarjeta.style.setProperty("--ficha-y-inicio", esSubida ? "-26px" : "26px");
+		tarjeta.style.setProperty("--ficha-y-inicio", esSubida ? "-22px" : "22px");
 		tarjeta.style.setProperty("--ficha-retraso", `${retrasoMs}ms`);
 		tarjeta.classList.add("is-ficha-entrando");
 	});
@@ -258,7 +198,124 @@ function animarLlegadaPorScroll(direccion = "abajo") {
 	});
 }
 
-function render(resetearPagina = true, modoAnimacion = "mazo") {
+/* ---------- Visor de imagen ampliada ---------- */
+
+let visor = null;
+let disparadorVisor = null;
+
+function crearVisor() {
+	const dialogo = document.createElement("dialog");
+	dialogo.id = "visor-imagen";
+	dialogo.setAttribute("aria-label", "Imagen ampliada");
+
+	const figura = document.createElement("figure");
+	figura.className = "visor-figura";
+
+	const img = document.createElement("img");
+	img.className = "visor-img";
+	img.alt = "";
+
+	const pie = document.createElement("figcaption");
+	pie.className = "visor-pie";
+
+	const titulo = document.createElement("p");
+	titulo.className = "visor-titulo";
+
+	const cerrar = document.createElement("button");
+	cerrar.type = "button";
+	cerrar.className = "visor-cerrar";
+	cerrar.setAttribute("aria-label", "Cerrar imagen ampliada");
+	cerrar.innerHTML = `<span aria-hidden="true">×</span>`;
+
+	pie.append(titulo, cerrar);
+	figura.append(img, pie);
+	dialogo.appendChild(figura);
+	document.body.appendChild(dialogo);
+
+	cerrar.addEventListener("click", () => dialogo.close());
+
+	// Clic fuera de la imagen (sobre el fondo) cierra el visor
+	dialogo.addEventListener("click", e => {
+		if (e.target === dialogo) dialogo.close();
+	});
+
+	// Al cerrar (Escape, botón o fondo) el foco vuelve a la imagen de origen
+	dialogo.addEventListener("close", () => {
+		img.removeAttribute("src");
+		disparadorVisor?.focus({ preventScroll: true });
+		disparadorVisor = null;
+	});
+
+	return { dialogo, img, titulo, cerrar };
+}
+
+function abrirVisor(imgOrigen) {
+	const src = imgOrigen?.currentSrc || imgOrigen?.getAttribute("src");
+	if (!src) return;
+
+	if (!visor) visor = crearVisor();
+
+	const tarjeta = imgOrigen.closest(".ficha-descubrimiento");
+	const tituloFicha =
+		tarjeta?.querySelector(".ficha-titulo")?.textContent?.trim() || "";
+
+	disparadorVisor = imgOrigen;
+	visor.img.src = src;
+	visor.img.alt = imgOrigen.alt || tituloFicha;
+	visor.titulo.textContent = tituloFicha;
+
+	if (!visor.dialogo.open) visor.dialogo.showModal();
+	visor.cerrar.focus({ preventScroll: true });
+}
+
+/* Hace accesibles (teclado + lector de pantalla) las imágenes con recurso */
+function prepararImagenesExpandibles() {
+	els?.carrusel?.querySelectorAll(".ficha-imagen").forEach(img => {
+		if (!img.getAttribute("src")) return;
+		const titulo = img
+			.closest(".ficha-descubrimiento")
+			?.querySelector(".ficha-titulo")
+			?.textContent?.trim();
+		img.setAttribute("role", "button");
+		img.tabIndex = 0;
+		img.setAttribute(
+			"aria-label",
+			titulo ? `Ampliar imagen: ${titulo}` : "Ampliar imagen",
+		);
+	});
+}
+
+/* ---------- Construcción del mosaico ---------- */
+
+function construirPantallasGaleria(resultados) {
+	if (!els?.carrusel) return;
+
+	const favoritos = obtenerFavoritos();
+	const totalPaginas = Math.max(1, Math.ceil(resultados.length / POR_PAGINA));
+	const pantallas = [];
+
+	for (let p = 0; p < totalPaginas; p += 1) {
+		const inicio = p * POR_PAGINA;
+		const lote = resultados.slice(inicio, inicio + POR_PAGINA);
+
+		const seccionPantalla = document.createElement("div");
+		seccionPantalla.className = "biblioteca-pagina-pantalla";
+		seccionPantalla.dataset.pagina = String(p);
+
+		const grid = document.createElement("div");
+		grid.className = "contenedor-fichas";
+		renderFicha(lote, grid, favoritos);
+
+		seccionPantalla.appendChild(grid);
+		pantallas.push(seccionPantalla);
+	}
+
+	els.carrusel.replaceChildren(...pantallas);
+	prepararImagenesExpandibles();
+	requestAnimationFrame(actualizarFadeCarrusel);
+}
+
+function render(resetearPagina = true, modoAnimacion = "scroll") {
 	if (resetearPagina) estado.pagina = 0;
 
 	const resultados = getResultados();
@@ -267,18 +324,18 @@ function render(resetearPagina = true, modoAnimacion = "mazo") {
 
 	if (estado.pagina >= totalPaginas) estado.pagina = totalPaginas - 1;
 
-	const inicio = estado.pagina * POR_PAGINA;
-	const recorte = resultados.slice(inicio, inicio + POR_PAGINA);
-
 	contador(total);
 	sinResultados(total);
-	actualizarPaginacion(total, totalPaginas);
 
-	if (els.contenedor) {
-		renderFicha(recorte, els.contenedor, obtenerFavoritos());
-		if (modoAnimacion === "scroll")
+	if (els.carrusel && total > 0) {
+		construirPantallasGaleria(resultados);
+		els.carrusel.scrollLeft = 0;
+
+		if (modoAnimacion === "scroll") {
 			animarLlegadaPorScroll(estado.direccionScroll);
-		else if (modoAnimacion === "mazo") animarDesdeMazoSolitario();
+		}
+	} else if (els.carrusel) {
+		els.carrusel.replaceChildren();
 	}
 }
 
@@ -294,7 +351,39 @@ function limpiarFiltros() {
 	if (els.tipo) els.tipo.value = "Todos";
 	if (els.orden) els.orden.value = "anio-desc";
 
-	render(true, "mazo");
+	render(true, "scroll");
+}
+
+/*
+   Abre una ficha desde otra sección (p. ej. Línea del tiempo).
+   Restablece filtros, salta a la pantalla donde está la ficha y
+   pulsa su botón "Ver ficha completa" para reutilizar el modal existente.
+*/
+function abrirFichaPorId(id) {
+	if (id === undefined || id === null || !els) return;
+
+	estado.texto = "";
+	estado.area = "Todas";
+	estado.tipo = "Todos";
+	estado.orden = "anio-desc";
+
+	if (els.buscar) els.buscar.value = "";
+	if (els.area) els.area.value = "Todas";
+	if (els.tipo) els.tipo.value = "Todos";
+	if (els.orden) els.orden.value = "anio-desc";
+
+	const posicion = getResultados().findIndex(f => String(f.id) === String(id));
+	if (posicion === -1) return;
+
+	render(true, "ninguna");
+	irAPantalla(Math.floor(posicion / POR_PAGINA), "instant");
+
+	const btnDetalle = Array.from(
+		els.carrusel?.querySelectorAll(".ficha-btn-detalle") ?? [],
+	).find(b => b.dataset.fichaId === String(id));
+	if (!btnDetalle) return;
+
+	setTimeout(() => btnDetalle.click(), 400);
 }
 
 function observarScrollYBotonesSeccion() {
@@ -372,57 +461,86 @@ function vincularEventos() {
 		els.buscar.addEventListener("input", e => {
 			estado.texto = e.target.value;
 			clearTimeout(debounceId);
-			debounceId = setTimeout(() => render(true, "mazo"), 120);
+			debounceId = setTimeout(() => render(true, "scroll"), 120);
 		});
 	}
 
 	if (els.area) {
 		els.area.addEventListener("change", e => {
 			estado.area = e.target.value;
-			render(true, "mazo");
+			render(true, "scroll");
 		});
 	}
 
 	if (els.tipo) {
 		els.tipo.addEventListener("change", e => {
 			estado.tipo = e.target.value;
-			render(true, "mazo");
+			render(true, "scroll");
 		});
 	}
 
 	if (els.orden) {
 		els.orden.addEventListener("change", e => {
 			estado.orden = e.target.value;
-			render(true, "mazo");
+			render(true, "scroll");
 		});
 	}
 
 	if (els.btnLimpiar) els.btnLimpiar.addEventListener("click", limpiarFiltros);
 
-	if (els.btnAnterior) {
-		els.btnAnterior.addEventListener("click", () => {
-			if (estado.pagina > 0) {
-				estado.pagina -= 1;
-				render(false, "mazo");
-			}
-		});
+	if (els.carrusel) {
+		els.carrusel.addEventListener(
+			"scroll",
+			() => {
+				actualizarFadeCarrusel();
+
+				const totalPantallas = Math.max(1, listaPantallas().length);
+				const paso = pasoEntrePantallas() || 1;
+				const paginaActual = Math.max(
+					0,
+					Math.min(
+						totalPantallas - 1,
+						Math.round(els.carrusel.scrollLeft / paso),
+					),
+				);
+
+				if (paginaActual !== estado.pagina) {
+					estado.pagina = paginaActual;
+				}
+			},
+			{ passive: true },
+		);
+
+		if (typeof ResizeObserver !== "undefined") {
+			new ResizeObserver(() => {
+				actualizarFadeCarrusel();
+				const lista = listaPantallas();
+				if (lista[estado.pagina]) {
+					els.carrusel.scrollTo({
+						left: lista[estado.pagina].offsetLeft,
+						behavior: "instant",
+					});
+				}
+			}).observe(els.carrusel);
+		}
 	}
 
-	if (els.btnSiguiente) {
-		els.btnSiguiente.addEventListener("click", () => {
-			const totalPaginas = Math.max(
-				1,
-				Math.ceil(getResultados().length / POR_PAGINA),
-			);
-			if (estado.pagina < totalPaginas - 1) {
-				estado.pagina += 1;
-				render(false, "mazo");
-			}
+	if (els.carrusel) {
+		els.carrusel.addEventListener("click", e => {
+			const img = e.target.closest(".ficha-imagen[role='button']");
+			if (img) abrirVisor(img);
+		});
+
+		els.carrusel.addEventListener("keydown", e => {
+			if (e.key !== "Enter" && e.key !== " ") return;
+			const img = e.target.closest(".ficha-imagen[role='button']");
+			if (!img) return;
+			e.preventDefault();
+			abrirVisor(img);
 		});
 	}
 
 	document.addEventListener("favoritos:actualizados", () => {
-		// Re-sincroniza el estado visual de los botones visibles sin repintar todo
 		const favs = obtenerFavoritos();
 		document.querySelectorAll(".ficha-btn-favorito").forEach(btn => {
 			const id = btn.dataset.fichaId;
@@ -433,6 +551,10 @@ function vincularEventos() {
 			const icono = btn.querySelector(".ficha-corazon-icono");
 			if (icono) icono.textContent = esFav ? "♥" : "♡";
 		});
+	});
+
+	document.addEventListener("cronologia:abrir-ficha", e => {
+		abrirFichaPorId(e.detail?.id);
 	});
 }
 

@@ -371,13 +371,10 @@
 
       <section
         id="descubrimientos"
-        class="seccion-bloque"
-        aria-labelledby="titulo-descubrimientos"
+        class="seccion-bloque biblioteca-galeria-scroll"
+        aria-label="Biblioteca de descubrimientos"
       >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">02 — Archivum</span>
-          <h2 id="titulo-descubrimientos">Biblioteca de descubrimientos</h2>
-
+        <div class="contenedor biblioteca-layout">
           <div id="sin-resultados" hidden>
             <p id="mensaje-sin-resultados">
               No se encontraron descubrimientos con los filtros seleccionados.
@@ -451,30 +448,13 @@
             </article>
           </template>
 
-          <div class="contenedor-fichas" id="contenedor-fichas"></div>
-
-          <div id="paginacion-fichas" class="paginacion-fichas" hidden>
-            <button
-              type="button"
-              id="btn-pagina-anterior"
-              aria-label="Página anterior"
-            >
-              ← Anterior
-            </button>
-            <span
-              id="indicador-pagina"
-              class="indicador-pagina"
-              aria-live="polite"
-              >Página 1 de 1</span
-            >
-            <button
-              type="button"
-              id="btn-pagina-siguiente"
-              aria-label="Siguiente página"
-            >
-              Siguiente →
-            </button>
-          </div>
+          <div
+            class="biblioteca-carrusel-paginas"
+            id="biblioteca-carrusel-paginas"
+            role="region"
+            aria-label="Páginas de la biblioteca (desplazamiento horizontal)"
+            tabindex="0"
+          ></div>
 
           <dialog
             id="modal-detalle-descubrimiento"
@@ -650,15 +630,13 @@
         </div>
       </section>
 
+      <!-- Crono -->
       <section
         id="cronologia"
-        class="seccion-bloque"
-        aria-labelledby="titulo-cronologia"
+        class="seccion-bloque cronologia-orbital"
+        aria-label="Línea del tiempo"
       >
-        <div class="contenedor">
-          <span class="etiqueta-modulo">05 — Monumenta</span>
-          <h2 id="titulo-cronologia">Línea del tiempo</h2>
-
+        <div class="contenedor cronologia-layout">
           <div id="cronologia-sin-resultados" hidden>
             <p id="mensaje-sin-cronologia">
               No se encontraron hitos con los filtros seleccionados.
@@ -668,15 +646,77 @@
             </button>
           </div>
 
-          <template id="tpl-cronologia-card">
-            <article class="cronologia-card">
-              <span class="cronologia-anio"></span>
-              <span class="cronologia-area"></span>
-              <h3 class="cronologia-titulo"></h3>
-            </article>
-          </template>
+          <div class="cronologia-escena" id="contenedor-cronologia">
+            <div class="cronologia-dial-zona">
+              <div
+                class="cronologia-arco"
+                id="cronologia-arco"
+                role="listbox"
+                aria-label="Años de la línea del tiempo"
+                tabindex="0"
+              ></div>
+            </div>
 
-          <div class="contenedor-cronologia" id="contenedor-cronologia"></div>
+            <article
+              class="cronologia-detalle"
+              id="cronologia-detalle"
+              aria-live="polite"
+            >
+              <div class="cronologia-detalle-cabecera">
+                <span
+                  class="cronologia-detalle-anio"
+                  id="cronologia-detalle-anio"
+                ></span>
+                <span
+                  class="cronologia-detalle-periodo"
+                  id="cronologia-detalle-periodo"
+                ></span>
+              </div>
+
+              <div
+                class="cronologia-hitos-del-anio cronologia-carrusel-hitos"
+                id="cronologia-hitos-del-anio"
+                role="tablist"
+                aria-label="Hitos del año seleccionado"
+              ></div>
+
+              <div class="cronologia-ficha-activa" id="cronologia-ficha-activa">
+                <div class="cronologia-ficha-cuerpo">
+                  <span class="cronologia-area" id="cronologia-area"></span>
+                  <h3 class="cronologia-titulo" id="cronologia-titulo"></h3>
+                  <p class="cronologia-meta-linea" id="cronologia-meta-linea">
+                    <span
+                      class="cronologia-meta-etiqueta"
+                      id="cronologia-meta-etiqueta"
+                    ></span>
+                    <span
+                      class="cronologia-meta-valor"
+                      id="cronologia-meta-valor"
+                    ></span>
+                  </p>
+                  <p class="cronologia-resumen" id="cronologia-resumen"></p>
+                  <blockquote
+                    class="cronologia-nota"
+                    id="cronologia-nota"
+                  ></blockquote>
+                </div>
+
+                <figure class="cronologia-figura" id="cronologia-figura">
+                  <img
+                    class="cronologia-img"
+                    id="cronologia-img"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption
+                    class="cronologia-pie-img"
+                    id="cronologia-pie-img"
+                  ></figcaption>
+                </figure>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
