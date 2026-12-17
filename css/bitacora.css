@@ -1,0 +1,885 @@
+/*
+    +-----------------------------------------------------------------------+
+    |               CUADERNO DE CAMPO CIENTÍFICO (BITÁCORA)                |
+    +-----------------------------------------------------------------------+
+*/
+section#bitacora.bitacora-workspace {
+	box-sizing: border-box;
+	height: calc(100dvh - var(--alto-header, 62px));
+	min-height: calc(100dvh - var(--alto-header, 62px));
+	padding: 0;
+	overflow: hidden;
+	background-color: var(--bg-principal);
+	color: var(--texto-principal);
+	font-family: var(--fuente-cuerpo);
+}
+
+section#bitacora .bitacora-shell {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: 280px minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	border-top: 1px solid var(--borde-sutil);
+	overflow: hidden;
+}
+
+/* ---------- Iconos ---------- */
+section#bitacora .bitacora-icono {
+	width: 18px;
+	height: 18px;
+	flex: 0 0 auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+section#bitacora .bitacora-carpeta-cab .bitacora-icono,
+section#bitacora .bitacora-fila .bitacora-icono,
+section#bitacora .bitacora-accion-pill .bitacora-icono,
+section#bitacora .bitacora-enlace .bitacora-icono,
+section#bitacora .bitacora-vault .bitacora-icono {
+	width: 16px;
+	height: 16px;
+}
+
+section#bitacora .bitacora-icono-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: var(--radio-borde);
+	color: var(--texto-secundario);
+	cursor: pointer;
+	transition:
+		color var(--transicion-rapida),
+		background-color var(--transicion-rapida);
+}
+
+section#bitacora .bitacora-icono-btn:hover:not(:disabled),
+section#bitacora .bitacora-icono-btn:focus-visible {
+	color: var(--texto-principal);
+	background-color: var(--bg-elevado);
+}
+
+section#bitacora .bitacora-icono-btn:focus-visible {
+	outline: 1px solid var(--resalte-borde);
+}
+
+section#bitacora .bitacora-icono-btn:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+section#bitacora .bitacora-icono-btn[data-activo="true"],
+section#bitacora .bitacora-icono-btn[aria-expanded="true"] {
+	color: var(--resalte-lectura);
+}
+
+section#bitacora #btn-bitacora-colapsar .icono-expandir {
+	display: none;
+}
+
+section#bitacora #btn-bitacora-colapsar[aria-pressed="true"] .icono-colapsar {
+	display: none;
+}
+
+section#bitacora #btn-bitacora-colapsar[aria-pressed="true"] .icono-expandir {
+	display: block;
+}
+
+/* ---------- Barra lateral ---------- */
+section#bitacora .bitacora-sidebar {
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--bg-oscuro);
+	border-right: 1px solid var(--borde-sutil);
+}
+
+section#bitacora .bitacora-sidebar-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	padding: 0.5rem;
+}
+
+section#bitacora .bitacora-buscador {
+	padding: 0 0.6rem 0.5rem;
+}
+
+section#bitacora .bitacora-buscador[hidden] {
+	display: none;
+}
+
+section#bitacora .bitacora-buscador input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.4rem 0.55rem;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-sm);
+	color: var(--texto-principal);
+	background-color: var(--bg-principal);
+	border: 1px solid var(--borde-sutil);
+	border-radius: var(--radio-borde);
+}
+
+section#bitacora .bitacora-buscador input:focus {
+	outline: none;
+	border-color: var(--resalte-principal);
+}
+
+/* ---------- Árbol ---------- */
+section#bitacora .bitacora-arbol {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 0.25rem 0.4rem;
+	scrollbar-width: thin;
+	scrollbar-color: var(--borde-marcado) transparent;
+}
+
+section#bitacora .bitacora-carpeta-cab {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	width: 100%;
+	padding: 0.3rem 0.4rem;
+	background: transparent;
+	border: 0;
+	border-radius: var(--radio-borde);
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-sm);
+	text-align: left;
+	color: var(--texto-principal);
+	cursor: pointer;
+	transition: background-color var(--transicion-rapida);
+}
+
+section#bitacora .bitacora-carpeta-cab:hover,
+section#bitacora .bitacora-carpeta-cab:focus-visible {
+	background-color: var(--bg-elevado);
+}
+
+section#bitacora .bitacora-carpeta-cab:focus-visible {
+	outline: 1px solid var(--resalte-borde);
+}
+
+section#bitacora .bitacora-chevron {
+	transition: transform var(--transicion-rapida);
+}
+
+section#bitacora .bitacora-carpeta-cab[aria-expanded="true"] .bitacora-chevron {
+	transform: rotate(90deg);
+}
+
+section#bitacora .bitacora-carpeta-nombre {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+section#bitacora .bitacora-contador {
+	font-size: var(--fs-xs);
+	color: var(--texto-apagado);
+}
+
+section#bitacora .bitacora-carpeta-lista {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	padding: 0 0 0.35rem 1.1rem;
+}
+
+section#bitacora .bitacora-carpeta-lista[hidden] {
+	display: none;
+}
+
+section#bitacora .bitacora-fila {
+	display: flex;
+	align-items: center;
+	gap: 0.2rem;
+	border-radius: var(--radio-borde);
+	transition: background-color var(--transicion-rapida);
+}
+
+section#bitacora .bitacora-fila:hover,
+section#bitacora .bitacora-fila:focus-within {
+	background-color: var(--bg-elevado);
+}
+
+section#bitacora .bitacora-fila.is-activa {
+	background-color: var(--resalte-suave);
+}
+
+section#bitacora .bitacora-fila-btn {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.3rem 0.4rem;
+	background: transparent;
+	border: 0;
+	border-radius: var(--radio-borde);
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-sm);
+	text-align: left;
+	color: var(--texto-secundario);
+	cursor: pointer;
+}
+
+section#bitacora .bitacora-fila-btn:focus-visible {
+	outline: 1px solid var(--resalte-borde);
+}
+
+section#bitacora .bitacora-fila:hover .bitacora-fila-btn,
+section#bitacora .bitacora-fila.is-activa .bitacora-fila-btn {
+	color: var(--texto-principal);
+}
+
+section#bitacora .bitacora-fila-texto {
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+section#bitacora .bitacora-fila-quitar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	flex: 0 0 auto;
+	margin-right: 0.2rem;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: var(--radio-borde);
+	color: var(--texto-secundario);
+	cursor: pointer;
+	opacity: 0;
+}
+
+section#bitacora .bitacora-fila:hover .bitacora-fila-quitar,
+section#bitacora .bitacora-fila:focus-within .bitacora-fila-quitar {
+	opacity: 1;
+}
+
+section#bitacora .bitacora-fila-quitar:hover,
+section#bitacora .bitacora-fila-quitar:focus-visible {
+	color: var(--texto-principal);
+	outline: none;
+}
+
+@media (hover: none) {
+	section#bitacora .bitacora-fila-quitar {
+		opacity: 1;
+	}
+}
+
+section#bitacora .bitacora-vacia {
+	margin: 0;
+	padding: 0.3rem 0.4rem;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	color: var(--texto-apagado);
+}
+
+/* ---------- Calendario ---------- */
+section#bitacora .bitacora-calendario {
+	flex: 0 0 auto;
+	padding: 0.75rem 0.85rem;
+	border-top: 1px solid var(--borde-sutil);
+}
+
+section#bitacora .bitacora-cal-cab {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 0.5rem;
+}
+
+section#bitacora .bitacora-cal-titulo {
+	font-family: var(--fuente-display);
+	font-size: var(--fs-lg);
+	font-weight: 600;
+	line-height: 1;
+	color: var(--texto-principal);
+}
+
+section#bitacora .bitacora-cal-titulo span {
+	color: var(--resalte-lectura);
+}
+
+section#bitacora .bitacora-cal-nav {
+	display: flex;
+	align-items: center;
+	gap: 0.1rem;
+}
+
+section#bitacora .bitacora-cal-nav .bitacora-icono-btn {
+	width: 22px;
+	height: 22px;
+}
+
+section#bitacora .bitacora-cal-hoy {
+	padding: 0.15rem 0.4rem;
+	background: transparent;
+	border: 0;
+	border-radius: var(--radio-borde);
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--texto-secundario);
+	cursor: pointer;
+}
+
+section#bitacora .bitacora-cal-hoy:hover,
+section#bitacora .bitacora-cal-hoy:focus-visible {
+	color: var(--texto-principal);
+	background-color: var(--bg-elevado);
+	outline: none;
+}
+
+section#bitacora .bitacora-cal-semana,
+section#bitacora .bitacora-cal-dias {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+section#bitacora .bitacora-cal-semana span {
+	padding-bottom: 0.3rem;
+	font-family: var(--fuente-mono);
+	font-size: 0.6rem;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-align: center;
+	color: var(--texto-apagado);
+}
+
+section#bitacora .bitacora-cal-dia {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: var(--radio-borde);
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	color: var(--texto-secundario);
+}
+
+section#bitacora .bitacora-cal-dia.is-otro-mes {
+	color: var(--texto-apagado);
+	opacity: 0.6;
+}
+
+section#bitacora .bitacora-cal-dia.is-hoy {
+	color: var(--resalte-lectura);
+	box-shadow: inset 0 0 0 1px var(--resalte-borde);
+}
+
+section#bitacora .bitacora-cal-dia.tiene-notas {
+	color: var(--texto-principal);
+	cursor: pointer;
+}
+
+section#bitacora .bitacora-cal-dia.tiene-notas::after {
+	content: "";
+	position: absolute;
+	bottom: 2px;
+	left: 50%;
+	width: 3px;
+	height: 3px;
+	margin-left: -1.5px;
+	border-radius: 50%;
+	background-color: var(--resalte-principal);
+}
+
+section#bitacora button.bitacora-cal-dia:hover,
+section#bitacora button.bitacora-cal-dia:focus-visible {
+	background-color: var(--bg-elevado);
+	outline: none;
+}
+
+section#bitacora button.bitacora-cal-dia:focus-visible {
+	outline: 1px solid var(--resalte-borde);
+}
+
+/* ---------- Pie de la barra lateral ---------- */
+section#bitacora .bitacora-sidebar-pie {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.4rem 0.6rem;
+	border-top: 1px solid var(--borde-sutil);
+}
+
+section#bitacora .bitacora-vault {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-sm);
+	font-weight: 500;
+	color: var(--texto-principal);
+}
+
+/* ---------- Zona principal ---------- */
+section#bitacora .bitacora-main {
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--bg-principal);
+}
+
+section#bitacora .bitacora-tabbar {
+	flex: 0 0 auto;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.6rem;
+	min-height: 38px;
+	padding: 0.25rem 0.75rem;
+	border-bottom: 1px solid var(--borde-sutil);
+}
+
+section#bitacora .bitacora-nav-historial,
+section#bitacora .bitacora-tabbar-acciones {
+	display: flex;
+	align-items: center;
+	gap: 0.15rem;
+}
+
+section#bitacora h2.bitacora-titulo-pestana {
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-sm);
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: normal;
+	text-transform: none;
+	color: var(--texto-principal);
+	background: none;
+	text-shadow: none;
+	-webkit-text-stroke: 0;
+	filter: none;
+	animation: none;
+}
+
+section#bitacora h2.bitacora-titulo-pestana::before,
+section#bitacora h2.bitacora-titulo-pestana::after {
+	content: none;
+}
+
+section#bitacora .bitacora-vistas {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--borde-marcado) transparent;
+}
+
+section#bitacora .bitacora-vista {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 760px;
+	margin: 0 auto;
+	padding: var(--espacio-lg) var(--espacio-md);
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-sm);
+}
+
+section#bitacora .bitacora-vista[hidden] {
+	display: none;
+}
+
+/* ---------- Vista: pestaña vacía ---------- */
+section#bitacora .bitacora-vista--inicio {
+	max-width: none;
+	align-items: center;
+	justify-content: center;
+}
+
+section#bitacora .bitacora-acciones-rapidas {
+	width: min(100%, 220px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+section#bitacora .bitacora-accion-pill {
+	width: 100%;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	padding: 0.5rem 0.85rem;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-sm);
+	text-align: left;
+	color: var(--texto-principal);
+	background-color: transparent;
+	border: 1px solid var(--borde-sutil);
+	border-radius: var(--radio-borde);
+	cursor: pointer;
+	transition:
+		border-color var(--transicion-rapida),
+		background-color var(--transicion-rapida),
+		color var(--transicion-rapida);
+}
+
+section#bitacora .bitacora-accion-pill:hover,
+section#bitacora .bitacora-accion-pill:focus-visible {
+	border-color: var(--resalte-borde);
+	background-color: var(--resalte-suave);
+	color: var(--resalte-lectura);
+	outline: none;
+}
+
+section#bitacora .bitacora-aviso-local {
+	margin: 0;
+	max-width: 46ch;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	line-height: 1.5;
+	color: var(--texto-apagado);
+}
+
+section#bitacora .bitacora-vista--inicio .bitacora-aviso-local {
+	margin-top: var(--espacio-md);
+	text-align: center;
+}
+
+/* ---------- Vista: editor ---------- */
+section#bitacora .form-nota {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-sm);
+}
+
+section#bitacora .nota-input-titulo {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	font-family: var(--fuente-cuerpo);
+	font-size: clamp(1.5rem, 2.4vw, 2rem);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--texto-principal);
+}
+
+section#bitacora .nota-input-titulo::placeholder,
+section#bitacora .nota-input-texto::placeholder {
+	color: var(--texto-apagado);
+}
+
+section#bitacora .nota-input-titulo:focus-visible,
+section#bitacora .nota-input-texto:focus-visible {
+	outline: 1px dashed var(--resalte-borde);
+	outline-offset: 4px;
+}
+
+section#bitacora .nota-propiedades {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-sm);
+	padding: 0.5rem 0;
+	border-top: 1px solid var(--borde-sutil);
+	border-bottom: 1px solid var(--borde-sutil);
+}
+
+section#bitacora .nota-propiedad-etiqueta {
+	flex: 0 0 auto;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--texto-secundario);
+}
+
+section#bitacora .nota-propiedades select {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 0.35rem 0.55rem;
+	font-family: var(--fuente-cuerpo);
+	font-size: var(--fs-sm);
+	color: var(--texto-principal);
+	background-color: var(--bg-oscuro);
+	border: 1px solid var(--borde-sutil);
+	border-radius: var(--radio-borde);
+}
+
+section#bitacora .nota-propiedades select:focus {
+	outline: none;
+	border-color: var(--resalte-principal);
+}
+
+section#bitacora .nota-input-texto {
+	flex: 1 1 auto;
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 220px;
+	padding: 0;
+	resize: none;
+	background: transparent;
+	border: 0;
+	font-family: var(--fuente-cuerpo);
+	font-size: var(--fs-md);
+	line-height: 1.6;
+	color: var(--texto-principal);
+}
+
+section#bitacora .campo-error {
+	margin: 0;
+	padding: var(--espacio-xs) var(--espacio-sm);
+	font-family: var(--fuente-cuerpo);
+	font-size: var(--fs-sm);
+	line-height: 1.4;
+	color: var(--texto-principal);
+	background-color: var(--bg-oscuro);
+	border-left: 2px solid var(--resalte-principal);
+}
+
+section#bitacora .campo-error[hidden] {
+	display: none;
+}
+
+section#bitacora .form-nota-pie {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--espacio-sm);
+	padding-top: var(--espacio-sm);
+	border-top: 1px solid var(--borde-sutil);
+}
+
+section#bitacora .form-nota-pie .bitacora-aviso-local {
+	margin-right: auto;
+}
+
+section#bitacora .nota-contador {
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	color: var(--texto-apagado);
+}
+
+section#bitacora .bitacora-btn {
+	padding: 0.45rem 0.9rem;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--texto-secundario);
+	background-color: transparent;
+	border: 1px solid var(--borde-sutil);
+	border-radius: var(--radio-borde);
+	cursor: pointer;
+	transition:
+		color var(--transicion-rapida),
+		border-color var(--transicion-rapida),
+		background-color var(--transicion-rapida);
+}
+
+section#bitacora .bitacora-btn:hover,
+section#bitacora .bitacora-btn:focus-visible {
+	color: var(--texto-principal);
+	border-color: var(--borde-marcado);
+	outline: none;
+}
+
+section#bitacora .bitacora-btn--primario {
+	color: var(--texto-invertido);
+	background-color: var(--resalte-principal);
+	border-color: var(--resalte-principal);
+}
+
+section#bitacora .bitacora-btn--primario:hover,
+section#bitacora .bitacora-btn--primario:focus-visible {
+	color: var(--texto-invertido);
+	background-color: var(--resalte-intenso);
+	border-color: var(--resalte-intenso);
+}
+
+/* ---------- Vista: lectura ---------- */
+section#bitacora h3.nota-leer-titulo {
+	margin: 0;
+	font-family: var(--fuente-cuerpo);
+	font-size: clamp(1.5rem, 2.4vw, 2rem);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: normal;
+	text-transform: none;
+	color: var(--texto-principal);
+	text-shadow: none;
+	-webkit-text-stroke: 0;
+}
+
+section#bitacora .nota-propiedades-lectura {
+	margin: 0;
+	padding: 0.5rem 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	border-top: 1px solid var(--borde-sutil);
+	border-bottom: 1px solid var(--borde-sutil);
+}
+
+section#bitacora .nota-propiedad {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-sm);
+}
+
+section#bitacora .nota-propiedad[hidden] {
+	display: none;
+}
+
+section#bitacora .nota-propiedad dt {
+	flex: 0 0 9rem;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--texto-secundario);
+}
+
+section#bitacora .nota-propiedad dd {
+	margin: 0;
+	min-width: 0;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-sm);
+	color: var(--texto-principal);
+}
+
+section#bitacora .bitacora-enlace {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-sm);
+	text-align: left;
+	color: var(--resalte-lectura);
+	text-decoration: underline;
+	text-decoration-color: var(--resalte-borde);
+	text-underline-offset: 2px;
+	cursor: pointer;
+}
+
+section#bitacora .bitacora-enlace:hover,
+section#bitacora .bitacora-enlace:focus-visible {
+	text-decoration-color: var(--resalte-principal);
+	outline: none;
+}
+
+section#bitacora .nota-leer-texto {
+	margin: 0;
+	font-family: var(--fuente-cuerpo);
+	font-size: var(--fs-md);
+	line-height: 1.6;
+	color: var(--texto-principal);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* ---------- Barra de estado ---------- */
+section#bitacora .bitacora-estado-barra {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--espacio-sm);
+	min-height: 26px;
+	padding: 0.2rem 0.75rem;
+	border-top: 1px solid var(--borde-sutil);
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+}
+
+section#bitacora .bitacora-mensaje,
+section#bitacora .bitacora-resumen {
+	margin: 0;
+}
+
+section#bitacora .bitacora-mensaje {
+	color: var(--resalte-lectura);
+}
+
+section#bitacora .bitacora-resumen {
+	margin-left: auto;
+	color: var(--texto-apagado);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+	section#bitacora.bitacora-workspace {
+		height: auto;
+		min-height: calc(100dvh - var(--alto-header, 62px));
+		overflow: visible;
+	}
+
+	section#bitacora .bitacora-shell {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(70dvh, auto);
+		height: auto;
+		overflow: visible;
+	}
+
+	section#bitacora .bitacora-sidebar {
+		border-right: 0;
+		border-bottom: 1px solid var(--borde-sutil);
+	}
+
+	section#bitacora .bitacora-arbol {
+		flex: 0 1 auto;
+		max-height: 40dvh;
+	}
+
+	section#bitacora .nota-propiedad dt {
+		flex-basis: 7rem;
+	}
+}
