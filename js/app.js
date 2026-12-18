@@ -1,4 +1,5 @@
 // js/app.js
+import { initInicio } from "./controller/inicioController.js";
 import { buscadorBiblioteca } from "./controller/bibliotecaController.js";
 import { buscadorCientificos } from "./controller/cientificosController.js";
 import { initBitacora } from "./controller/bitacoraController.js";
@@ -10,6 +11,13 @@ import { initLaboratorio } from "./controller/laboratorioController.js";
 import { initDesafio } from "./controller/desafioController.js";
 
 function iniciarApp() {
+	// dentro de iniciarApp(), al inicio (antes de los demás para que los contadores
+	// estén listos cuando el usuario navegue):
+	try {
+		initInicio();
+	} catch (err) {
+		console.error("Error en initInicio():", err);
+	}
 	try {
 		buscadorBiblioteca();
 	} catch (err) {
