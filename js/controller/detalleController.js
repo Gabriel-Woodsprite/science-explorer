@@ -2,6 +2,7 @@
 import { fichas } from "../model/datos.js";
 
 function abrirDetalle(id) {
+	console.log("holi");
 	const f = fichas.find(x => x.id === id);
 	if (!f) return;
 	const dlg = document.getElementById("modal-detalle-descubrimiento");
@@ -48,10 +49,12 @@ function initDetalle() {
 	});
 
 	// Delegación sobre el contenedor de fichas para "Ver ficha completa"
-	const cont = document.getElementById("contenedor-fichas");
+	const cont = document.getElementById("biblioteca-carrusel-paginas");
+	console.log(cont);
 	if (cont && cont.dataset.detalleVinculado !== "true") {
 		cont.dataset.detalleVinculado = "true";
 		cont.addEventListener("click", e => {
+			console.log(e);
 			const btn = e.target.closest(".ficha-btn-detalle");
 			if (!btn) return;
 			abrirDetalle(btn.dataset.fichaId);
