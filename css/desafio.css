@@ -1,9 +1,129 @@
-/* css/desafio.css — Desafío científico (mínimo) */
+/* css/desafio.css — Desafío científico (escena de telemetría sin encabezado) */
 
+section#desafio.desafio-escena {
+	--desafio-vidrio: color-mix(in srgb, var(--bg-principal) 62%, transparent);
+	--desafio-vidrio-borde: color-mix(
+		in srgb,
+		var(--texto-principal) 15%,
+		transparent
+	);
+	--desafio-error: #e94560;
+	--desafio-error-suave: color-mix(in srgb, #e94560 14%, transparent);
+
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	height: calc(100dvh - var(--alto-header));
+	min-height: 0;
+	max-height: calc(100dvh - var(--alto-header));
+	padding: 0;
+	overflow: hidden;
+	background-color: var(--bg-principal);
+	color: var(--texto-principal);
+}
+
+section#desafio [hidden] {
+	display: none;
+}
+
+/* ---------- Iconos ---------- */
+section#desafio .desafio-icono {
+	width: 16px;
+	height: 16px;
+	flex: 0 0 auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform var(--transicion-media) var(--curva-escena-entrada);
+}
+
+section#desafio .desafio-icono--sm {
+	width: 14px;
+	height: 14px;
+}
+
+/* ---------- Fondo ambiental (patrón inicio.css) ---------- */
+.desafio-fondo {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+	background: radial-gradient(
+		60% 80% at 78% 45%,
+		var(--resalte-suave),
+		transparent 70%
+	);
+}
+
+.desafio-malla {
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(
+		color-mix(in srgb, var(--texto-principal) 20%, transparent) 1px,
+		transparent 1.2px
+	);
+	background-size: 28px 28px;
+	-webkit-mask-image: linear-gradient(90deg, #000000, transparent 65%);
+	mask-image: linear-gradient(90deg, #000000, transparent 65%);
+}
+
+.desafio-reticula {
+	position: absolute;
+	right: -14%;
+	top: 50%;
+	width: min(82vh, 62vw);
+	aspect-ratio: 1;
+	color: var(--resalte-principal);
+	opacity: 0.24;
+	transform: translate3d(var(--rx, 0px), calc(-50% + var(--ry, 0px)), 0);
+	transition: transform 0.8s var(--curva-escena-entrada);
+}
+
+.desafio-reticula svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	animation: desafio-gira 120s linear infinite;
+}
+
+.desafio-nodo-svg {
+	animation: desafio-brillo 3.4s ease-in-out infinite;
+}
+
+.desafio-nodo-svg--b {
+	animation-delay: 1.1s;
+}
+
+.desafio-nodo-svg--c {
+	animation-delay: 2.2s;
+}
+
+section#desafio.is-pausada .desafio-reticula svg,
+section#desafio.is-pausada .desafio-nodo-svg {
+	animation-play-state: paused;
+}
+
+/* ---------- Composición ---------- */
 .desafio-layout {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	width: 100%;
+	max-width: var(--ancho-maximo);
+	margin: 0 auto;
+	padding: var(--espacio-lg) clamp(var(--espacio-md), 4vw, 4rem);
 	display: flex;
 	flex-direction: column;
-	gap: var(--espacio-md);
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+.desafio-layout::-webkit-scrollbar {
+	display: none;
 }
 
 .desafio-contenedor {
@@ -13,54 +133,319 @@
 	flex-direction: column;
 }
 
-.desafio-pregunta {
-	display: flex;
-	flex-direction: column;
-	gap: var(--espacio-sm);
-	padding: var(--espacio-md);
-	background: var(--bg-secundario);
-	border: 1px solid var(--borde-sutil);
-	border-radius: var(--radio-borde);
+/* ---------- Consola asimétrica (rail + escenario) ---------- */
+.desafio-consola {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: minmax(220px, 265px) minmax(0, 1fr);
+	grid-template-areas: "rail escena";
+	column-gap: var(--espacio-xl);
+	row-gap: var(--espacio-md);
+	align-items: stretch;
+	animation: desafio-entra 0.75s var(--curva-tipografia) both;
 }
 
-.desafio-meta {
+.desafio-rail {
+	grid-area: rail;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--espacio-md);
+	padding: var(--espacio-md);
+	background-color: var(--desafio-vidrio);
+	border: 1px solid var(--desafio-vidrio-borde);
+	border-radius: var(--radio-borde);
+	-webkit-backdrop-filter: blur(14px) saturate(1.2);
+	backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.desafio-metricas {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.45rem;
+}
+
+.desafio-metrica {
+	padding: 0.65rem 0.45rem;
+	background-color: color-mix(in srgb, var(--bg-principal) 60%, transparent);
+	border: 1px solid var(--desafio-vidrio-borde);
+	border-radius: var(--radio-borde);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 0.25rem;
+	transition: border-color var(--transicion-rapida);
+}
+
+.desafio-metrica:hover {
+	border-color: var(--resalte-borde);
+}
+
+.desafio-metrica-valor {
+	font-family: var(--fuente-display);
+	font-size: clamp(1.3rem, 2vw, 1.75rem);
+	font-weight: 700;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	color: var(--texto-principal);
+}
+
+.desafio-metrica-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	font-family: var(--fuente-mono);
+	font-size: 0.6rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--texto-secundario);
+}
+
+.desafio-metrica-label .desafio-icono {
+	width: 11px;
+	height: 11px;
+	color: var(--resalte-principal);
+}
+
+.desafio-mapa-titulo {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin: 0 0 0.5rem;
 	font-family: var(--fuente-mono);
 	font-size: var(--fs-xs);
-	color: var(--texto-apagado);
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
+	color: var(--texto-secundario);
+}
+
+.desafio-segmentos {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 0.35rem;
+}
+
+.desafio-segmento {
+	height: 30px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	font-variant-numeric: tabular-nums;
+	color: var(--texto-secundario);
+	background-color: color-mix(in srgb, var(--bg-principal) 75%, transparent);
+	border: 1px solid var(--desafio-vidrio-borde);
+	border-radius: var(--radio-borde);
+	cursor: pointer;
+	transition:
+		transform var(--transicion-rapida),
+		border-color var(--transicion-rapida),
+		background-color var(--transicion-rapida),
+		color var(--transicion-rapida);
+}
+
+.desafio-segmento:hover,
+.desafio-segmento:focus-visible {
+	transform: translateY(-1px);
+	border-color: var(--resalte-borde);
+	color: var(--texto-principal);
+	outline: none;
+}
+
+.desafio-segmento.is-actual {
+	border-color: var(--resalte-principal);
+	color: var(--resalte-lectura);
+	box-shadow: inset 0 -2px 0 var(--resalte-principal);
+}
+
+.desafio-segmento.is-acierto {
+	background-color: var(--resalte-suave);
+	border-color: var(--resalte-principal);
+	color: var(--resalte-lectura);
+}
+
+.desafio-segmento.is-error {
+	background-color: var(--desafio-error-suave);
+	border-color: var(--desafio-error);
+	color: var(--desafio-error);
+}
+
+.desafio-rail-nota {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin: 0;
+	padding-top: var(--espacio-xs);
+	border-top: 1px solid var(--desafio-vidrio-borde);
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	line-height: 1.45;
+	color: var(--texto-apagado);
+}
+
+/* ---------- Escenario de reactivo ---------- */
+.desafio-pregunta {
+	grid-area: escena;
+	position: relative;
+	min-height: 0;
+	display: grid;
+	grid-template-rows: 1fr auto;
+	gap: var(--espacio-md);
+	padding: var(--espacio-lg) clamp(var(--espacio-md), 3vw, 2.25rem);
+	background-color: var(--desafio-vidrio);
+	border: 1px solid var(--desafio-vidrio-borde);
+	border-radius: var(--radio-borde);
+	-webkit-backdrop-filter: blur(16px) saturate(1.2);
+	backdrop-filter: blur(16px) saturate(1.2);
+	overflow-y: auto;
+}
+
+.desafio-progreso-linea {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background-color: color-mix(in srgb, var(--texto-principal) 10%, transparent);
+	overflow: hidden;
+}
+
+.desafio-progreso-fill {
+	height: 100%;
+	width: var(--avance, 0%);
+	background-color: var(--resalte-principal);
+	transition: width 0.5s var(--curva-escena-entrada);
+}
+
+.desafio-cuerpo-reactivo {
+	align-self: center;
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-md);
+}
+
+.desafio-meta-fila {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+}
+
+.desafio-area-pildora {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.25rem 0.65rem;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
 	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--resalte-lectura);
+	border: 1px solid var(--resalte-borde);
+	border-radius: var(--radio-borde);
 }
 
 .desafio-enunciado {
+	margin: 0;
+	max-width: 34ch;
 	font-family: var(--fuente-display);
-	font-size: var(--fs-lg);
+	font-size: clamp(1.6rem, 2.8vw, 2.45rem);
+	font-weight: 700;
 	color: var(--texto-principal);
-	line-height: 1.3;
+	line-height: 1.06;
+	letter-spacing: -0.01em;
+	animation: desafio-entra 0.45s var(--curva-tipografia) both;
 }
 
 .desafio-opciones {
-	display: flex;
-	flex-direction: column;
-	gap: var(--espacio-xs);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--espacio-sm);
 }
 
 .desafio-opcion {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
 	text-align: left;
-	padding: 0.6rem 0.9rem;
-	background: var(--bg-elevado);
+	padding: 0.85rem 1rem;
+	background-color: color-mix(in srgb, var(--bg-principal) 68%, transparent);
 	color: var(--texto-principal);
-	border: 1px solid var(--borde-sutil);
+	border: 1px solid var(--desafio-vidrio-borde);
 	border-radius: var(--radio-borde);
 	font-family: var(--fuente-cuerpo);
 	font-size: var(--fs-md);
+	line-height: 1.35;
 	cursor: pointer;
+	animation: desafio-entra 0.45s var(--curva-tipografia) both;
+	animation-delay: calc(var(--i, 0) * 55ms + 80ms);
 	transition:
+		transform var(--transicion-media) var(--curva-escena-entrada),
 		border-color var(--transicion-rapida),
 		background-color var(--transicion-rapida);
 }
 
-.desafio-opcion:hover:not(:disabled) {
+.desafio-opcion::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background-color: var(--resalte-principal);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform var(--transicion-media) var(--curva-escena-entrada);
+}
+
+.desafio-opcion-contenido {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.desafio-opcion-clave {
+	flex: 0 0 auto;
+	width: 1.6rem;
+	height: 1.6rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	font-weight: 600;
+	color: var(--resalte-lectura);
+	border: 1px solid var(--resalte-borde);
+	border-radius: var(--radio-borde);
+}
+
+.desafio-opcion-estado {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	opacity: 0;
+	transform: scale(0.75);
+	transition:
+		opacity var(--transicion-rapida),
+		transform var(--transicion-rapida);
+}
+
+.desafio-opcion:hover:not(:disabled),
+.desafio-opcion:focus-visible:not(:disabled) {
+	transform: translateY(-2px);
 	border-color: var(--resalte-borde);
+	background-color: color-mix(in srgb, var(--bg-secundario) 75%, transparent);
+	outline: none;
+}
+
+.desafio-opcion:hover:not(:disabled)::before,
+.desafio-opcion:focus-visible:not(:disabled)::before {
+	transform: scaleX(1);
 }
 
 .desafio-opcion:disabled {
@@ -69,64 +454,326 @@
 }
 
 .desafio-opcion.is-correcta {
+	opacity: 1;
 	border-color: var(--resalte-principal);
-	background: var(--resalte-suave);
+	background-color: var(--resalte-suave);
+	animation: desafio-acierto-pop 0.35s var(--curva-escena-entrada);
+}
+
+.desafio-opcion.is-correcta .desafio-opcion-clave {
+	background-color: var(--resalte-principal);
+	color: var(--texto-invertido);
+	border-color: var(--resalte-principal);
+}
+
+.desafio-opcion.is-correcta .desafio-opcion-estado {
+	opacity: 1;
+	transform: scale(1);
+	color: var(--resalte-lectura);
 }
 
 .desafio-opcion.is-incorrecta {
-	border-color: #e94560;
-	background: rgba(233, 69, 96, 0.12);
+	opacity: 1;
+	border-color: var(--desafio-error);
+	background-color: var(--desafio-error-suave);
+	animation: desafio-error-shake 0.32s ease;
+}
+
+.desafio-opcion.is-incorrecta .desafio-opcion-clave {
+	background-color: var(--desafio-error);
+	color: var(--texto-principal);
+	border-color: var(--desafio-error);
+}
+
+.desafio-opcion.is-incorrecta .desafio-opcion-estado {
+	opacity: 1;
+	transform: scale(1);
+	color: var(--desafio-error);
+}
+
+/* Zona de dictamen y avance */
+.desafio-pie-reactivo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--espacio-sm);
+	padding-top: var(--espacio-sm);
+	border-top: 1px solid var(--desafio-vidrio-borde);
+}
+
+.desafio-pie-reactivo.has-feedback {
+	justify-content: space-between;
+	padding: var(--espacio-sm) var(--espacio-md);
+	background-color: color-mix(in srgb, var(--bg-principal) 68%, transparent);
+	border: 1px solid var(--desafio-vidrio-borde);
+	border-radius: var(--radio-borde);
 }
 
 .desafio-feedback {
+	flex: 1 1 280px;
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 0.55rem;
+	margin: 0;
 	font-family: var(--fuente-mono);
-	font-size: var(--fs-sm);
-	padding: 0.5rem 0.75rem;
-	border-radius: var(--radio-borde);
-	border: 1px solid var(--borde-sutil);
+	font-size: var(--fs-xs);
+	line-height: 1.55;
+	animation: desafio-entra 0.35s var(--curva-escena-entrada) both;
 }
 
 .desafio-feedback.is-correcta {
-	border-color: var(--resalte-principal);
 	color: var(--resalte-lectura);
 }
 
 .desafio-feedback.is-incorrecta {
-	border-color: #e94560;
-	color: #e94560;
+	color: var(--desafio-error);
 }
 
+.desafio-btn-primario,
 .desafio-btn-siguiente,
 .desafio-btn-reiniciar {
-	align-self: flex-start;
-	padding: 0.5rem 1rem;
-	background: var(--resalte-principal);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.65rem 1.2rem;
+	background-color: var(--resalte-principal);
 	color: var(--texto-invertido);
-	border: none;
+	border: 1px solid var(--resalte-principal);
 	border-radius: var(--radio-borde);
-	font-family: var(--fuente-cuerpo);
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
 	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
 	cursor: pointer;
+	transition:
+		background-color var(--transicion-rapida),
+		border-color var(--transicion-rapida),
+		transform var(--transicion-media) var(--curva-escena-entrada);
 }
 
+.desafio-btn-primario:hover,
+.desafio-btn-siguiente:hover,
+.desafio-btn-reiniciar:hover {
+	background-color: var(--resalte-intenso);
+	border-color: var(--resalte-intenso);
+	transform: translateY(-2px);
+}
+
+.desafio-btn-siguiente:hover .desafio-icono {
+	transform: translateX(3px);
+}
+
+.desafio-btn-reiniciar:hover .desafio-icono,
+.desafio-btn-primario:hover .desafio-icono {
+	transform: rotate(180deg);
+}
+
+/* ---------- Resultado final ---------- */
 .desafio-resultado {
+	flex: 1 1 auto;
 	display: flex;
 	flex-direction: column;
-	gap: var(--espacio-sm);
-	padding: var(--espacio-md);
-	background: var(--bg-secundario);
-	border: 1px solid var(--borde-sutil);
+	justify-content: center;
+	gap: var(--espacio-md);
+	padding: var(--espacio-lg);
+	background-color: var(--desafio-vidrio);
+	border: 1px solid var(--desafio-vidrio-borde);
 	border-radius: var(--radio-borde);
+	-webkit-backdrop-filter: blur(16px) saturate(1.2);
+	backdrop-filter: blur(16px) saturate(1.2);
+	animation: desafio-entra 0.5s var(--curva-tipografia) both;
+}
+
+.desafio-resultado-cab {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--espacio-sm);
 }
 
 .desafio-resultado-titulo {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0;
 	font-family: var(--fuente-display);
-	font-size: var(--fs-lg);
+	font-size: clamp(1.7rem, 3vw, 2.4rem);
+	text-transform: uppercase;
+	letter-spacing: -0.01em;
 	color: var(--texto-principal);
 }
 
+.desafio-resultado-titulo .desafio-icono {
+	width: 28px;
+	height: 28px;
+	color: var(--resalte-principal);
+}
+
 .desafio-resultado-puntaje {
+	margin: 0;
 	font-family: var(--fuente-mono);
 	font-size: var(--fs-md);
-	color: var(--resalte-principal);
+	color: var(--resalte-lectura);
+}
+
+.desafio-barra-precision {
+	height: 8px;
+	width: 100%;
+	background-color: var(--bg-principal);
+	border: 1px solid var(--desafio-vidrio-borde);
+	border-radius: var(--radio-borde);
+	overflow: hidden;
+}
+
+.desafio-barra-fill {
+	height: 100%;
+	width: var(--precision, 0%);
+	background-color: var(--resalte-principal);
+	transition: width 0.7s var(--curva-escena-entrada);
+}
+
+.desafio-resumen-lista {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: var(--espacio-xs);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.desafio-resumen-item {
+	padding: 0.55rem 0.7rem;
+	background-color: color-mix(in srgb, var(--bg-principal) 65%, transparent);
+	border: 1px solid var(--desafio-vidrio-borde);
+	border-radius: var(--radio-borde);
+	font-family: var(--fuente-mono);
+	font-size: var(--fs-xs);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.desafio-resumen-item.is-ok {
+	border-color: var(--resalte-borde);
+	color: var(--resalte-lectura);
+}
+
+.desafio-resumen-item.is-fail {
+	border-color: var(--desafio-error);
+	color: var(--desafio-error);
+}
+
+.desafio-vacio {
+	margin: auto;
+	padding: var(--espacio-lg);
+	background-color: var(--desafio-vidrio);
+	border: 1px solid var(--desafio-vidrio-borde);
+	border-radius: var(--radio-borde);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--espacio-sm);
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes desafio-entra {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes desafio-acierto-pop {
+	0% {
+		transform: scale(0.985);
+	}
+	50% {
+		transform: scale(1.015);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes desafio-error-shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-5px);
+	}
+	75% {
+		transform: translateX(5px);
+	}
+}
+
+@keyframes desafio-gira {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes desafio-brillo {
+	0%,
+	100% {
+		opacity: 0.4;
+		transform: scale(0.95);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1.25);
+	}
+}
+
+@media (max-width: 960px) {
+	section#desafio.desafio-escena {
+		height: auto;
+		max-height: none;
+		min-height: calc(100dvh - var(--alto-header));
+		overflow: visible;
+	}
+
+	.desafio-consola {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"escena"
+			"rail";
+	}
+
+	.desafio-reticula {
+		right: -40%;
+		width: 110vw;
+	}
+
+	.desafio-opciones {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.desafio-reticula svg,
+	.desafio-nodo-svg,
+	.desafio-consola,
+	.desafio-enunciado,
+	.desafio-opcion,
+	.desafio-feedback,
+	.desafio-resultado {
+		animation: none;
+	}
+
+	.desafio-reticula,
+	.desafio-progreso-fill,
+	.desafio-barra-fill,
+	.desafio-opcion {
+		transition: none;
+	}
 }
